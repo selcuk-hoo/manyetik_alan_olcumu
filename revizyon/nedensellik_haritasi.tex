@@ -5,7 +5,7 @@
 \usepackage{polyglossia}
 \setdefaultlanguage{turkish}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=0.9cm]{geometry}
+\usepackage[margin=0.7cm]{geometry}
 \usepackage{xcolor}
 \usepackage{colortbl}
 \usepackage{tabularx}
@@ -23,10 +23,10 @@
 \newcommand{\acik}{\cellcolor{acik}açık}
 
 \begin{document}
-\fontsize{9}{10.6}\selectfont
+\fontsize{8.6}{10}\selectfont
 
 {\large\textbf{Nedensellik haritası: her kusur hangi yoldan kalan sahte EDM'ye gider, onu ne giderir}}\hfill
-{\small 7 Aralık 2026, yanlılık testiyle güncellendi · Claude (yapay zekâ asistanı)}
+{\small 7 Aralık 2026 · Claude (yapay zekâ asistanı)}
 
 \vspace{4pt}
 \colorbox{kanal}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
@@ -43,8 +43,8 @@ $\bar D=\frac12(D_++D_-)$ = \textbf{kalan sahte EDM} $\;\rightarrow\;$ deneyin s
 \textbf{İzleyici:} kuadrupole bağlı BPM'ler iki demetin yörüngesini okur; yalnız demetin kuadrupol merkezine uzaklığını ($u$) görür.}}
 
 \vspace{5pt}
-\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}L{0.3cm}L{3.6cm}L{5.6cm}L{1.3cm}L{4.9cm}L{4.4cm}L{1.6cm}@{}}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}L{0.3cm}L{3.6cm}L{5.9cm}L{1.0cm}L{5.4cm}L{6.0cm}L{2.0cm}@{}}
 \toprule
 & \textbf{Kusur} & \textbf{Ne yapar (yol)} & \textbf{Kanal} & \textbf{Ne giderir} & \textbf{Kalan $\bar D$ (hedefin katı)}
 & \textbf{Durum}\\\midrule
@@ -54,8 +54,9 @@ geometrik faz; $\propto\sigma^2$ & $D$ & BBA + polarite çevirme (iki demet yer 
 2 & Kuadrupol kayması, ölçümler arası (yer hareketi, $\sim$0.4~$\mu$m / 20 dk) & İki polaritede makine farklı
 $\rightarrow$ söndürme bozulur; statik saptırıcı hatası (satır 5) varsa büyütülür, $\propto\sigma_d$ & $\bar D$ &
 \textbf{iki demetli izleyici}: her iki yörüngeyi geri getirir (tek demet yalnız kendi okumalarını sıfırlar) &
-çift başına ($\sigma_d=10^{-5}$): düzeltmesiz 44, tek demet 12, iki demet 0.23. \textbf{Rastgele işaretli}: deney sonunda
-istatistik hataya karesel 0.37 ($\sigma_d=10^{-5}$), 0.65 ($3\times10^{-5}$) eklenir; yanlılık $\lesssim0.1$ & \cellcolor{cozuldu}istatistik maliyeti\\
+çift başına ($\sigma_d=10^{-5}$, 0.3~$\mu$m): düzeltmesiz 44, tek demet 12, iki demet 0.23.
+Rastgeleyse deney sonunda istatistik hataya karesel $\approx0.2\,(\Delta q/0.26\,\mu\text{m})$ eklenir.
+\textbf{Polariteye bağlıysa} kalır: izleyicisiz $\Delta q\lesssim6$~nm, iki demetle $\sim$1~$\mu$m & \cellcolor{gerek}rastgele: istatistik; polariteye bağlı: izleyici şart\\
 3 & BPM kayması $\delta$ (BPM ile kuadrupol arası) & İzleyiciyi yanıltır (okuma değişir, demet değişmez) & izleyici &
 BPM'i kuadrupole rijit bağlamak + fitin bunu bilmesi ($\rho=1$) & $\delta\le1~\mu$m'de taban & \coz\\
 4 & Saptırıcı roll'unun ortalaması (birinci mertebe) & Düşey elektrik tekmesi $\rightarrow$ büyük, iki demette aynı
@@ -71,11 +72,12 @@ $\sim10^{-8}$ bulur $\rightarrow$ ortak kaynak yeniden ayarlanır (tek demet de 
 düzeltmesiz 13, \textbf{ayarla 0.04} & \coz\\
 7 & Saptırıcı \emph{bağımsız} kayma, ölçümler arası ($\Delta\varepsilon,\Delta\phi$) & Statik hatayla çarpılır,
 $\propto\sigma_d\cdot\Delta$; \textbf{yörüngeden görülemez} & $\bar D$ & yalnız donanım kararlılığı. $10^{-7}$ =
-4.4~MV/m'de 0.44~V/m $\approx$ Al plakalarda 4~mK (tahmin) & $10^{-7}$, çift başına 2.9 ($\sigma_d=10^{-5}$).
-\textbf{Rastgele işaretli}: deney sonunda karesel 0.02 ($10^{-5}$), 0.08 ($3\times10^{-5}$); yanlılık $\lesssim0.1$ & \coz\ (daha büyük kayma sınanmadı)\\
+4.4~MV/m'de 0.44~V/m $\approx$ Al plakalarda 4~mK (tahmin) & çift başına rms 5.3 ($10^{-7}$), 53 ($10^{-6}$), 530 ($10^{-5}$); $\sigma_d=10^{-5}$.
+Rastgeleyse $\Delta\lesssim3\times10^{-6}$ yeter; polariteye bağlıysa $\lesssim2\times10^{-8}$ (böyle bir yol görülmüyor, tahmin) & \cellcolor{gerek}gereksinim (gevşek)\\
 8 & Polariteler arası gradyan farkı $\eta$ & Çevrilmiş makine tam ayna değil $\rightarrow$ söndürme eksik;
 $\propto\eta\,\sigma_d^2$ & $\bar D$ & yalnız güç kaynağı tekrarlanabilirliği (tune eşitliğiyle ölçülebilir) &
-$\sigma_d=10^{-5}$: $\eta=10^{-4}$ 0.07, $10^{-3}$ 0.7; $\sigma_d=10^{-4}$: $10^{-4}$ 6 & \ger\\
+$\sigma_d=10^{-5}$: $\eta=10^{-4}$ 0.07, $10^{-3}$ 0.7; $\sigma_d=10^{-4}$: $10^{-4}$ 6. Kaçıklık BBA'dan beri 4.7~$\mu$m
+birikmişse ($\eta=10^{-4}$): 0.33 & \ger\\
 -- & BPM ofseti, statik ($\sim$100~$\mu$m) & Mutlak okumayı bozar; simetrik kaçıklıktan ayırt edilemez & izleyici &
 izleyici mutlak değil BBA'dan bu yana \emph{değişimi} kullanır (sürüklenme izleyicisi) & -- & \coz\\
 \bottomrule
@@ -83,19 +85,27 @@ izleyici mutlak değil BBA'dan bu yana \emph{değişimi} kullanır (sürüklenme
 
 \vspace{3pt}
 \begin{minipage}[t]{0.49\linewidth}\footnotesize
-\textbf{Belirleyici bilinmeyen: $\sigma_d$} (saptırıcı başına bağımsız statik alan ve roll hatası). Satır 2, 6, 7, 8 onunla
-büyür; gerçek değeri bilinmiyor, makul aralık $10^{-5}$--$10^{-4}$ (tahmin).
+\textbf{Kayma ne bırakır (doğrulandı, korelasyon 1.000).} Çevirme iki koşuda \emph{ortak} olanı siler. Yalnız bir
+koşuda bulunan kayma $\Delta$ orada yeni bir statik hata gibi davranır: kalan = $\Delta$'nın kendi sahte EDM'sinin
+yarısı ($\propto\Delta^2$) + $\Delta$'nın mevcut hatalarla çarpımı ($\propto\Delta\,\sigma_d$, baskın). İkisinin de işareti
+desene göre rastgele; ve kaymanın \emph{hangi} polarite koşusunda olduğuna göre döner ($D_-=-D_+$).
 
-\textbf{``$10^{-7}$ büyük mü?'' — Hayır.} Antitetik test ($+\Delta$ / $-\Delta$; 12 ve 6 desen): satır 2 ve 7'nin artığı
-neredeyse tamamen rastgele işaretli, yanlı kısım $\le0.12$ (ölçüm tabanı). Bunlar sistematik değil \textbf{ek istatistik
-gürültü}; kıyas çift başına polarimetre gürültüsüyle ($\approx200$ kat hedef). Satır 7 ihmal edilebilir.
+\textbf{Sınır kaymanın büyüklüğüne değil, neye bağlı olduğuna bağlı:}
+(1) \emph{Rastgele} (her çiftte farklı): deney ortalamasında söner, yalnız süre uzar; polarimetre gürültüsüne
+($\approx$200/çift) kuadrupolde $\sim$1.2~$\mu$m, saptırıcıda $\sim3\times10^{-6}$'da eşitlenir.
+(2) \emph{Koşu sırasına bağlı} (her çiftte aynı, ör. çevirme sonrası ısınma): $+{-}{-}+$ sırası tamamen söndürür.
+(3) \emph{Polariteye bağlı} ($-$ koşusunda makine hep farklı): söndürülemez; sınırlar satır 2 ve 7'de.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\footnotesize
-\textbf{İzleyicinin rolü: istatistik verimi.} Satır 2'nin rastgele artığını $\sim$200 kat düşürür (tek demet $\sim$4 kat).
-$\sigma_d\lesssim10^{-5}$'te gereksiz, $\gtrsim3\times10^{-5}$'te süre kazandırır, $\sim10^{-4}$'te önemli.
+\textbf{Belirleyici bilinmeyen: $\sigma_d$} (saptırıcı başına statik alan ve roll hatası). Satır 2, 6, 7, 8 onunla
+büyür; gerçek değeri bilinmiyor, makul aralık $10^{-5}$--$10^{-4}$ (tahmin).
 
-\textbf{Açık:} (i) gün içi birikimden ve aynı yöne giden kaymalardan (ısıl döngü) gelen yanlılık — birleşik senaryo;
-(ii) $\sigma_d$'nin gerçek değeri; (iii) büyük kaymada yanlı kısmın büyümesi.
+\textbf{İzleyicinin rolü:} (i) polariteye bağlı kuadrupol kaymasına karşı tek koruma (6~nm $\rightarrow$
+$\sim$1~$\mu$m) ve onu \emph{tespit} edebilecek tek araç; (ii) $\sigma_d\gtrsim3\times10^{-5}$'te istatistik verimi;
+(iii) gün içi birikimi sınırlar (satır 8). Beklenen rastgele kaymalarda, $\sigma_d\lesssim10^{-5}$'te gerekli değil.
+
+\textbf{Açık:} (i) $\sigma_d$'nin gerçek değeri; (ii) kuadrupol manyetik merkezinin polariteyle kayması gerçekte ne
+kadar (BPM'i oynatmaz; izleyicinin 190 kat kazancı yalnız mekanik kayma için sınandı).
 \end{minipage}
 
 \end{document}

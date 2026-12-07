@@ -128,6 +128,32 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    ≳ 3e-5'te süre kazandırır, ~1e-4'te önemli. Açık: gün içi birikimden / aynı yöne giden kaymalardan gelen
    yanlılık (birleşik senaryo ölçmeli; çıktı: gün ortalaması, çift başına değil).
    Harita: revizyon/nedensellik_haritasi.pdf.
+   (Madde 9 bu maddenin "izleyicinin rolü" ve "açık" kısımlarını günceller.)
+
+9. **Kayma büyüklüğü taraması ve mekanizma** (tests/teshis_genlik_tarama.py, tests/teshis_kayma_kendisi.py;
+   σ_d = 1e-5, 6 desen; kaymalar gerçek rms ile; izleyici yok).
+   - Ölçülen: çift başına doğrusal kısım O kuadrupolde 170/μm (0.26 / 0.85 / 2.55 μm → 43 / 144 / 433), saptırıcıda
+     5.8 / 1e-7 (5.3 / 53 / 526); yönden bağımsız kısım B kuadrupolde ≈ 0.47 (Δ/μm)², saptırıcıda ≈ 3.3 (Δ/1e-6)².
+   - **Mekanizma (doğrulandı):** B − taban = −½ D₊(Δ) — kaymanın kendi sahte EDM'sinin yarısı (6+6 desen, oran
+     0.998–0.999, korelasyon 1.000). Neden: D₋ = −D₊ birebir ve D₊ durumun ikinci dereceden fonksiyonu;
+     D̄ = ½[D₊(S0) − D₊(S0+Δ)] = −(S0, Δ çapraz terimi) − ½ D₊(Δ). Tek cümle: **çevirme iki koşuda ortak olanı
+     siler; yalnız bir koşudaki kayma orada yeni bir statik hata gibi davranır.**
+   - Kaymanın hangi polarite koşusunda olduğu değişince (+ sonra − yerine − sonra +) kalan kısım O + B tam
+     işaret değiştirir. Bu yüzden sınır kaymanın büyüklüğünden çok neye bağlı olduğuna bağlıdır:
+     (1) rastgele (her çiftte farklı): söner; polarimetre gürültüsüne (≈200/çift) kuadrupolde ~1.2 μm, saptırıcıda
+     ~3e-6 (/20 dk) eşitlenir; ATL 0.4 μm'de varyans +%12. (2) koşu sırasına bağlı (her çiftte aynı, ör. çevirme
+     sonrası ısınma): +−−+ (ABBA) sırası tam söndürür; sıra hep +− olursa (3)'e döner. (3) polariteye bağlı
+     (− koşusunda makine hep farklı): söndürülemez; 1 hedefe kuadrupolde 6 nm (izleyicisiz), iki demet izleyiciyle
+     ~1 μm (190×; yalnız MEKANİK kayma için sınandı); saptırıcıda 2e-8 (elektrik alanı polariteye bağlamanın
+     fiziksel yolu görülmüyor, tahmin).
+   - Birikmiş kaçıklık 4.7 μm (izleyicisiz ~1 gün), η = 1e-4: |D̄| medyan 0.33 (maks 0.44); 0.3 μm'de 0.07.
+     Kusursuz çevirmede 0.03 (taban).
+   - **İzleyicinin rolü (güncel):** (i) polariteye bağlı kuadrupol kaymasına karşı tek koruma ve onu tespit eden
+     tek araç; (ii) büyük σ_d'de istatistik verimi; (iii) η ile birlikte gün içi birikimi sınırlar. Beklenen
+     rastgele kaymalarda ve σ_d ≲ 1e-5'te gerekli değil.
+   - Açık: kuadrupol manyetik merkezinin polariteyle kayması (BPM'i oynatmaz; izleyici modeli ρ=1 yanlış olur).
+   - Birleşik senaryo notu: birlesik_senaryo.py sırayı +−+− kuruyor; analizde hem (+,−) hem (−,+) komşu çiftleri
+     kullanılmalı ya da sıra +−−+ yapılmalı, yoksa koşu sırasına bağlı kayma polariteye bağlı gibi görünür.
 
 ## 7. Bekleyen kararlar
 
