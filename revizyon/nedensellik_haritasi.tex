@@ -1,0 +1,103 @@
+% nedensellik_haritasi.tex — Kusur kaynaklarından kalan sahte EDM'ye: tek sayfalık harita
+% Derleme: xelatex (iki kez)
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{turkish}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{cozuldu}{HTML}{DFF2E1}
+\definecolor{gerek}{HTML}{FCEBCF}
+\definecolor{acik}{HTML}{F9D9D9}
+\definecolor{kanal}{HTML}{E8EEF8}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\coz}{\cellcolor{cozuldu}çözüldü}
+\newcommand{\ger}{\cellcolor{gerek}gereksinim}
+\newcommand{\acik}{\cellcolor{acik}açık}
+
+\begin{document}
+\fontsize{9.5}{11.2}\selectfont
+
+{\large\textbf{Nedensellik haritası: her kusur hangi yoldan kalan sahte EDM'ye gider, onu ne giderir}}\hfill
+{\small 7 Aralık 2026 · Claude (yapay zekâ asistanı)}
+
+\vspace{4pt}
+\colorbox{kanal}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+\textbf{Zincir.} Kusur $\;\rightarrow\;$ demetin yolu ya da alanlar değişir $\;\rightarrow\;$ spin dönmesi
+$f_\text{CW}$, $f_\text{CCW}$ (hedefin katı; 1 = $10^{-29}~e\cdot$cm $\approx$ 1 nrad/s) $\;\rightarrow\;$ iki kanal:
+\textbf{ortak kanal} $S=\frac12(f_\text{CW}+f_\text{CCW})$ \emph{EDM içermez}; \textbf{EDM kanalı}
+$D=\frac12(f_\text{CW}-f_\text{CCW})$ $\;\rightarrow\;$ iki kuadrupol polaritesinin ortalaması
+$\bar D=\frac12(D_++D_-)$ = \textbf{kalan sahte EDM} $\;\rightarrow\;$ deneyin sonucu: $\sim4\times10^4$ çiftin ortalaması.\\[2pt]
+\textbf{İki ayrı kilit:} ortak kanal \emph{ortak düşey trimle} sıfırlanır (satır 4); EDM kanalındaki sahte terimler
+\emph{polarite çevirmeyle} söner (satır 1, 5). Bunlar birbirinden bağımsızdır.
+\textbf{Söndürmeyi bozan şey:} iki polarite ölçümü arasında ($\approx$20 dk) makinenin değişmesi (satır 2, 6, 7, 8).
+\textbf{İzleyici:} kuadrupole bağlı BPM'ler iki demetin yörüngesini okur; yalnız demetin kuadrupol merkezine uzaklığını ($u$) görür.}}
+
+\vspace{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{0.3cm}L{3.6cm}L{5.6cm}L{1.3cm}L{4.9cm}L{4.4cm}L{1.6cm}@{}}
+\toprule
+& \textbf{Kusur} & \textbf{Ne yapar (yol)} & \textbf{Kanal} & \textbf{Ne giderir} & \textbf{Kalan $\bar D$ (hedefin katı)}
+& \textbf{Durum}\\\midrule
+1 & Kuadrupol kaçıklığı, statik (BBA sonrası $\sim$0.3~$\mu$m) & Yatay $\times$ düşey yörünge çarpımı $\rightarrow$
+geometrik faz; $\propto\sigma^2$ & $D$ & BBA + polarite çevirme (iki demet yer değiştirir: $f_\text{CW}(-g)=f_\text{CCW}(+g)$)
+& çevirmeden 0.02, çevirince 0.015 (taban) & \coz\\
+2 & Kuadrupol kayması, ölçümler arası (yer hareketi, $\sim$0.4~$\mu$m / 20 dk) & İki polaritede makine farklı
+$\rightarrow$ söndürme bozulur; statik saptırıcı hatası (satır 5) varsa büyütülür, $\propto\sigma_d$ & $\bar D$ &
+\textbf{iki demetli izleyici}: her iki yörüngeyi geri getirir (tek demet yalnız kendi okumalarını sıfırlar) &
+$\sigma_d=10^{-5}$: düzeltmesiz 44, tek demet 12, \textbf{iki demet 0.23} (12 desen) & \coz\\
+3 & BPM kayması $\delta$ (BPM ile kuadrupol arası) & İzleyiciyi yanıltır (okuma değişir, demet değişmez) & izleyici &
+BPM'i kuadrupole rijit bağlamak + fitin bunu bilmesi ($\rho=1$) & $\delta\le1~\mu$m'de taban & \coz\\
+4 & Saptırıcı roll'unun ortalaması (birinci mertebe) & Düşey elektrik tekmesi $\rightarrow$ büyük, iki demette aynı
+işaretli dönme & $S$ & Omarov'un ortak düşey trimi: polarimetre $S$'yi dolum başına $\sim10^{-6}$~rad/s ölçer &
+$D$'ye yalnız demet enerjisi farkı $\Delta\delta$ ile sızar: $\approx|S|\cdot2.7\Delta\delta\sim3\times10^{-4}$ & \coz\\
+5 & Saptırıcı alan ($\varepsilon$) ve roll ($\phi$) hatası, statik ($\sigma_d$ / saptırıcı) & $\varepsilon\times\phi$
+geometrik faz; $\approx4(\sigma_d/10^{-6})^2$; \textbf{yörüngeden görülemez} (yalnız ortalaması görülür) & $D$ &
+polarite çevirme (tam söner). Yörünge fiti ve bireysel trim \emph{yapamaz} & çevirmeden $\sigma_d=10^{-5}$'te
+$\sim$400; çevirince taban & \coz\ (ama 2,6,7,8'i büyütür)\\
+6 & Saptırıcı \emph{ortak} alan kayması, ölçümler arası (yüksek gerilim kaynağı) & Bütün saptırıcılar aynı; demetin
+yolunu düzgünce kaydırır; kuadrupol artığı ve $\sigma_d$ ile çarpılır & $\bar D$ & yörünge fiti ortalamasını
+$\sim10^{-8}$ bulur $\rightarrow$ ortak kaynak yeniden ayarlanır (tek demet de yeter) & kayma $10^{-5}$: düzeltmesiz 13,
+\textbf{ayarla 0.04} & \coz\\
+7 & Saptırıcı \emph{bağımsız} kayma, ölçümler arası ($\Delta\varepsilon,\Delta\phi$) & Statik hatayla çarpılır,
+$\propto\sigma_d\cdot\Delta$; \textbf{yörüngeden görülemez} & $\bar D$ & yalnız donanım kararlılığı. $10^{-7}$ =
+4.4~MV/m'de 0.44~V/m $\approx$ Al plakalarda 4~mK (tahmin) & $10^{-7}$: $\sigma_d=10^{-6}$/$10^{-5}$/$3\times10^{-5}$'te
+0.7 / 2.9 / 11 (çift başına) & \ger\ + \acik\\
+8 & Polariteler arası gradyan farkı $\eta$ & Çevrilmiş makine tam ayna değil $\rightarrow$ söndürme eksik;
+$\propto\eta\,\sigma_d^2$ & $\bar D$ & yalnız güç kaynağı tekrarlanabilirliği (tune eşitliğiyle ölçülebilir) &
+$\sigma_d=10^{-5}$: $\eta=10^{-4}$ 0.07, $10^{-3}$ 0.7; $\sigma_d=10^{-4}$: $10^{-4}$ 6 & \ger\\
+-- & BPM ofseti, statik ($\sim$100~$\mu$m) & Mutlak okumayı bozar; simetrik kaçıklıktan ayırt edilemez & izleyici &
+izleyici mutlak değil BBA'dan bu yana \emph{değişimi} kullanır (sürüklenme izleyicisi) & -- & \coz\\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Belirleyici tek bilinmeyen: $\sigma_d$} (yapım ve hizalama sonrası saptırıcı başına bağımsız alan ve roll hatası).
+Satır 2, 6, 7, 8'in hepsi onunla büyür; $\sigma_d$ küçükse (örn. $10^{-6}$) çoğu sorun kaybolur. Gerçek değeri bilinmiyor;
+makul aralık $10^{-5}$--$10^{-4}$ (tahmin).
+
+\textbf{``$10^{-7}$ büyük mü?''} Çift başına bakılırsa evet (satır 7, $\sigma_d=10^{-5}$'te 2.9). Ama deney
+$\sim4\times10^4$ çiftin ortalamasını alır: çiftten çifte \emph{rastgele işaretli} artık $\sqrt N\approx200$ kat küçülür,
+\emph{yanlı} artık küçülmez. Satır 7'nin hangisi olduğu \textbf{henüz sınanmadı} (yanlılık/varyans testi).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{İki demet neden gerekli?} Yalnız satır 2'de: tek demet kendi okumalarını sıfırlar, BPM'ler kayınca bu yörüngeyi
+geri getirmek değildir ve diğer demeti hiç düzeltmez (12 → 0.23). Satır 6'da tek demet de yeter; satır 5 ve 7'de
+hiçbir yörünge yöntemi işe yaramaz.
+
+\textbf{Açık kalan iki soru:} (i) satır 7 ve 2'deki artıklar yanlı mı, rastgele mi; (ii) $\sigma_d$'nin gerçek değeri.
+Birleşik senaryo (bütün satırlar birlikte, 20 dk'lık koşular, bir gün) (i)'yi cevaplayacak biçimde tasarlanmalı.
+
+\textbf{Metinden çıkan kavramlar:} simetrik/antisimetrik ayrışım (ek bölüme), bireysel saptırıcı trimi, tam fit,
+koşullanma, tek polariteli haftalık sahte EDM.
+\end{minipage}
+
+\end{document}
