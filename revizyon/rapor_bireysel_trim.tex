@@ -1,0 +1,201 @@
+% rapor_bireysel_trim.tex — Bireysel saptırıcı trimi: bulgular ve sonuçlar
+% Derleme: xelatex (iki kez)
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{turkish}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\newcommand{\tahmin}{\textit{(tahmin)}}
+\newcommand{\belge}{\textsf{[belgelenmiş]}}
+\newcommand{\yorum}{\textsf{[yorum]}}
+
+\title{Bireysel Saptırıcı Trimi: Bulgular ve Sonuçlar}
+\author{Hazırlayan: Claude (Anthropic yapay zekâ asistanı)\\ \small Makale revizyonu çalışma raporu}
+\date{7 Aralık 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+\noindent Revizyonun ilk turlarında, elektrostatik saptırıcıların alan ve roll hatalarını iki demetli yörünge
+fitiyle kestirip her saptırıcıda ayrı ayrı düzeltmeyi (``bireysel trim'') yöntemin bir parçası olarak önerdik.
+Bu rapor, sonraki testlerin bu öneriyi nasıl değiştirdiğini anlatır. Özetle: bireysel trim, kuadrupoller
+saf bir desenle kaydığında çalışıyor görünüyordu, ama yer hareketi gibi uzun dalgalı kuadrupol kaymasıyla
+birlikte fit kuadrupol kaymasını saptırıcı kaymasından ayıramaz; trim ya işe yaramaz ya da gürültü ekler.
+Statik saptırıcı hataları ise ancak kuadrupol polaritesi çevrilerek söndürülebilir. Ortak (bütün saptırıcılara
+aynı) alan kayması ise fitle iyi kestirilir ve ortak kaynağın yeniden ayarlanmasıyla düzeltilir. Sonuç olarak
+bireysel trim makalede yöntem olarak savunulmamalı; bağımsız saptırıcı kararlılığı bir gereksinim olarak
+verilmeli.
+\end{abstract}
+
+\section{Bağlam: makalenin ana fikri}
+
+\paragraph{Sahte EDM.} Proton EDM deneyi, protonları ``sihirli'' momentumda depolayıp spinin yatay düzlemden
+yavaşça dışarı dönmesini ölçer; $10^{-29}~e\cdot$cm'lik bir EDM yaklaşık 1~nrad/s'lik bir düşey dönme verir
+(bu raporda bütün sahte EDM değerleri bu hedefin katı olarak verilir). Kuadrupollerin birkaç mikronluk kaçıklığı,
+yatay ve düşey kapalı yörüngelerin çarpımından doğan bir geometrik faz yoluyla bu dönmeyi taklit eder.
+
+\paragraph{Omarov şeması.} Ref.~[Omarov ve ark., PRD 105, 032001] sahte EDM'yi üç adımda bastırır: demet
+tabanlı hizalama (BBA), iki ters dönen demet (CW, CCW) ve iki kuadrupol polaritesi. Her polaritede EDM kanalı
+$D=\frac12(f_\text{CW}-f_\text{CCW})$ ölçülür; gerçek EDM burada iki demette zıt işaretlidir. İki polaritenin
+ortalaması
+\begin{equation}
+\bar D=\tfrac12(D_+ + D_-)
+\end{equation}
+gerçek EDM'yi korurken sahte terimleri söndürür. Simülasyonumuzda polarite çevrilince iki demetin sahte
+EDM'si birebir yer değiştirir ($f_\text{CW}(-g)=f_\text{CCW}(+g)$), yani söndürme ideal halkada tamdır \belge.
+Omarov şemasında iki polarite ölçümü arasında yaklaşık 20 dakika (bir dolum, $\sim10^3$~s) geçer.
+
+\paragraph{Revize makalenin hikâyesi.} Söndürmenin tam olması, makinenin iki ölçüm arasında değişmemesine
+bağlıdır. Oysa kuadrupoller, BPM'ler ve saptırıcılar kayar. Makale bu kaymaların söndürmeyi ne kadar bozduğunu
+ve iki demetli bir kapalı yörünge izleyicisinin bunlardan hangisini ne kadar düzelttiğini gösterir;
+düzeltilemeyenler nicel gereksinim olarak verilir. İzleyici polarite çevirmenin alternatifi değil, onun
+çalışmasının koşuludur (ayrıntı: \texttt{HIKAYE\_VE\_NOTASYON.md}).
+
+\paragraph{İzleyici.} Kuadrupollerin hemen yanındaki BPM'ler iki demetin kapalı yörüngesini okur; BPM'ler
+kuadrupole rijit bağlıdır ve fit bunu bilir. Okumaların bir önceki ölçümden bu yana değişimi, tepki matrisleri
+üzerinden kuadrupol kaymasına (ve istenirse saptırıcı hatalarına) fitlenir; kestirilen kuadrupol kayması kuadrupol
+içi dipol düzelticilerle geri alınır.
+
+\paragraph{Saptırıcı hataları.} Her saptırıcının bağıl alan hatası $\varepsilon$ (demeti yatayda saptırır) ve
+roll'u $\phi$ (düşey bir alan bileşeni ekler) vardır. Bunlar üç ayrı yoldan sahte EDM üretir:
+(i) ortalama roll'un birinci mertebe etkisi; bu, Omarov'un ortak düşey trimiyle giderilir.
+(ii) Alan ve roll hatalarının birlikte ürettiği ikinci mertebe ($\varepsilon\times\phi$) geometrik faz.
+(iii) Saptırıcıların ürettiği yörünge kuadrupol kaymasıyla karışır ve izleyiciyi yanıltır.
+Bu rapor (ii) ve (iii) ile ilgilidir.
+
+\section{İlk öneri: bireysel trim}
+
+Fite kuadrupol sütunlarının yanında 48 saptırıcı sütunu eklenir; kestirilen $\hat\varepsilon_i$, $\hat\phi_i$
+her saptırıcıda geri alınır (alan saptırıcı gerilimiyle, roll üst ve alt elektrotlar arasındaki gerilim
+farkıyla). İlk testler olumluydu:
+\begin{itemize}[nosep]
+\item Statik test: $3\times10^{-7}$ rms alan ve roll hatası, 5~$\mu$m saf simetrik kuadrupol kaymasıyla
+birlikte trimden sonra $C=0.010$ (trimsiz 0.75) \belge.
+\item Dinamik test (saatlik fit ve trim, bir hafta): trim artığı birikmez; sahte EDM'yi bir trim aralığında
+biriken kayma belirler ve karesiyle büyür; dakikalık trim gereksinimi yaklaşık bir mertebe gevşetir \belge.
+\end{itemize}
+Bu sonuçlar, ``saptırıcı hataları fitle kestirilip kaynağında trimlenir'' önerisinin dayanağıydı.
+
+\section{Yeni bulgular}
+
+\subsection{Fitin yapısı: tek demet eksik belirli, iki demet kötü koşullu}
+Düzlem başına 48 kuadrupol ve 48 saptırıcı bilinmeyeni vardır.
+\begin{itemize}[nosep]
+\item Tek demet 48 okuma verir: sistem eksik belirlidir; tek demet kuadrupol kaymasını saptırıcı hatasından
+hiç ayıramaz \belge.
+\item İki demet 96 okuma verir: sistem tam rank, ama koşul sayısı $5.6\times10^3$ (yatay) ve $7.9\times10^3$
+(düşey) \belge. Kötü kestirilen yönler, kuadrupol ve saptırıcı tepkilerinin neredeyse paralel olduğu (aralarındaki
+açı 2--3$^\circ$) birkaç bileşimdir.
+\end{itemize}
+
+\subsection{Statik saptırıcı hataları polarite çevirmeyi zorunlu kılar}
+Gerçek makinede yapımdan gelen statik hatalar ($\sigma_d$, saptırıcı başına rms) vardır. İzleyici yalnız
+referanstan bu yana \emph{değişimi} görür; statik saptırıcı yörüngesi de BPM ofsetleriyle ayırt edilemez. Demet
+kuadrupol merkezlerinden geçirildikten sonra polarite çevrilmezse kalan sahte EDM yaklaşık
+$C\approx4(\sigma_d/10^{-6})^2$ ile büyür ($\sigma_d=10^{-5}$'te 136--634; 3 desen) \belge. Polarite çevrilince bu
+terim tam söner. Yani bireysel trim statik hataları gideremez; bunu polarite çevirme yapar.
+
+\subsection{Koşular arası saptırıcı kayması: trim yalnız 1.5--2 kat yardım eder}
+Polarite çevrili şemada iki ölçüm arasında $10^{-7}$ rms bağımsız saptırıcı kayması olduğunda kalan sahte EDM
+statik hatayla kaymanın çarpımıdır ($\propto\sigma_d$). İki demetli fit ve bireysel trim bunu ancak 1.5--2 kat
+azaltır (Şekil~\ref{fig:ozet}b; $\sigma_d=10^{-5}$'te 12 desenin 8'inde hedef aşılır) \belge. Sınırlayan, trimin kendi
+gürültüsüdür: 14~nm BPM gürültüsüyle her fit saptırıcılara $\sim1$--$2\times10^{-7}$'lik kestirim hatası ekler;
+yalnız alan sürüklenen bir testte bile roll bu düzeye çıkar \belge.
+
+\subsection{Yer hareketiyle birlikte: fit iki kaymayı ayıramaz}
+Asıl kırılma birleşik senaryonun tasarımında ortaya çıktı. Kuadrupoller ATL yasasıyla (LEP'te ölçülen yer
+hareketi; uzun dalgalı, düşük harmonikli) kayarken, BPM--kuadrupol kayması ve saptırıcı kaymalarıyla birlikte
+izleyicinin ardışık iki ölçüm arasındaki kuadrupol değişimini ne kadar küçülttüğüne baktık (yörünge düzeyi,
+$\sigma_d=10^{-5}$, 4 desen, ortak alan kayması $10^{-6}$/20 dk):
+
+\begin{table}[H]\centering\small
+\caption{Ardışık koşular arası kuadrupol değişimi (rijit modlar çıkarılmış, $\mu$m, medyan).}\label{tab:atl}
+\begin{tabular}{lcc}\toprule
+& \multicolumn{2}{c}{bağımsız saptırıcı kayması (20 dk'da)}\\\cmidrule(lr){2-3}
+izleyici & $10^{-8}$ & $10^{-7}$\\\midrule
+yok & 0.52 & 0.52\\
+iki demet: kuadrupol + tek ortak saptırıcı sütunu & \textbf{0.08} & 0.77\\
+iki demet: kuadrupol + 48 saptırıcı sütunu (tam fit) & 0.42--0.57 & 0.43--0.59\\
+\quad aynısı + bireysel trim & 0.42--0.57 & 0.43--0.59\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_bireysel_trim.png}
+\caption{(a) Tablo~\ref{tab:atl}'nin özeti (tam fit için eşik $3\times10^{-3}$). (b) Polarite çevrili şemada
+koşular arası $10^{-7}$ saptırıcı kayması: trim yalnız 1.5--2 kat yardım eder. Kesikli çizgi: hedef.}\label{fig:ozet}
+\end{figure}
+
+Bulgular \belge:
+\begin{itemize}[nosep]
+\item \textbf{Tam fit kuadrupol kaymasını düzeltemez.} 48 saptırıcı sütunu eklenince, uzun dalgalı kuadrupol
+kayması saptırıcı kaymasından ayırt edilemez hâle gelir (iki tepkinin neredeyse paralel olduğu yönler tam da
+düşük harmoniklerdedir). Değişim düzeltmesiz durumdakiyle aynı kalır (eşik $10^{-4}$, $10^{-3}$, $3\times10^{-3}$ için
+0.57, 0.47, 0.42~$\mu$m).
+\item \textbf{Bireysel trim gürültü ekler.} Kestirilen saptırıcı hataları geri alınınca bağımsız saptırıcı
+değişimi eşik $10^{-4}$'te $10^{-8}$'den $10^{-6}$'ya çıkar; $3\times10^{-3}$'te $4\times10^{-8}$'de kalır ama hiçbir
+yararı yoktur.
+\item \textbf{Kuadrupol + tek ortak sütun en iyi sürümdür}, ama yalnız bağımsız saptırıcı kayması küçükken:
+$10^{-8}$'de değişimi 0.52'den 0.08~$\mu$m'ye indirir; $10^{-7}$'de saptırıcı kaymasını kuadrupol kayması sanıp
+durumu kötüleştirir (0.77~$\mu$m).
+\end{itemize}
+
+\paragraph{İlk testler neden olumluydu?} Statik ve dinamik trim testlerinde kuadrupol kayması 5~$\mu$m'lik
+\emph{saf simetrik} bir desendi. Simetrik desen, saptırıcı tepkisiyle paralel olan düşük harmonikli yönlere
+düşmez; fit iki kaymayı ayırabiliyordu \yorum. Yer hareketi ise tam o yönlerde güçlüdür. Yani ilk testlerin
+olumlu sonucu, seçilen kuadrupol deseninin bir sonucuydu.
+
+\subsection{Ortak alan kayması: fitle iyi kestirilir}
+Bütün saptırıcılara aynı alan kayması (örneğin ortak bir yüksek gerilim kaynağının kayması) ise büyük ve düzgün bir
+yörünge kayması üretir. Kuadrupol sütunlarına tek bir ortak sütun eklenince ortalaması iyi kestirilir: kestirim
+hatası tek demette $\sim7\times10^{-9}$, iki demette $\sim1$--$5\times10^{-8}$ (kayma $10^{-5}$; hata gürültüden değil
+\%0.2 gradyan model hatasından) \belge. Polarite çevrili şemada ortak kaynağı bu kestirimle yeniden ayarlamak, koşular
+arası $10^{-5}$'lik ortak kaymanın etkisini her $\sigma_d$'de hedefin altına indirir (en kötü 0.24; düzeltmesiz
+$\sigma_d=10^{-5}$'te 13) \belge. Ortak kayma için iki demetin üstünlüğü yoktur.
+
+\section{Sonuçlar}
+\begin{enumerate}
+\item \textbf{Bireysel saptırıcı trimi makalede yöntem olarak savunulmamalı.} Statik hataları polarite çevirme
+söndürür; koşular arası kaymada trim ancak 1.5--2 kat yardım eder; yer hareketiyle birlikte fit kuadrupol ve
+saptırıcı kaymasını ayıramaz ve trim ya etkisiz kalır ya da gürültü ekler.
+\item \textbf{İzleyicinin doğru biçimi: kuadrupol sütunları + tek ortak saptırıcı sütunu.} Kuadrupol kaymasını
+düzeltir, ortak alan kaymasını ortak kaynak ayarıyla giderir.
+\item \textbf{Bağımsız saptırıcı kararlılığı bir gereksinimdir.} İzleyicinin bozulmaması için bağımsız
+saptırıcı kayması iki ölçüm arasında kabaca $10^{-8}$ düzeyinde olmalıdır \tahmin. Kesin sınırı birleşik senaryonun
+spin sonuçları verecek. Bu gereksinim izleyiciden bağımsız olarak da vardır: polarite çevrili şemada koşular
+arası $10^{-7}$'lik bağımsız kayma, $\sigma_d=10^{-5}$'te zaten hedefi aşar.
+\item \textbf{Fiziksel karşılığı} \tahmin: alan için saptırıcılar arası sıcaklık farkının mK düzeyinde tutulması
+(alüminyumda $10^{-7}$ için $\sim4$~mK); roll için tünel eğiminin 20 dakikada $10^{-8}$--$10^{-7}$~rad
+düzeyinde kalması. Literatürde doğrudan bir gereksinim bulunamadı; yüksek gerilim kaynakları için bildirilen
+kararlılık $\sim10^{-5}$/8 saattir.
+\end{enumerate}
+
+\paragraph{Makale ve cevap mektubu için.} Bireysel trim önerisi metinden çıkar; cevap mektubunda, hakemin saptırıcı
+sorusunu izlerken bu önerinin yer hareketiyle birlikte geçerliliğini yitirdiği ve yerine ortak kaynak ayarı ile bir
+kararlılık gereksiniminin konduğu açıkça yazılır.
+
+\paragraph{Açık kalan.} Birleşik senaryonun spin koşusu (laptopta, 864 izleme) bu sonuçları bütün kusurlar birlikteyken
+doğrulayacak ve bağımsız saptırıcı kararlılığı için kesin sınırı verecek.
+
+\paragraph{Reprodüksiyon.} \texttt{revizyon/birlesik\_senaryo.py} (tasarım tanısı ve senaryo),
+\texttt{revizyon/kusurlu\_polarite.py} ($\sigma_d$ taraması), \texttt{revizyon/tests/teshis\_statik\_saptirici.py},
+\texttt{revizyon/saptirici\_testleri.py}, \texttt{revizyon/dinamik\_saptirici.py},
+\texttt{revizyon/sekil\_bireysel\_trim.py}.
+
+\end{document}
