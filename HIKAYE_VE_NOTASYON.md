@@ -71,18 +71,35 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
   testlerde 0.3 μm kullanıldı.
 - Hedef: 10⁻²⁹ e·cm ≙ 1 nrad/s.
 
-## 6. Yeniden yazımdan önce kapatılacak içerik soruları
+## 6. İçerik soruları — cevaplar (2026-12-07)
 
-1. Ortak trimin ölçüm süresi: S'yi <10⁻⁶ rad/s'ye kilitlemek polarimetreyle ne kadar sürer? (cosy_polarimeter.md)
-2. Saptırıcı sütunlarıyla fit: 96 bilinmeyen / 96 okuma (düzlem başına, iki demet) — kare ama kötü koşullu;
-   TSVD'nin neyi kestiğini ve bunun spin için ne anlama geldiğini açıkça yaz.
-3. "Kötü kestirilen yönler yörüngeye az etki eder" cümlesi: gerekçe spin sonuçlarına dayanmalı.
-4. İki demetin koşular arası testte tek demetten neden ~50 kat iyi olduğu: mekanizma (simetrik bileşen mi?)
-   kontrol edilecek; §3'teki paragrafın kalıp kalmayacağı buna bağlı.
-5. σ_d = 0'da ortak kaymanın küçük etkisinin kaynağı.
-6. Ortak kaymayı tek demet de yakalıyor mu?
-7. Birleşik senaryonun tanımı (§5): Δt = 20 dk; kuadrupol ATL, BPM δ, bağımsız + ortak saptırıcı kayması,
-   η, σ_d taraması; izleyici ve ortak kaynak ayarı açık; çıktı D̄.
+1. **Ortak trimin ölçüm süresi** — sorun değil. Polarimetre bütçesi (cosy_polarimeter.md §4.3): tek dolumda
+   (~10³ s) σ ≈ 9×10⁻⁷ rad/s → S, Omarov'un <10⁻⁶ rad/s eşiğinde dolumdan doluma geri beslemeyle tutulur; bizim
+   kaçak sınırımız (~10⁻⁴ rad/s) ilk dolumda sağlanır. Aktüatör: S = 10⁻⁶ rad/s ↔ ortalama roll 3×10⁻¹³ rad ↔
+   ortalama düşey alan 1.4×10⁻⁶ V/m ↔ 4 cm aralıkta ~6×10⁻⁸ V. Zorluk ölçümde değil, trimin çözünürlüğünde
+   (Omarov'un tasarımı; ayrı trim plakaları).
+2. **Saptırıcı sütunlu fit** — tek demet: 48 okuma / 96 bilinmeyen → eksik belirli; kuadrupol kaymasını
+   saptırıcı hatasından ayıramaz. İki demet: 96/96, tam rank, koşul sayısı 5.6×10³ (x), 7.9×10³ (y); 10⁻⁴
+   eşiğinde hiçbir yön kesilmez. Kötü kestirilen yönler, kuadrupol ve saptırıcı tepki alt uzaylarının neredeyse
+   paralel (2–3°) olduğu birkaç bileşimdir. → **"Neden iki demet?" sorusunun ana gerekçesi budur.**
+3. **"Kötü kestirilen yönler"** — doğru gerekçe: kalan saptırıcı hatası, kuadrupol düzeltmesiyle birlikte
+   neredeyse sıfır kapalı yörünge bırakan bir bileşimdir; geometrik faz kapalı yörünge çarpımlarından geldiği
+   için spin etkisi de küçüktür; doğrudan spin izlemesi doğrular (C = 0.010).
+4. **İki demetin ölçümler arası testteki ~70 kat üstünlüğü** (σ_d = 10⁻⁵, 6 desen: tek demet 12.2, iki demet
+   0.17) — simetrik bileşen DEĞİL, rijit kayma DEĞİL: tek demet artığından m=0,1 çıkarılınca 12.3, simetrik
+   bileşen çıkarılınca 11 (teshis_izleyici_mekanizma). Belirleyici olan kapalı yörüngenin geri getirilmesi:
+   düzeltmeden sonra kuadrupollerdeki yörünge değişimi tek demette 0.3–0.8 μm (CW'de daha büyük), iki demette
+   0.07–0.09 μm; iki demetin farkı 0.19–0.29'a karşı 0.015 μm. Tek demet yalnız kendi BPM okumalarını sıfırlar;
+   BPM'ler kayınca (δ) bu, yörüngeyi geri getirmekle aynı şey değildir ve diğer demetin yörüngesi hiç
+   düzeltilmez. D̄ yörünge değişimlerine ve çarpımlarına bağlı olduğundan ~6× yörünge farkı ~70× D̄ farkı verir
+   (yorum). → **Simetrik/antisimetrik paragrafı ana metinden çıkabilir; ek bölüme (4–7 kat formülü) gider.**
+5. **σ_d = 0'da ortak kaymanın etkisi** — BBA sonrası kuadrupol artığıyla çarpım: q0 ölçeği 0 / 1 / 2 →
+   D̄ = 0.005 / 3.1 / 6.2 (ortak Δε = 10⁻⁵). Yani saptırıcılar kusursuz olsa bile, 0.3 μm artıkla ortak kayma
+   ≲3×10⁻⁶ olmalı ya da fitle ayarlanmalı.
+6. **Ortak kaymayı tek demet de yakalar** — yörünge düzeyinde kestirim hatası: tek demet + tek ortak sütun
+   ~7×10⁻⁹, tek demet tam fit ~1.3×10⁻⁸, iki demet tam fit ~5×10⁻⁸ (ε_c = 10⁻⁵; hata gürültüden değil %0.2
+   gradyan model hatasından, kaymanın %0.1–0.5'i). Bu konuda iki demetin üstünlüğü yok.
+7. **Birleşik senaryo** — tasarım önerisi kullanıcıya sunulacak.
 
 ## 7. Bekleyen kararlar
 

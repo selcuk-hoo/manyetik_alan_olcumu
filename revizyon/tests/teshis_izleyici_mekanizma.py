@@ -20,7 +20,7 @@ T = os.path.dirname(os.path.abspath(__file__)); REV = os.path.dirname(T)
 sys.path[:0] = [REV, T]
 OUT = os.path.join(REV, "sonuclar", "teshis_izleyici_mekanizma.jsonl")
 NQ = 48
-W = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+W = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 4
 
 
 def projectors():
