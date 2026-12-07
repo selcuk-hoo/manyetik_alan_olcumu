@@ -138,6 +138,9 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
      0.998–0.999, korelasyon 1.000). Neden: D₋ = −D₊ birebir ve D₊ durumun ikinci dereceden fonksiyonu;
      D̄ = ½[D₊(S0) − D₊(S0+Δ)] = −(S0, Δ çapraz terimi) − ½ D₊(Δ). Tek cümle: **çevirme iki koşuda ortak olanı
      siler; yalnız bir koşudaki kayma orada yeni bir statik hata gibi davranır.**
+   - D₊(Δ) saf çapraz terimdir: saptırıcı kaymasında yalnız φ çevrilince D tam işaret değiştirir (6 desen,
+     göreli fark ≤ 5×10⁻⁴; kuadrupolde x×y için aynısı eskiden biliniyordu). → ε ve φ (x ve y) kaymaları
+     bağımsızsa B'nin desenler üzerinden ortalaması TAM sıfır; ilk 6 desende 5'inin aynı işaretli çıkması rastlantı.
    - Kaymanın hangi polarite koşusunda olduğu değişince (+ sonra − yerine − sonra +) kalan kısım O + B tam
      işaret değiştirir. Bu yüzden sınır kaymanın büyüklüğünden çok neye bağlı olduğuna bağlıdır:
      (1) rastgele (her çiftte farklı): söner; polarimetre gürültüsüne (≈200/çift) kuadrupolde ~1.2 μm, saptırıcıda
