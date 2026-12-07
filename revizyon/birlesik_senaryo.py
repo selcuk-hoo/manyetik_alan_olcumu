@@ -130,6 +130,11 @@ def simulate(cfg):
         pol = 1.0 if k % 2 == 0 else -1.0
         gs = pol * (1.0 + rng.normal(0, P["eta"]))
         runs.append((q["x"].copy(), q["y"].copy(), e["x"].copy(), e["y"].copy(), float(gs)))
+        # u: demetin kuadrupol merkezlerine uzaklığı (iki demet, iki düzlem; gerçek matrislerle): u = T q + TD e − q
+        u = {(pl, bm): M[pl]["T"][bm] @ q[pl] + M[pl]["TD"][bm] @ e[pl] - q[pl] for pl in ("x", "y") for bm in ("ccw", "cw")}
+        if k > 0:
+            ser.setdefault("du", []).append(float(np.sqrt(np.mean([np.mean((u[kk] - u_prev[kk]) ** 2) for kk in u]))))
+        u_prev = u
         rx = A4.remove_plane(q["x"] - q_bba["x"], "x"); ry = A4.remove_plane(q["y"] - q_bba["y"], "y")
         ser["q_rms"].append(float(np.sqrt((np.mean(rx ** 2) + np.mean(ry ** 2)) / 2)))
         ser["ec"].append(float(ec))
@@ -146,7 +151,8 @@ def lin():
         _, ser = simulate(cfg)
         out[ckey(cfg)] = dict(cfg, **ser)
         print(f"{ckey(cfg):22s} kuadrupol kayması (BBA'ya göre, düzlem çıkarılmış) 1 sa {ser['q_rms'][3]*1e6:.3f}"
-              f"  24 sa {ser['q_rms'][-1]*1e6:.3f} μm;  kalan ortak ε {ser['ec'][-1]:+.1e}", flush=True)
+              f"  24 sa {ser['q_rms'][-1]*1e6:.3f} μm;  koşular arası Δu medyan {np.median(ser['du'])*1e6:.3f} μm;"
+              f"  kalan ortak ε {ser['ec'][-1]:+.1e}", flush=True)
     json.dump(out, open(OUT_LIN, "w"))
 
 

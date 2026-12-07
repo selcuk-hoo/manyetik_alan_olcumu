@@ -25,7 +25,7 @@
 
 \title{Bireysel Saptırıcı Trimi: Bulgular ve Sonuçlar}
 \author{Hazırlayan: Claude (Anthropic yapay zekâ asistanı)\\ \small Makale revizyonu çalışma raporu}
-\date{7 Aralık 2026}
+\date{7 Aralık 2026 (sıfır uzayı düzeltmesiyle)}
 
 \begin{document}
 \sloppy
@@ -36,7 +36,8 @@
 fitiyle kestirip her saptırıcıda ayrı ayrı düzeltmeyi (``bireysel trim'') yöntemin bir parçası olarak önerdik.
 Bu rapor, sonraki testlerin bu öneriyi nasıl değiştirdiğini anlatır. Özetle: bireysel trim, kuadrupoller
 saf bir desenle kaydığında çalışıyor görünüyordu, ama yer hareketi gibi uzun dalgalı kuadrupol kaymasıyla
-birlikte fit kuadrupol kaymasını saptırıcı kaymasından ayıramaz; trim ya işe yaramaz ya da gürültü ekler.
+birlikte fit kuadrupol kaymasını saptırıcı kaymasından ayıramaz. Bunun nedeni yapısaldır: BPM'ler kuadrupole
+bağlıyken bağımsız saptırıcı hataları, ortalamaları dışında, okumalarda hiç görünmez.
 Statik saptırıcı hataları ise ancak kuadrupol polaritesi çevrilerek söndürülebilir. Ortak (bütün saptırıcılara
 aynı) alan kayması ise fitle iyi kestirilir ve ortak kaynağın yeniden ayarlanmasıyla düzeltilir. Sonuç olarak
 bireysel trim makalede yöntem olarak savunulmamalı; bağımsız saptırıcı kararlılığı bir gereksinim olarak
@@ -94,15 +95,19 @@ Bu sonuçlar, ``saptırıcı hataları fitle kestirilip kaynağında trimlenir''
 
 \section{Yeni bulgular}
 
-\subsection{Fitin yapısı: tek demet eksik belirli, iki demet kötü koşullu}
-Düzlem başına 48 kuadrupol ve 48 saptırıcı bilinmeyeni vardır.
-\begin{itemize}[nosep]
-\item Tek demet 48 okuma verir: sistem eksik belirlidir; tek demet kuadrupol kaymasını saptırıcı hatasından
-hiç ayıramaz \belge.
-\item İki demet 96 okuma verir: sistem tam rank, ama koşul sayısı $5.6\times10^3$ (yatay) ve $7.9\times10^3$
-(düşey) \belge. Kötü kestirilen yönler, kuadrupol ve saptırıcı tepkilerinin neredeyse paralel olduğu (aralarındaki
-açı 2--3$^\circ$) birkaç bileşimdir.
-\end{itemize}
+\subsection{Temel yapısal gerçek: saptırıcı hataları, ortalamaları dışında, yörüngeden görülemez}
+Düzlem başına 48 kuadrupol ve 48 saptırıcı bilinmeyeni vardır; iki demet 96 okuma verir. BPM'ler kuadrupole
+rijit bağlıyken ($\rho=1$) fit matrisinin 96 tekil değerinden \textbf{47'si pratikte sıfırdır} (en büyüğünün
+$\sim10^{-5}$'i; iki düzlemde de) \belge. Yani kuadrupol konumu ile saptırıcı hatalarının 47 bileşimi hiçbir
+okumayı değiştirmez; okumalardan çıkarılabilen tek saptırıcı bilgisi ortalama (ortak) bileşendir.
+
+Fiziksel anlamı \yorum: rijit BPM, demetin kendi kuadrupolünün merkezine uzaklığını ($u$) okur. Bir saptırıcı
+kayması demetin yolunu değiştirir; kuadrupoller bu yeni yola kaydırılırsa demet yine bütün kuadrupol
+merkezlerinden geçer ve hiçbir okuma değişmez. Bu yüzden hiçbir yörünge yöntemi (K-modülasyonu dahil, çünkü o da
+$u$'yu ölçer) bağımsız saptırıcı hatalarını kuadrupol konumundan ayıramaz.
+
+\emph{Düzeltme:} Raporun ilk sürümünde bu fiti ``kötü koşullu'' (koşul sayısı $\sim10^4$) olarak vermiştim; o hesap
+yanlışlıkla sabit BPM ($\rho=0$) modeliyle yapılmıştı. Doğru tablo sıfır uzayıdır.
 
 \subsection{Statik saptırıcı hataları polarite çevirmeyi zorunlu kılar}
 Gerçek makinede yapımdan gelen statik hatalar ($\sigma_d$, saptırıcı başına rms) vardır. İzleyici yalnız
@@ -156,6 +161,14 @@ $10^{-8}$'de değişimi 0.52'den 0.08~$\mu$m'ye indirir; $10^{-7}$'de saptırıc
 durumu kötüleştirir (0.77~$\mu$m).
 \end{itemize}
 
+\paragraph{Ölçüt düzeltmesi.} Tablo~\ref{tab:atl} kuadrupol \emph{konumuna} bakıyor. Yukarıdaki sıfır uzayı
+nedeniyle, bağımsız saptırıcı kayması varken izleyici kuadrupolleri demetin yeni yoluna götürür; konum ölçütü bunu
+``kötüleşme'' gibi gösterir. Spin için anlamlı ölçüt demetin kuadrupol merkezine uzaklığıdır. Ardışık koşular arası
+değişimi (iki demet, iki düzlem, medyan) \belge: izleyici yokken 7--11~$\mu$m (ağırlıkla ortak alan kaymasından);
+tek demetle 0.24~$\mu$m; iki demetle 0.10~$\mu$m (bağımsız kayma $10^{-8}$) ve 0.50~$\mu$m ($10^{-7}$). Yani iki demetli
+izleyici demeti merkezlerde tutar; $10^{-7}$'de bunu daha kötü yapar. Saptırıcının kendi elektrik etkisi ise hiçbir
+durumda görülmez; spine ne kadar zarar verdiğini yalnız spin izlemesi söyler (birleşik senaryo).
+
 \paragraph{İlk testler neden olumluydu?} Statik ve dinamik trim testlerinde kuadrupol kayması 5~$\mu$m'lik
 \emph{saf simetrik} bir desendi. Simetrik desen, saptırıcı tepkisiyle paralel olan düşük harmonikli yönlere
 düşmez; fit iki kaymayı ayırabiliyordu \yorum. Yer hareketi ise tam o yönlerde güçlüdür. Yani ilk testlerin
@@ -171,15 +184,17 @@ $\sigma_d=10^{-5}$'te 13) \belge. Ortak kayma için iki demetin üstünlüğü y
 
 \section{Sonuçlar}
 \begin{enumerate}
-\item \textbf{Bireysel saptırıcı trimi makalede yöntem olarak savunulmamalı.} Statik hataları polarite çevirme
-söndürür; koşular arası kaymada trim ancak 1.5--2 kat yardım eder; yer hareketiyle birlikte fit kuadrupol ve
-saptırıcı kaymasını ayıramaz ve trim ya etkisiz kalır ya da gürültü ekler.
-\item \textbf{İzleyicinin doğru biçimi: kuadrupol sütunları + tek ortak saptırıcı sütunu.} Kuadrupol kaymasını
-düzeltir, ortak alan kaymasını ortak kaynak ayarıyla giderir.
-\item \textbf{Bağımsız saptırıcı kararlılığı bir gereksinimdir.} İzleyicinin bozulmaması için bağımsız
-saptırıcı kayması iki ölçüm arasında kabaca $10^{-8}$ düzeyinde olmalıdır \tahmin. Kesin sınırı birleşik senaryonun
-spin sonuçları verecek. Bu gereksinim izleyiciden bağımsız olarak da vardır: polarite çevrili şemada koşular
-arası $10^{-7}$'lik bağımsız kayma, $\sigma_d=10^{-5}$'te zaten hedefi aşar.
+\item \textbf{Bireysel saptırıcı trimi ilke olarak mümkün değildir.} Rijit BPM'lerle bağımsız saptırıcı
+hataları yörüngeden görülemez (47 boyutlu sıfır uzayı); trimin dayandığı kestirim bu yönlerde anlamsızdır.
+Statik hataları polarite çevirme söndürür.
+\item \textbf{İzleyicinin doğru biçimi: kuadrupol sütunları + tek ortak saptırıcı sütunu.} Bu, okumalardan
+çıkarılabilecek bilginin tamamıdır: demeti kuadrupol merkezlerinde tutar, ortak alan kaymasını ortak kaynak
+ayarıyla giderir.
+\item \textbf{Bağımsız saptırıcı kararlılığı donanımla sağlanmalıdır}, çünkü hiçbir yörünge yöntemi onu
+göremez. Ne kadar kararlılık gerektiği açıktır: polarite çevrili şemada koşular arası $10^{-7}$'lik bağımsız
+kayma $\sigma_d=10^{-5}$'te çift başına hedefi aşar \belge; ama bu artığın çiftten çifte rastgele mi (deney
+ortalamasında küçülür) yoksa yanlı mı (küçülmez) olduğu henüz sınanmadı. Kesin sınırı yanlılık/varyans testi ve
+birleşik senaryonun spin sonuçları verecek.
 \item \textbf{Fiziksel karşılığı} \tahmin: alan için saptırıcılar arası sıcaklık farkının mK düzeyinde tutulması
 (alüminyumda $10^{-7}$ için $\sim4$~mK); roll için tünel eğiminin 20 dakikada $10^{-8}$--$10^{-7}$~rad
 düzeyinde kalması. Literatürde doğrudan bir gereksinim bulunamadı; yüksek gerilim kaynakları için bildirilen

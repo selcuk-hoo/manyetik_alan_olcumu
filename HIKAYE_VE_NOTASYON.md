@@ -78,10 +78,13 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    kaçak sınırımız (~10⁻⁴ rad/s) ilk dolumda sağlanır. Aktüatör: S = 10⁻⁶ rad/s ↔ ortalama roll 3×10⁻¹³ rad ↔
    ortalama düşey alan 1.4×10⁻⁶ V/m ↔ 4 cm aralıkta ~6×10⁻⁸ V. Zorluk ölçümde değil, trimin çözünürlüğünde
    (Omarov'un tasarımı; ayrı trim plakaları).
-2. **Saptırıcı sütunlu fit** — tek demet: 48 okuma / 96 bilinmeyen → eksik belirli; kuadrupol kaymasını
-   saptırıcı hatasından ayıramaz. İki demet: 96/96, tam rank, koşul sayısı 5.6×10³ (x), 7.9×10³ (y); 10⁻⁴
-   eşiğinde hiçbir yön kesilmez. Kötü kestirilen yönler, kuadrupol ve saptırıcı tepki alt uzaylarının neredeyse
-   paralel (2–3°) olduğu birkaç bileşimdir. → **"Neden iki demet?" sorusunun ana gerekçesi budur.**
+2. **Saptırıcı sütunlu fit — SIFIR UZAYI (düzeltildi 2026-12-07).** BPM'ler kuadrupole bağlıyken (ρ=1) iki
+   demetli [kuadrupol | saptırıcı] fit matrisinin 96 tekil değerinden **47'si ~10⁻⁵ (pratikte sıfır)**, iki
+   düzlemde de. Rijit BPM demetin kuadrupol merkezine uzaklığını (u) okur; kuadrupoller saptırıcı kaymasının
+   yarattığı yeni yola kayarsa hiçbir okuma değişmez. → Bağımsız saptırıcı hataları, ortalamaları dışında,
+   hiçbir yörünge yöntemiyle (K-mod dahil) görülemez; bireysel trim ilke olarak yok; izleyici = kuadrupol +
+   ortak sütun = okumalardaki bilginin tamamı. (Önceki "koşul sayısı 5.6×10³" hesabı yanlışlıkla ρ=0 ile
+   yapılmıştı.) "Neden iki demet?" gerekçesi madde 4'tür (iki yörüngeyi birden geri getirir).
 3. **"Kötü kestirilen yönler"** — doğru gerekçe: kalan saptırıcı hatası, kuadrupol düzeltmesiyle birlikte
    neredeyse sıfır kapalı yörünge bırakan bir bileşimdir; geometrik faz kapalı yörünge çarpımlarından geldiği
    için spin etkisi de küçüktür; doğrudan spin izlemesi doğrular (C = 0.010).
@@ -108,6 +111,10 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    göstermiyordu. Sonuç: izleyici = kuadrupol + ortak sütun; bağımsız saptırıcı kayması kendiliğinden ≲1e-8 /
    20 dk olmalı (r_i = 1e-7'de bu izleyici kaymayı kuadrupole yükleyip kötüleştirir: 0.77 μm). → Gereksinim
    tablosuna girer; "bireysel saptırıcı trimi" makalede yöntem olarak savunulmaz.
+   DÜZELTME (sıfır uzayı, madde 2): "kötüleştirir" kuadrupol KONUMU ölçütüyle. Spin için anlamlı ölçüt demetin
+   kuadrupol merkezine uzaklığı u: ardışık koşular arası Δu (iki demet, iki düzlem) izleyicisiz 7–11 μm, tek
+   demet 0.24, iki demet 0.10 (r_i 1e-8) / 0.50 μm (1e-7). Saptırıcının kendi elektrik etkisinin spine zararı
+   yalnız spin izlemesiyle bilinir.
 
 ## 7. Bekleyen kararlar
 
