@@ -115,3 +115,18 @@
 {"kind": "q", "amp": 3e-06, "sign": 1, "seed": 5, "direction": -1, "f_target": 42276.29692629262, "w1": 0.00011281534992887698}
 {"kind": "q", "amp": 3e-06, "sign": 1, "seed": 5, "direction": 1, "f_target": 41171.44230765503, "w1": 0.00011850394940611937}
 {"kind": "q", "amp": 3e-06, "sign": -1, "seed": 5, "direction": -1, "f_target": 40546.090669775294, "w1": -0.00034282714302479896}
+{"kind": "q", "amp": 3e-06, "sign": -1, "seed": 5, "direction": 1, "f_target": 42681.85078346716, "w1": -3.395154103871565e-05}
+{"kind": "d", "amp": 1e-06, "sign": 1, "seed": 5, "direction": -1, "f_target": 31705.72787359999, "w1": 2.0964902539507758e-05}
+{"kind": "d", "amp": 1e-06, "sign": 1, "seed": 5, "direction": 1, "f_target": 32489.71606180734, "w1": 3.1616111831577395e-05}
+{"kind": "d", "amp": 1e-06, "sign": -1, "seed": 5, "direction": -1, "f_target": 51859.2179185866, "w1": -0.00024388072023135123}
+{"kind": "d", "amp": 1e-06, "sign": -1, "seed": 5, "direction": 1, "f_target": 52084.16401040539, "w1": 5.121291602367089e-05}
+{"kind": "d", "amp": 1e-05, "sign": 1, "seed": 5, "direction": -1, "f_target": -22028.408295199548, "w1": 0.001130144650078667}
+{"kind": "d", "amp": 1e-05, "sign": 1, "seed": 5, "direction": 1, "f_target": -18625.317484802832, "w1": -0.00019947065816767944}
+{"kind": "d", "amp": 1e-05, "sign": -1, "seed": 5, "direction": -1, "f_target": 179500.5823138115, "w1": -0.0012261540618044601}
+{"kind": "d", "amp": 1e-05, "sign": -1, "seed": 5, "direction": 1, "f_target": 177313.04453213856, "w1": 0.00019896701943212684}
+{"kind": "eta", "run": "plus", "seed": 5, "direction": -1, "f_target": 40954.55100029237, "w1": 0.00018227133853911134}
+{"kind": "eta", "run": "plus", "seed": 5, "direction": 1, "f_target": 42866.736564286155, "w1": 0.0004954787482492635}
+{"kind": "eta", "run": "flip", "seed": 5, "direction": -1, "f_target": 42866.63585664905, "w1": 0.000475821563048123}
+{"kind": "eta", "run": "flip", "seed": 5, "direction": 1, "f_target": 40954.55165311648, "w1": 0.00016835367277566191}
+{"kind": "eta", "run": "eta", "seed": 5, "direction": -1, "f_target": 42867.41708062803, "w1": 0.0004893354527071768}
+{"kind": "eta", "run": "eta", "seed": 5, "direction": 1, "f_target": 40953.587959589815, "w1": 0.00013033674196582967}
