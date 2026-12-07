@@ -116,6 +116,19 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    demet 0.24, iki demet 0.10 (r_i 1e-8) / 0.50 μm (1e-7). Saptırıcının kendi elektrik etkisinin spine zararı
    yalnız spin izlemesiyle bilinir.
 
+8. **Yanlılık / varyans (antitetik) testi** (tests/teshis_yanlilik.py; kayma +Δ ve −Δ, izleyici yok;
+   σ_d = 1e-5 12 desen, 3e-5 6 desen). Ayrıştırma: tek kısım O = ½[D̄(+Δ) − D̄(−Δ)] (rastgele), çift kısım
+   B = ½[D̄(+Δ) + D̄(−Δ)] (yanlı).
+   - Kuadrupol kayması 0.3 μm: rms O = 75 / 130; deney sonunda (÷√N, N = 4e4 çift) 0.37 / 0.65; |B| ≤ 0.12.
+   - Bağımsız saptırıcı kayması 1e-7: rms O = 4.5 / 15; deney sonunda 0.02 / 0.08; |B| ≤ 0.09.
+   - |B| ölçüm tabanı (kusursuz çevirme 0.02–0.05) düzeyinde; yanlılık çözülemiyor.
+   **Sonuç:** ölçümler arası kaymalar sistematik değil, EK İSTATİSTİK GÜRÜLTÜ. Doğru kıyas çift başına polarimetre
+   gürültüsü (≈ √N ≈ 200 × hedef). Satır 7'nin "1e-7 gereksinimi" düşer (izin verilen kayma kabaca ×10, doğrusal
+   tahmin; büyük kaymada B'nin büyümesi sınanmadı). İzleyicinin rolü: istatistik verimi — σ_d ≲ 1e-5'te gereksiz,
+   ≳ 3e-5'te süre kazandırır, ~1e-4'te önemli. Açık: gün içi birikimden / aynı yöne giden kaymalardan gelen
+   yanlılık (birleşik senaryo ölçmeli; çıktı: gün ortalaması, çift başına değil).
+   Harita: revizyon/nedensellik_haritasi.pdf.
+
 ## 7. Bekleyen kararlar
 
 - Başlık (sonra konuşulacak).
