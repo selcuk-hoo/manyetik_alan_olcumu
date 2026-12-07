@@ -27,6 +27,9 @@ KP = os.path.join(REV, "sonuclar", "kusurlu_polarite.jsonl")
 SD = 1e-5
 SEEDS = range(6)
 CASES = (("q", 3e-6), ("d", 1e-5))
+# Ek: saptırıcı kaymasında yalnız φ (roll) bileşeninin işareti çevrilir. D₊ saf ε×φ çapraz terimiyse
+# D₊(Δε, −Δφ) = −D₊(Δε, Δφ) → bağımsız ε, φ kaymalarında B'nin desenler üzerinden ortalaması tam sıfır.
+EK = (("d_phi", 1e-5),)
 
 
 def state(t):
@@ -40,7 +43,8 @@ def state(t):
         return k * (qx - q0x), k * (qy - q0y), z, z
     k = t["amp"] / 1e-7
     _, _, ex2, ey2 = S["dd_yok"]
-    return z, z, k * (ex2 - ex), k * (ey2 - ey)
+    sy = -1.0 if t["kind"] == "d_phi" else 1.0
+    return z, z, k * (ex2 - ex), sy * k * (ey2 - ey)
 
 
 def task(t):
@@ -54,7 +58,7 @@ def task(t):
 
 
 def tasks():
-    return [dict(kind=k, amp=a, seed=s, direction=d) for k, a in CASES for s in SEEDS for d in (-1, 1)]
+    return [dict(kind=k, amp=a, seed=s, direction=d) for k, a in CASES + EK for s in SEEDS for d in (-1, 1)]
 
 
 def key(t):
@@ -91,6 +95,12 @@ def ozet():
         if X:
             X, Y = np.array(X), np.array(Y)
             print(f"   oran ölçülen/öngörülen: medyan {np.median(Y / X):.3g};  korelasyon {np.corrcoef(X, Y)[0, 1]:.3f}\n")
+    P = [(s, D(me[("d", 1e-5, s)]), D(me[("d_phi", 1e-5, s)])) for s in SEEDS
+         if len(me.get(("d", 1e-5, s), {})) == 2 and len(me.get(("d_phi", 1e-5, s), {})) == 2]
+    if P:
+        print("saptırıcı 1e-5, yalnız φ çevrilince (saf ε×φ ise D(ε,−φ) = −D(ε,φ)):")
+        for s, a, b in P:
+            print(f"   desen {s}:  D(ε, φ) = {a:9.4g}    D(ε, −φ) = {b:9.4g}    toplam/fark = {(a + b) / (a - b):+.2e}")
 
 
 if __name__ == "__main__":
