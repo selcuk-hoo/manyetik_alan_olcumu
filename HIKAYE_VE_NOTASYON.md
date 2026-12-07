@@ -99,7 +99,15 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
 6. **Ortak kaymayı tek demet de yakalar** — yörünge düzeyinde kestirim hatası: tek demet + tek ortak sütun
    ~7×10⁻⁹, tek demet tam fit ~1.3×10⁻⁸, iki demet tam fit ~5×10⁻⁸ (ε_c = 10⁻⁵; hata gürültüden değil %0.2
    gradyan model hatasından, kaymanın %0.1–0.5'i). Bu konuda iki demetin üstünlüğü yok.
-7. **Birleşik senaryo** — tasarım önerisi kullanıcıya sunulacak.
+7. **Birleşik senaryo** — onaylandı (revizyon/birlesik_senaryo.py). Tasarım sırasında çıkan bulgu
+   (yörünge düzeyi, σ_d = 10⁻⁵, 4 desen, ATL + δ + ortak kayma 10⁻⁶/20 dk): ardışık koşular arası kuadrupol
+   değişimi düzeltmesiz 0.52 μm; iki demet [kuadrupol + tek ortak saptırıcı sütunu] 0.08 μm; iki demet tam fit
+   [kuadrupol + 48 saptırıcı sütunu] 0.42–0.59 μm (eşik 3e-3…1e-4) — tam fit ATL tipi (düşük harmonikli)
+   kuadrupol kaymasını bağımsız saptırıcı kaymasından AYIRAMAZ (iki alt uzay 2–3° paralel yönler); bireysel
+   trim gürültü ekler (1e-4 eşikte ~1e-6). Önceki saptırıcı testlerinin 5 μm saf simetrik deseni bunu
+   göstermiyordu. Sonuç: izleyici = kuadrupol + ortak sütun; bağımsız saptırıcı kayması kendiliğinden ≲1e-8 /
+   20 dk olmalı (r_i = 1e-7'de bu izleyici kaymayı kuadrupole yükleyip kötüleştirir: 0.77 μm). → Gereksinim
+   tablosuna girer; "bireysel saptırıcı trimi" makalede yöntem olarak savunulmaz.
 
 ## 7. Bekleyen kararlar
 
