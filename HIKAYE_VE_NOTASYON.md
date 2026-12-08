@@ -157,6 +157,29 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    - Açık: kuadrupol manyetik merkezinin polariteyle kayması (BPM'i oynatmaz; izleyici modeli ρ=1 yanlış olur).
    - Birleşik senaryo notu: birlesik_senaryo.py sırayı +−+− kuruyor; analizde hem (+,−) hem (−,+) komşu çiftleri
      kullanılmalı ya da sıra +−−+ yapılmalı, yoksa koşu sırasına bağlı kayma polariteye bağlı gibi görünür.
+10. **Başıboş manyetik alan** (tests/teshis_basibos_alan.py, Mac 2026-12-08, 312 spin + 24 yörünge koşusu;
+    sonuclar/MAC_OZET_v3.md; σ_d = 1e-5 desen 0–11 (B'de 0–5), σ_d = 0 desen 0–2; O = alanla doğrusal kısım,
+    hedef biriminde, desenler üzerinden rms).
+   - Yörünge doğrulaması (ideal örgü, 1 nT): N = 0 → 1.55 μm (Lee ve diğ. 1.45), N = 2 → 6.07 / 5.91 μm CW/CCW
+     (Lee 6.84 / 7.07). Motorda N ≠ 0 hatası bu test için düzeltildi (af3d073; N = 0 yolu değişmedi).
+   - **A, kuadrupol içi rastgele alan 1 nT rms** (= polariteye bağlı merkez kayması 2B/g = 9.5 nm rms): O = 2.06
+     (σ_d = 0'da 0.008). Madde 9'daki 170/μm'den beklenen 1.6 ile tutarlı → **alan ≡ kayma eşdeğerliği
+     doğrulandı**; 1 hedef için ≈ 0.5 nT rms (σ_d = 1e-5).
+   - **C, düzelticilerin polariteyle eksik dönmesi κ = 1e-4** (κc ≈ 10 nm rms): O = 0.054 — aynı büyüklükte
+     rastgele kaymadan ~40 kat küçük (neden incelenmedi). Önceki "κ ≲ 5e-5" tahminim fazla kötümserdi; doğrusal
+     ölçekle 1 hedef κ ~ 2e-3 (tahmin).
+   - **B, halka boyu radyal alan B_r = 1 nT·cos Nθ**, iki polaritede aynı, alanın yörüngesi DÜZELTİLMEDEN (Lee ve
+     diğ. kurulumu): N = 0 → O = 0.23; **N = 2 → O = 90** (desenler −90, −149, 6, −21, −15, 133); σ_d = 0'da
+     N = 2 → 0.08. Doğrusal kısım iki polaritede aynı işaretli (L₊ ≈ L₋, fark ≤ %10) → polarite ortalaması
+     silmiyor; CW/CCW farkı da silmiyor. Yorum (doğrulanıyor): alanın düşey yörüngesi yönle işaret değiştirir
+     (manyetik), polariteyle değiştirmez; saptırıcı hatasının yatay yörüngesi (elektrik) ikisiyle de değiştirmez;
+     çarpımları EDM gibi davranır. N = 0 küçük, çünkü düzgün düşey kayma yatay yörüngeyle alan çevrelemez (yorum).
+     Lee ve diğ. saptırıcı başına hata içermediği için bunu göremez.
+   - Sınır (düzeltilmemiş alan, σ_d = 1e-5): 1 hedef için B_r'nin N = 2 bileşeni ≲ 10 pT (doğrusal ölçek, tahmin).
+     Gerçek deneyde alan BBA ve yörünge düzeltmesi sırasında da var; asıl soru düzeltmeden sonra kalan.
+   - Doğrulama koşusu (tests/teshis_basibos_dogrulama.py, desen 0 ve 5): B = 0.3 nT'de doğrusallık; yalnız ε
+     ve yalnız φ ile mekanizma. SONUÇ BEKLENİYOR.
+   - Açık: alanın yörüngesi her polaritede yeniden düzeltildiğinde kalan O (asıl gereksinim).
 
 ## 7. Bekleyen kararlar
 
