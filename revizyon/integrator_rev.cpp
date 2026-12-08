@@ -288,8 +288,13 @@ void get_electromagnetic_fields(double t, const double* r, const double* field_p
         double Br_harm_N = field_params[22];
         double theta_e   = field_params[29];
         if (element_type == 0 && R > 1e-6) {
+            // DÜZELTME (2026-12): yaylarda parçacık her yay girişinde yerel
+            // çerçeveye döndürülür (rotate_all), bu yüzden atan2(Y,X) yalnız
+            // yay İÇİNDEKİ açıdır (0..Phi_def). Halka azimutu θ_e + phi'dir.
+            // Eski kod cos(N·phi) kullanıyordu: N≠0 alan yaylarda ~düzgün
+            // (N=0 gibi) kalıyordu. N=0 için iki ifade özdeştir.
             double phi  = std::atan2(Y, X);
-            double B_r0 = Br_harm_amp * std::cos(Br_harm_N * phi);
+            double B_r0 = Br_harm_amp * std::cos(Br_harm_N * (theta_e + phi));
             B[0] += B_r0 * std::cos(phi);
             B[1] += B_r0 * std::sin(phi);
         } else {
