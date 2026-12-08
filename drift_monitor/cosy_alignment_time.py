@@ -3,7 +3,7 @@
 cosy_alignment_time.py — Spin-tabanlı hizalama (radyal polarizasyon) ölçümü,
 hedef sensitiviteye NE KADAR SÜREDE ulaşır? COSY polarimetre sayılarıyla.
 
-Formül (cosy_polarimeter.md §4.3): sekuler hız (dS_y/dt) çözünürlüğü
+Formül (notlar/cosy_polarimeter.md §4.3): sekuler hız (dS_y/dt) çözünürlüğü
     sigma = sqrt(12) / (A * P * sqrt(N) * T),   N = Ndot * T
  => sigma = sqrt(12) / (A * P * sqrt(Ndot) * T^{3/2})
  => hedef sigma için:  T = [ sqrt(12) / (A*P*sqrt(Ndot)*sigma) ]^{2/3}
@@ -12,7 +12,7 @@ GEÇERLİLİK: tek sürekli ölçüm; T koherans süresini (~1000 s) aşmamalı.
 """
 import numpy as np
 
-# --- COSY polarimetre parametreleri (cosy_polarimeter.md) ---
+# --- COSY polarimetre parametreleri (notlar/cosy_polarimeter.md) ---
 A    = 0.6        # etkin analiz gücü A_y
 P    = 0.8        # demet polarizasyonu
 Ndot = 7e4        # analiz edilen olay hızı [1/s] (dolum başı 7e7 olay / 1000 s)

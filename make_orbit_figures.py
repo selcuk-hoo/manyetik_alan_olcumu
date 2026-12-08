@@ -6,16 +6,16 @@ make_orbit_figures.py — makale figürleri (İngilizce etiketli)
 ve Sınırları" makalesi (makale_orbit_bastirma.md) için analitik figürler.
 C++ GEREKTİRMEZ; per-quad Twiss + kapalı-yörünge makinesi analytic_kmod.py
 yapı taşları üzerine kuruludur (C++ ile %1 içinde doğrulanmış,
-squid_bpm_test.md §5.5).
+notlar/squid_bpm_test.md §5.5).
 
 Üretilen figürler (İngilizce etiket; PNG'ler .gitignore'da → git add -f):
   fig_orbit_suppression.png : ANA figür — ulaşılabilir sahte-EDM vs σ
                               (belgelenmiş zincir: ham/CW-CCW/orbit-düzeltme;
-                              kaynak: omarov.md §10, /tmp scriptleri C++)
+                              kaynak: notlar/omarov.md §10, /tmp scriptleri C++)
   fig_orbit_modes.png       : R'nin SV spektrumu (simetrik içerik renkli)
                               + G_k = C/|Q²-k²| kazanç yasası
   fig_orbit_breathing.png   : dağıtık-frekans per-quad K-mod'un optik-nefesle
-                              çöküşü (squid_bpm_test.md §5-6 reprodüksiyonu)
+                              çöküşü (notlar/squid_bpm_test.md §5-6 reprodüksiyonu)
   fig_orbit_lockin.png      : tek-frekans ΔR + lock-in: corr tuzağı ve
                               simetrik-bileşen hatası vs β-beat (§9.5 repro)
 
@@ -146,7 +146,7 @@ def panel_label(ax, s):
 
 # ═════════════════════════════════════════════════════
 # FIG 1 (ANA): ulaşılabilir sahte-EDM vs σ
-#   Sayılar: omarov.md §10 (C++, /tmp/cwccw_telafi, orbit_duzeltme):
+#   Sayılar: notlar/omarov.md §10 (C++, /tmp/cwccw_telafi, orbit_duzeltme):
 #   σ=10 μm'de ham≈1000×, +CW/CCW→474×, +orbit-düzeltme→62× hedef; f ∝ σ².
 # ═════════════════════════════════════════════════════
 
@@ -278,7 +278,7 @@ def fig_modes():
 
 # ═════════════════════════════════════════════════════
 # FIG 3: optik-nefes — dağıtık-frekans per-quad K-mod'un çöküşü
-#   squid_bpm_test.md §5-6 reprodüksiyonu (analitik; C++ ile %1 doğrulanmıştı)
+#   notlar/squid_bpm_test.md §5-6 reprodüksiyonu (analitik; C++ ile %1 doğrulanmıştı)
 # ═════════════════════════════════════════════════════
 
 def fig_breathing(eps=0.02, seed=0):

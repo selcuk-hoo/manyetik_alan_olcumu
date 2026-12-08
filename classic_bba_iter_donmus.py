@@ -4,7 +4,7 @@ classic_bba_iter_donmus.py — classic_bba_iter.py ile aynı, sahte EDM donmuş 
 ve geçiş başına kalan desenler revizyon/sonuclar/ altında saklanır.
 
 classic_bba_iter.py — İTERATİF BBA: β-beat/nefes çöküşünün çözümü testi
-(separation_bba_testleri.md §5.2)
+(notlar/separation_bba_testleri.md §5.2)
 
 Teşhis: β-beat %1 altında BBA çöküyordu çünkü modülasyon, DİĞER kaçık quad'ların
 kurduğu büyük (0.37 mm) yörüngeyi "nefes"le yeniden taşır ve β-beat bu nefesi

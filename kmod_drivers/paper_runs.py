@@ -7,7 +7,7 @@ git'e girer — .npy/.npz gitignore'da olduğundan JSON seçildi):
   sigma  : sahte-EDM vs σ (2.5/5/10 μm × seeds) → σ²-üssü p doğrulaması
            (Fig: log-log eğim ~2; Omarov Fig. 9a karşılığı)
   gscale : sahte-EDM vs quad gradyanı (0.21/0.40/0.69 T/m, AYNI kaçıklık deseni)
-           → yüksek-Q'nun g³ cezası (Fig 7; akilli_duzeltme.md §6.15.1)
+           → yüksek-Q'nun g³ cezası (Fig 7; notlar/akilli_duzeltme.md §6.15.1)
 
 Kullanım:
   python3 kmod_drivers/paper_runs.py sigma  -w 4 --seeds 3
@@ -166,7 +166,7 @@ def fast_measure_signed(dx, dy, n_turns=14, t2=3e-4):
 
 def sym_anti_patterns(seed, rms=10e-6):
     """Rastgele 48-vektörün hücre-içi simetrik/antisimetrik projeksiyonları,
-    RMS'e normalize (dikey desenler; CR-ayrım körlük testi, omarov.md §9.3)."""
+    RMS'e normalize (dikey desenler; CR-ayrım körlük testi, notlar/omarov.md §9.3)."""
     rng = np.random.default_rng(9000 + seed)
     v = rng.normal(0, 1.0, NQ)
     sym = np.empty(NQ); anti = np.empty(NQ)

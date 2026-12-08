@@ -789,7 +789,7 @@ tam da bu artıkla çakıştığından, orbit-tabanlı izleme onu bastıramaz; b
 kolaborasyonunun CR demet ayrımı, spin-tabanlı hizalama ve SQUID-BPM'e yönelmesinin
 zaten bilinen gerekçesidir [Omarov 2022; Anastassopoulos 2016]. Çalışmamız bu kör
 noktaya *yörünge tarafından* kesin bir gözlenebilirlik sınırı koyar.
-(İleri yönde açık bir kanal: ayrı bir incelemede [`berry.md`], sahte EDM'nin
+(İleri yönde açık bir kanal: ayrı bir incelemede [`notlar/berry.md`], sahte EDM'nin
 *ölçülen yörüngenin* alan-ağırlıklı bilineer bir fonksiyoneli olarak — inversiyon
 gerektirmeden — öngörülebildiğine dair ön kanıt bulduk; bu, kör alt-uzayı *ileri-
 ölçümle* kısmen geri kazanma ihtimalini açar ama analitik türetme gerektirir.)

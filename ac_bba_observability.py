@@ -2,7 +2,7 @@
 """
 ac_bba_observability.py — Per-quad AC-BBA gözlenebilirlik analizi.
 
-Çekirdek fizik sorusu (kmod_bba_plani.md §8.1): tüm quad'lar K-modüle edildiğinde
+Çekirdek fizik sorusu (notlar/kmod_bba_plani.md §8.1): tüm quad'lar K-modüle edildiğinde
 hizalama hatalarını hangi ÖLÇÜM geri-çatabilir?
 
   (A) UNIFORM-frekans ΔR  : iki gradyanda kapalı-yörünge FARKI Δy = ΔR·dy → dy=ΔR⁻¹Δy.

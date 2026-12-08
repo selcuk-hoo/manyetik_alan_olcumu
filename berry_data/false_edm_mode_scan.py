@@ -197,7 +197,7 @@ def measure_dSy_dt(hist, t_array):
 def measure_dSy_dt_model(sy, t, n_osc=6, return_fit=False):
     """Seküler (gerçek sahte-EDM) eğimi, salınımları model fitiyle ÇIKARARAK ölç.
 
-    SORUN (bkz. false_edm_harmonic_sinir.md tanısı): stroboskopik S_y(n) saf
+    SORUN (bkz. notlar/false_edm_harmonic_sinir.md tanısı): stroboskopik S_y(n) saf
     seküler bir doğru değildir; genliği misalignment ile DOĞRUSAL büyüyen
     sınırlı salınımlar (betatron kirlenmesi + yavaş spin-tune dalgası) taşır.
     Düz `polyfit(...,1)` bu salınımların yerel eğimini seküler sürüklenme

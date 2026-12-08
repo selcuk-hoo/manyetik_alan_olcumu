@@ -22,7 +22,7 @@ Soru: gerçek bir halkada kuadrupolün etkin merkezi polariteyle ne kadar kayar?
   (pdftotext ile tam metin tarandı: "polarit", "hysteres", "reproduc", "magnetic cent", "switch").
 - Aynı makalede (Tablo, hibrit halka satırı): "Need to demonstrate strict stability of E-field direction with
   magnetic field flips." — yani çevirmeler arası kararlılık açık bir gereksinim olarak anılıyor, nicel değil.
-- `PROJE_ANALIZI_VE_ONERILER.md` ve `makale_orbit_bastirma_en_v2.tex` (satır 427): manyetik merkez = mekanik
+- `notlar/PROJE_ANALIZI_VE_ONERILER.md` ve `makale_orbit_bastirma_en_v2.tex` (satır 427): manyetik merkez = mekanik
   merkez + B_dipol-hata / g. Polarite bağlamında kullanılmamış.
 
 ## Dış literatür

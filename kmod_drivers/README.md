@@ -1,6 +1,6 @@
 # kmod_drivers/ — all-quad AC-BBA estimator sürücüleri (sistematik bütçe)
 
-Bu klasör, `kmod_bba_sonuclar.md`'deki **sistematik bütçe** (β-beating, quad-tilt,
+Bu klasör, `notlar/kmod_bba_sonuclar.md`'deki **sistematik bütçe** (β-beating, quad-tilt,
 CW/CCW) sayılarını üreten C++ spin-estimator sürücülerini içerir. Repoda kalıcıdır
 (paper claim'lerini ürettikleri için; `/tmp` ephemeral'dir → kaybolur).
 
@@ -35,7 +35,7 @@ Tek estimator koşumu ~250 s (azaltılmış ayar, 4 çekirdek). Ensemble'lar:
 cwccw_ens 80 koşum ~50 dk; tiltscan 24 koşum ~25 dk. `bash build_integrator.sh`
 önce çalıştırılmış olmalı (C++ kütüphane).
 
-## Sonuç haritası (hangi sürücü → `kmod_bba_sonuclar.md` hangi bölüm)
+## Sonuç haritası (hangi sürücü → `notlar/kmod_bba_sonuclar.md` hangi bölüm)
 - `fast_est calib/sweep` → §4 (linchpin, p=2.002, β-beating)
 - `fast_est tilt` → §7.3(b) (tilt doğrudan kanalı)
 - `cwccw_ens` → §7.3.1 (CW/CCW+flip tilt'i gidermez; ODD/EVEN≈1.3–1.9)

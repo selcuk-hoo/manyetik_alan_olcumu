@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 classic_bba_sim.py — T5: null-arayan KLASİK BBA'nın simetrik-mod performansı
-(separation_bba_testleri.md §3; analitik per-quad Twiss, nefes DAHİL)
+(notlar/separation_bba_testleri.md §3; analitik per-quad Twiss, nefes DAHİL)
 
 Soru: her quad'ı tek tek modüle edip demeti YEREL bump'la tarayarak tepkinin
 null'unu bulmak (klasik BBA), simetrik (orbit-kör) kaçıklık bileşenini de

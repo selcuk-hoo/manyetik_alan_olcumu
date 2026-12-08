@@ -2,7 +2,7 @@
 """
 ac_bba_linchpin.py — LINCHPIN testi: all-quad AC-BBA → kalan sahte-EDM.
 
-Soru (kmod_bba_plani.md §6.2): 48-quad K-modülasyon → per-quad demet-quad ofset
+Soru (notlar/kmod_bba_plani.md §6.2): 48-quad K-modülasyon → per-quad demet-quad ofset
 ölçümü → düzeltme → KALAN geometrik-faz sahte-EDM, gerçekçi koşullarda
 (kapasitif-BPM gürültüsü, sonlu modülasyon derinliği, optik-model β-beating)
 hedefin (1 nrad/s) altına iner mi?

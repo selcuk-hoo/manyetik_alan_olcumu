@@ -846,7 +846,7 @@ b'nin k=2 bileşeninden (~0.7 μm) ~2400× büyük.
 k=2'nin, kendisinden 20–30× büyük k=4,6,8 ve 100 μm BPM ofseti yanında
 %0.6 hatayla çözülmesi tek bir hileden değil, üç bağımsız mekanizmadan
 geliyor. Hepsi doğrudan R'den hesaplanabilir (ayrıntılı türetim:
-`FOURIER_REKONSTRUKSIYON.md` §13c).
+`notlar/FOURIER_REKONSTRUKSIYON.md` §13c).
 
 **1. Tune rezonansı modları seçici güçlendiriyor.** Her modun R kazancı
 $\|RF_k\|$ tune yakınlığıyla belirleniyor:
@@ -1041,7 +1041,7 @@ Kapalı yörünge $y_\text{CO}(s_j) = \sum_k R_{jk}\,\Delta y_k$ ve
 $R_{jk} \propto \sqrt{\beta_j \beta_k}$ olduğundan bu toplam
 **beta fonksiyonuyla ağırlıklandırılmış** bir büyüklüktür.
 
-> **⚠️ Düzeltme (bkz. §19.1, `false_edm_harmonic_sinir.md §13`).** Sonraki çalışma
+> **⚠️ Düzeltme (bkz. §19.1, `notlar/false_edm_harmonic_sinir.md §13`).** Sonraki çalışma
 > yukarıdaki **doğrusal (dy-only)** terimin küçük ve büyük ölçüde **sönen** bir
 > katkı olduğunu gösterdi. Baskın falso EDM **kuadratiktir (σ²)** ve **dx·dy
 > geometrik (Berry) faz** kanalından gelir (yatay × dikey kaçıklık çarpımı). Yani
@@ -1089,7 +1089,7 @@ hesaplanıp tek bir quad'ı modüle ederek hedeflenmesi düşünülmüştü.
 > doğrusal hedefleme baskın kanalı yakalamaz. Doğrusal terim gerçek ama küçük ve
 > sönen bir katkıdır. Falso EDM'in baskın kısmı kapalı yörüngeye görünmez (§19.2)
 > ve ölçümü/iptali spin + CW/CCW + quad-flip gerektirir (Omarov SBA;
-> `omarov_symmetric_hybrid.md`).
+> `notlar/omarov_symmetric_hybrid.md`).
 
 ### Quad tilt (skew kuplaj)
 
@@ -1117,11 +1117,11 @@ her BPM'in kazanç hatası tahmin edilebilir. Gradyan modülasyonu
 | `reconstruction.py` | Hedefli, Greedy, LASSO, çok-konfig rekonstrüksiyon (tam çıktı) |
 | `fourier_reconstruct.py` | Temiz Fourier kalite raporu: hedefli fit + CLEAN (LASSO/greedy yok) |
 | `bozoki_ls.py` | Bozoki 1989 vs R-matris vs CLEAN karşılaştırması |
-| `FOURIER_REKONSTRUKSIYON.md` | Fourier yönteminin pedagojik derinlemesine anlatımı |
-| `false_edm_harmonic_sinir.md` | **Sahte EDM ana günlüğü** (§1–15) |
-| `trim_yontemi_pedagojik.md` | İki-kademe trim (orbit + spin) sıfırdan anlatım |
-| `cosy_polarimeter.md` / `omarov_symmetric_hybrid.md` | Literatür özetleri (polarimetre / SBA) |
-| `PROJE_ANALIZI_VE_ONERILER.md` / `YÖNTEM.md` | Analiz/beyin fırtınası ve matematiksel türetimler |
+| `notlar/FOURIER_REKONSTRUKSIYON.md` | Fourier yönteminin pedagojik derinlemesine anlatımı |
+| `notlar/false_edm_harmonic_sinir.md` | **Sahte EDM ana günlüğü** (§1–15) |
+| `notlar/trim_yontemi_pedagojik.md` | İki-kademe trim (orbit + spin) sıfırdan anlatım |
+| `notlar/cosy_polarimeter.md` / `notlar/omarov_symmetric_hybrid.md` | Literatür özetleri (polarimetre / SBA) |
+| `notlar/PROJE_ANALIZI_VE_ONERILER.md` / `notlar/YÖNTEM.md` | Analiz/beyin fırtınası ve matematiksel türetimler |
 
 > Not: aşağıdaki "Hızlı Başlangıç" reçetelerinde geçen `test_kmod_reconstruction.py`
 > kaldırıldı (mantığı git geçmişinde). Eşdeğer akış: `build_response_matrix.py`
@@ -1352,8 +1352,8 @@ Bu bir yazılım hatası değil, yöntemin fiziksel sınırı.
 
 Yukarıdaki §1–18 projenin **"kapalı yörüngeden hizalama ölç"** dönemini anlatır.
 O dönemden sonra odak **sahte EDM**'e kaydı ve asıl fiziksel sonuçlar orada çıktı.
-Bu bölüm, ayrıntılı günlükler (`false_edm_harmonic_sinir.md`,
-`trim_yontemi_pedagojik.md`, `omarov_symmetric_hybrid.md`, `cosy_polarimeter.md`)
+Bu bölüm, ayrıntılı günlükler (`notlar/false_edm_harmonic_sinir.md`,
+`notlar/trim_yontemi_pedagojik.md`, `notlar/omarov_symmetric_hybrid.md`, `notlar/cosy_polarimeter.md`)
 için bir harita ve özettir.
 
 ### 19.1 Sahte EDM nereden geliyor? — dx·dy geometrik faz, σ² ölçekleme
@@ -1371,7 +1371,7 @@ dS_y/dt), kaçıklıkla **kuadratik** ölçeklenir ve asıl kanal **dx·dy geome
 > örneklemesi** (sx,sy=±1 dört kombinasyon ortalaması) + **model-fit estimator**
 > [S_y(t)=a+bt+Σ_k(c_k cos+d_k sin), yalnız sekuler b çekilir] kullanılır. Düz
 > polyfit veya tek-parçacık CO=True YANLIŞ sonuç verir — bu hata defalarca yapıldı.
-> Ayrıntı: `false_edm_harmonic_sinir.md §13`.
+> Ayrıntı: `notlar/false_edm_harmonic_sinir.md §13`.
 
 ### 19.2 Kapalı yörünge neden yetmiyor? — gözlenebilirlik no-go'su
 
@@ -1385,21 +1385,21 @@ $$G_k = \frac{C}{|Q_{\text{eff}}^2 - k^2|}, \qquad C\approx 24.8,\ Q_{\text{eff}
 k≈24 ≫ Q≈2.7 olduğundan bu kanal ~1/k² bastırılır → **kapalı yörüngeye neredeyse
 görünmez**. Sonuç: yörünge-tabanlı yeniden çatım bir **gözlenebilirlik tabanına
 (~1.8×10⁻⁴)** çarpar ve **6 farklı metot** (R-LS, CLEAN, Bozoki, R⁻¹, TSVD) aynı
-tabana takılır — bu, metodun değil fiziğin sınırıdır (`false_edm_harmonic_sinir.md
+tabana takılır — bu, metodun değil fiziğin sınırıdır (`notlar/false_edm_harmonic_sinir.md
 §14`).
 
 **No-go (operasyonel hilelere karşı):** quad-flip, tün taraması, aile k-mod, ORM
 — hiçbiri bu yüksek-k kanalı açmaz, çünkü tünü k≈24'e yaklaştırmak (24-hücreli
 halkada yapısal rezonans) mümkün değil. Görünür kılmanın yolları yalnız *yerel*
 (per-quad k-mod), *bilineer* (ikinci-derece yörünge imzası) ya da *spin*'dir;
-ilk ikisi operasyonel/efor açısından ağır bulundu (`omarov_symmetric_hybrid.md §9`).
+ilk ikisi operasyonel/efor açısından ağır bulundu (`notlar/omarov_symmetric_hybrid.md §9`).
 
 ### 19.3 İki-kademe mimari ve spin yolunun durumu
 
 - **Kademe 1 — Yörünge-trim:** antisimetrik (k≤4) yığını bedava (BPM, her tur)
   kaldırır; tek başına ~2.7× — simetrik tabana çarpar (yetmez).
 - **Kademe 2 — Spin ölç-trim:** simetrik artığı ~6000× temizler (→1.6×10⁻⁷),
-  CW/CCW + quad-flip ile <1 nrad/s hedefine taşınır (`trim_yontemi_pedagojik.md`).
+  CW/CCW + quad-flip ile <1 nrad/s hedefine taşınır (`notlar/trim_yontemi_pedagojik.md`).
 
 **Literatür kıyası (stratejik karar).** Saf spin yolunda özgün katkı dardır:
 Omarov spin-tabanlı hizalamayı (SBA) + *yükselt-sonra-söndür* (bilinen B_x/B_y
@@ -1407,20 +1407,20 @@ düğmesiyle bilinmeyen alanı amplifiye edip hızlı ölç → istatistik duvar
 CR/quad-flip iptalini yayınlamış. Polarimetre istatistiği (COSY: A_y≈0.6, verim
 %1.1, >10¹² olay/yıl) sahte-EDM'i 10⁻⁹ rad/s seviyesinde *doğrulamanın* bir
 EDM-ölçümü kadar süreceğini gösteriyor; ama Omarov artığı bu seviyede ölçmüyor,
-yükseltip ölçüyor. Ayrıntı: `cosy_polarimeter.md`, `omarov_symmetric_hybrid.md §8`,
-`false_edm_harmonic_sinir.md §15`.
+yükseltip ölçüyor. Ayrıntı: `notlar/cosy_polarimeter.md`, `notlar/omarov_symmetric_hybrid.md §8`,
+`notlar/false_edm_harmonic_sinir.md §15`.
 
 **Açık stratejik soru:** Katkı, yörünge tarafındaki **kesin gözlenebilirlik
 (no-go) teoreminde** mi, yoksa henüz denenmemiş basit bir gözlemlenebilirde mi?
-(Güncel `YAPILACAKLAR.md` ve yukarıdaki günlükler.)
+(Güncel `notlar/YAPILACAKLAR.md` ve yukarıdaki günlükler.)
 
 ### 19.4 Belge haritası
 
 | Konu | Belge |
 |------|-------|
-| Sahte EDM ∝ dx·dy, σ²; doğru estimator | `false_edm_harmonic_sinir.md §13` |
-| Yörünge gözlenebilirlik tabanı; 6 metot aynı tabana | `false_edm_harmonic_sinir.md §14` |
-| İki-kademe (orbit + spin) trim pedagojik | `trim_yontemi_pedagojik.md` |
-| COSY polarimetre + EDM zaman bütçesi | `cosy_polarimeter.md` |
-| Omarov SBA + no-go kanal araştırması | `omarov_symmetric_hybrid.md §8–9` |
-| Stratejik karar (spin yolunda katkı sınırı) | `false_edm_harmonic_sinir.md §15` |
+| Sahte EDM ∝ dx·dy, σ²; doğru estimator | `notlar/false_edm_harmonic_sinir.md §13` |
+| Yörünge gözlenebilirlik tabanı; 6 metot aynı tabana | `notlar/false_edm_harmonic_sinir.md §14` |
+| İki-kademe (orbit + spin) trim pedagojik | `notlar/trim_yontemi_pedagojik.md` |
+| COSY polarimetre + EDM zaman bütçesi | `notlar/cosy_polarimeter.md` |
+| Omarov SBA + no-go kanal araştırması | `notlar/omarov_symmetric_hybrid.md §8–9` |
+| Stratejik karar (spin yolunda katkı sınırı) | `notlar/false_edm_harmonic_sinir.md §15` |

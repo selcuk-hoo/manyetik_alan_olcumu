@@ -17,7 +17,7 @@ Model (her düzlem ayrı, BBA kalibrasyonu SONRASI fark okuması):
   Statik BPM ofseti ve BBA artığı referans okumada sadeleşir (fark ölçümü).
 
 Düzeltme: makaledeki gibi, kuadrupol içindeki manyetik düzeltici ≡ merkez kayması
-(separation_bba_testleri.md §2.5); etkin artık m' = Δm − ĉ. Sahte EDM yalnız m''ye
+(notlar/separation_bba_testleri.md §2.5); etkin artık m' = Δm − ĉ. Sahte EDM yalnız m''ye
 bağlıdır (alan g·(x−m')).
 
 Kestiriciler (hepsi TSVD, rcond=0.01 — makaledeki twobeam_oc.py ile aynı):

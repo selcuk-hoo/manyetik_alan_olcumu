@@ -73,7 +73,7 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
 
 ## 6. İçerik soruları — cevaplar (2026-12-07)
 
-1. **Ortak trimin ölçüm süresi** — sorun değil. Polarimetre bütçesi (cosy_polarimeter.md §4.3): tek dolumda
+1. **Ortak trimin ölçüm süresi** — sorun değil. Polarimetre bütçesi (notlar/cosy_polarimeter.md §4.3): tek dolumda
    (~10³ s) σ ≈ 9×10⁻⁷ rad/s → S, Omarov'un <10⁻⁶ rad/s eşiğinde dolumdan doluma geri beslemeyle tutulur; bizim
    kaçak sınırımız (~10⁻⁴ rad/s) ilk dolumda sağlanır. Aktüatör: S = 10⁻⁶ rad/s ↔ ortalama roll 3×10⁻¹³ rad ↔
    ortalama düşey alan 1.4×10⁻⁶ V/m ↔ 4 cm aralıkta ~6×10⁻⁸ V. Zorluk ölçümde değil, trimin çözünürlüğünde

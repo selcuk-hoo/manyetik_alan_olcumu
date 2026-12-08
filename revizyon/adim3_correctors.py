@@ -3,7 +3,7 @@
 
 Düzeltici aileleri (her düzlem için 48'er):
   Mq  : kuadrupol İÇİNDE manyetik dipol ≡ kuadrupol merkez kayması (makalenin örtük modeli,
-        separation_bba_testleri.md §2.5). Tekme CCW'de işaret çevirir.
+        notlar/separation_bba_testleri.md §2.5). Tekme CCW'de işaret çevirir.
   Md  : saptırıcı konumunda manyetik dipol (yatay: düşey B_v, düşey: radyal B_r) [T].
         Tekme CCW'de işaret çevirir → FARK kanalı.
   Ed  : saptırıcı konumunda elektrostatik düzeltici (yatay: alan trimi ε, düşey: roll φ).

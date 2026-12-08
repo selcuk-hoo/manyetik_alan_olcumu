@@ -1,4 +1,4 @@
-# w_i agirlik profili: ogrenilen cekirdek halka boyunca nerede yogun? (berry.md §5)
+# w_i agirlik profili: ogrenilen cekirdek halka boyunca nerede yogun? (notlar/berry.md §5)
 # tracker GEREKMEZ; run1/run2 npz'den calisir. Cikti: berry_weights.png
 import numpy as np, os
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

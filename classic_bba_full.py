@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-classic_bba_full.py — T5 UÇTAN-UCA C++ SONUCU (separation_bba_testleri.md §5.1)
+classic_bba_full.py — T5 UÇTAN-UCA C++ SONUCU (notlar/separation_bba_testleri.md §5.1)
 
 Tam zincir, tamamı gerçek dinamikle (C++):
   1) 47 quad × 2 düzlem klasik BBA: quad_dG modülasyonu + komşu-düzeltici

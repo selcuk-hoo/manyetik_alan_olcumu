@@ -64,7 +64,7 @@ Proton EDM deneyinin ilk önerileri tamamen elek- gevşetilir.
 trostatik, zayıf-odaklamalı halka tasarımına dayanıy-             Dolayısıyla bu makalenin amacı klasik kapalı-
 ordu [2]; baskın sistematik ortalama dikey manyetik yörünge/k-modülasyon yöntemini bu yerleşik strate-
 alandı. Demet dinamiğini ve kararlılığı iyileştirmek jinin yerine koymak değildir. Aksine, mevcut BPM
-   ∗ Taslak v0.1 (2026-06-19).     makale-taslagi-2.md ve
+   ∗ Taslak v0.1 (2026-06-19).     notlar/makale-taslagi-2.md ve
                                                                altyapısıyla sürekli, ucuz ve fizik-veri-toplamayı boz-
 drift_monitor/ test sonuçlarından konsolide edilmiştir; başlık madan çalışabilen bir tamamlayıcı online drift iz-
 geçicidir.                                                     leyicinin neyi başarabileceğini ve nerede yapısal olarak

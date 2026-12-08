@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-classic_bba_cpp_check.py — T5'in C++ doğrulaması (separation_bba_testleri.md §3)
+classic_bba_cpp_check.py — T5'in C++ doğrulaması (notlar/separation_bba_testleri.md §3)
 
 Null-arayan klasik BBA'nın analitik sonucunu (simetrik mod dahil merkezler
 gürültü-sınırlı ölçülür) GERÇEK demet dinamiğiyle sınar: seçilen birkaç quad
@@ -10,7 +10,7 @@ için modülasyon tepkisi A(δ) iki kapalı-yörünge farkıyla (quad_dG aç/kap
 - Modülasyon: quad_dG[i] = ε (C++ per-quad kesirsel gradyan) — cell-0 QF
   (QUAD_F_MOD, quad_dG'yi OKUMAZ; CLAUDE.md tuzak #8) KULLANILMAZ.
 - Bump: komşu quad'a quad_dy ek terimi (düzeltici ≡ merkez kayması,
-  separation_bba_testleri.md §2.5).
+  notlar/separation_bba_testleri.md §2.5).
 - Gürültüsüz (C++ deterministik): ölçülen sapma = saf model/dinamik bias.
 
 Kullanım: python3 classic_bba_cpp_check.py [-w 4] [--quads 5 20 33] [--npts 5]
