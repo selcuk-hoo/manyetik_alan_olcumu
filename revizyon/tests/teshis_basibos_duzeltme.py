@@ -7,6 +7,9 @@ B_r = 1 nT·cos 2θ, yörüngesi DÜZELTİLMEDEN, σ_d = 1e-5'te alanla doğrusa
 Burada alan BBA ve yörünge düzeltmesi sırasında da var sayılır ve düşey yörüngesi düzeltilir:
   D1 : saptırıcı konumunda radyal-B dipol düzelticiler (DEFL_BR); akımı polariteyle DÖNMEZ (alanla aynı simetri).
        Ayar + polaritede iki demetin BPM okumasından bulunur, − polaritede AYNEN kalır.
+  D1b: D1 gibi tek ayar, ama sert TSVD kesmesiyle (rcond 3e-2): ayar fiziksel boyutta (~0.9 nT rms) kalır.
+       (rcond 1e-4'te + polaritede 0.013 μm'ye inmek için ~4.6 nT rms, polariteye özgü bir ayar gerekiyor ve
+       − polaritede 0.74 μm kalıyor; 3e-2'de iki polaritede ~0.37 μm.)
   D2 : D1 gibi, ama − polaritede yeniden bulunur (D1'in en iyi hali).
   D3 : kuadrupol içi dipol (≡ merkez kayması, quad_dy); akımı kuadrupolle DÖNER → her polaritede yeniden bulunur.
   D4 : düşey yörünge düzeltilmez; YATAYDA kuadrupol tipi düzeltici yerine saptırıcı alan trimi (elektrostatik,
@@ -20,8 +23,11 @@ Düzeltmeler 1 nT için bulunur; −1 nT koşularında işareti çevrilir (her �
 
 Kullanım: python3 tests/teshis_basibos_duzeltme.py matris [-w 4]   (model matris doğrulaması)
           python3 tests/teshis_basibos_duzeltme.py duzelt [-w 4]   (alan yörüngesi + yinelemeli düzeltme)
+          python3 tests/teshis_basibos_duzeltme.py d1b [-w 4]      (D1b ayarı + kalan yörünge)
           python3 tests/teshis_basibos_duzeltme.py kontrol [-w 4]  (halka boyunca kalan yörünge)
-          python3 tests/teshis_basibos_duzeltme.py [-w 4] [--sadece D1,D3,D2,D4]   (spin)
+          python3 tests/teshis_basibos_duzeltme.py [-w 4] [--sadece D2,D3,D1,D1b,D4]   (spin)
+          D4'te desen 0 ve 5 koşulmaz: durum teshis_basibos_dogrulama.py "phi" testiyle birebir aynı (ε + trim = 0,
+          qx = q0x − cx); özet onları oradan alır.
           python3 tests/teshis_basibos_duzeltme.py ozet
 Çıktılar: sonuclar/basibos_duzeltme_matris.json, sonuclar/basibos_duzeltme.json (ayarlar + yörünge tanısı),
           sonuclar/teshis_basibos_duzeltme.jsonl (spin).
@@ -199,13 +205,33 @@ def duzelt(W):
     print("ayar rms [nT veya nm]:", {k: float(np.std(v) * 1e9) for k, v in ayar.items()})
 
 
+def d1b(W, rc=3e-2):
+    """Tek ayar, sert kesme: + polarite ham yörüngesinden bir adımda; 4 yön×polaritede kalan yörünge ölçülür."""
+    global RCOND
+    R, Br = model()
+    D = json.load(open(OUT_D)); ham = {k: np.array(v) for k, v in D["tani"]["ham"].items()}
+    S = np.vstack([Br[("ccw", 1)], Br[("cw", 1)]])
+    RCOND, eski = rc, RCOND
+    b = -tsvd(S, np.r_[ham["ccw_+1"], ham["cw_+1"]])
+    RCOND = eski
+    combos = [(bb, p) for bb in DIRS for p in (1, -1)]
+    TS = [dict(amp=AMP, direction=DIRS[bb], gs=p, dG=True, br=b.tolist()) for bb, p in combos]
+    res = {f"{bb}_{p:+d}": np.array(r[1]) for (bb, p), r in zip(combos, _pool(W, TS))}
+    D["ayar"]["D1b"] = b.tolist()
+    D["tani"]["D1b_rcond"] = rc
+    D["tani"]["D1b"] = {k: float(np.sqrt(np.mean(x ** 2)) * 1e6) for k, x in res.items()}
+    D["tani"]["son"]["D1b"] = {k: x.tolist() for k, x in res.items()}
+    json.dump(D, open(OUT_D, "w"))
+    print("D1b ayar rms [nT]:", float(np.std(b) * 1e9), " BPM'de kalan rms [μm]:", json.dumps(D["tani"]["D1b"]))
+
+
 def kontrol(W):
     """Halka boyunca (BPM'ler arası dahil) kalan düşey yörünge: ham ve her düzeltme biçimi, 4 yön×polarite."""
     D = json.load(open(OUT_D)); A = {k: np.array(v) for k, v in D["ayar"].items()}
     TS = []
     for b, d in DIRS.items():
         for p in (1, -1):
-            for v in ("ham", "D1", "D2", "D3"):
+            for v in ("ham", "D1", "D1b", "D2", "D3"):
                 t = dict(N=NH, amp=AMP, direction=d, gs=p, v=v)
                 TS.append(t)
     with ProcessPoolExecutor(W) as pool:
@@ -221,7 +247,7 @@ def _kontrol_task(t):
     import integrator_rev
     D = json.load(open(OUT_D)); A = {k: np.array(v) for k, v in D["ayar"].items()}
     z = np.zeros(NQ)
-    br = A["D1"] if t["v"] == "D1" else (A["D2+" if t["gs"] > 0 else "D2-"] if t["v"] == "D2" else z)
+    br = A[t["v"]] if t["v"] in ("D1", "D1b") else (A["D2+" if t["gs"] > 0 else "D2-"] if t["v"] == "D2" else z)
     qdy = A["D3+" if t["gs"] > 0 else "D3-"] if t["v"] == "D3" else z
     integrator_rev.DEFL_BR = br; integrator_rev.DEFL_DE = z; integrator_rev.DEFL_ROLL = z
     os.chdir(tempfile.mkdtemp())
@@ -254,8 +280,8 @@ def task(t):
     qx, qy, ex, ey = S["q0x"], S["q0y"], S["ex"], S["ey"]
     z = np.zeros(NQ); br = z
     v, p, sg = t["test"], t["gs"], t["sign"]
-    if v == "D1":
-        br = sg * A["D1"]
+    if v in ("D1", "D1b"):
+        br = sg * A[v]
     elif v == "D2":
         br = sg * A["D2+" if p > 0 else "D2-"]
     elif v == "D3":
@@ -270,7 +296,8 @@ def task(t):
 
 def tasks(sadece):
     return [dict(test=v, seed=s, sign=sg, gs=g, direction=d)
-            for v in sadece for s in SEEDS for sg in (1, -1) for g in (1.0, -1.0) for d in (-1, 1)]
+            for v in sadece for s in SEEDS if not (v == "D4" and s in (0, 5))
+            for sg in (1, -1) for g in (1.0, -1.0) for d in (-1, 1)]
 
 
 def key(t):
@@ -287,6 +314,8 @@ def ozet():
             if f"iter{i}" in tn:
                 for v in ("D1", "D2", "D3"):
                     print(f"  tekrar {i} {v}", {k: round(x, 4) for k, x in tn[f"iter{i}"][v].items()})
+        if "D1b" in tn:
+            print(f"  D1b (tek adım, rcond {tn['D1b_rcond']:g})", {k: round(x, 4) for k, x in tn["D1b"].items()})
         if "kontrol" in D:
             print("Halka boyunca (BPM'ler arası dahil) düşey yörünge, y_max / rms [μm]:")
             for r in D["kontrol"]:
@@ -299,6 +328,9 @@ def ozet():
         if r["test"] == "B" and r.get("N") == 2 and r["sd"] == SD_:
             ham.setdefault((r["seed"], r["sign"], r["gs"]), {})[r["direction"]] = r["f_target"]
     rows = [json.loads(l) for l in open(OUT)] if os.path.exists(OUT) else []
+    dog = os.path.join(SON, "teshis_basibos_dogrulama.jsonl")
+    if os.path.exists(dog):        # D4, desen 0 ve 5 = doğrulama "phi" testi (aynı durum)
+        rows += [dict(r, test="D4") for r in map(json.loads, open(dog)) if r["test"] == "phi"]
     g = {}
     for r in rows:
         g.setdefault((r["test"], r["seed"], r["sign"], r["gs"]), {})[r["direction"]] = r["f_target"]
@@ -313,7 +345,7 @@ def ozet():
     print("O = ½[D̄(+B) − D̄(−B)], hedef biriminde (1 = 1e-29 e·cm); B_r = 1 nT·cos 2θ, σ_d = 1e-5.")
     O0 = {s: Ocalc(lambda sg, gs: ham.get((s, sg, gs))) for s in SEEDS}
     print("düzeltmesiz (Mac):", {s: round(o[0], 2) for s, o in O0.items() if o}, " rms", round(rms([o[0] for o in O0.values() if o]), 3))
-    for v in ("D1", "D2", "D3", "D4"):
+    for v in ("D1", "D1b", "D2", "D3", "D4"):
         Os = {s: Ocalc(lambda sg, gs: g.get((v, s, sg, gs))) for s in SEEDS}
         Os = {s: o for s, o in Os.items() if o}
         if Os:
@@ -325,12 +357,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("komut", nargs="?", default="kos")
     ap.add_argument("-w", type=int, default=4)
-    ap.add_argument("--sadece", default="D1,D3,D2,D4")
+    ap.add_argument("--sadece", default="D2,D3,D1,D1b,D4")
     a = ap.parse_args()
     if a.komut == "matris":
         matris(a.w); sys.exit()
     if a.komut == "duzelt":
         duzelt(a.w); sys.exit()
+    if a.komut == "d1b":
+        d1b(a.w); sys.exit()
     if a.komut == "kontrol":
         kontrol(a.w); sys.exit()
     if a.komut == "ozet":
