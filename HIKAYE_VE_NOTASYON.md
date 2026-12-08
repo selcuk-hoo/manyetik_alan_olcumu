@@ -177,8 +177,10 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
      Lee ve diğ. saptırıcı başına hata içermediği için bunu göremez.
    - Sınır (düzeltilmemiş alan, σ_d = 1e-5): 1 hedef için B_r'nin N = 2 bileşeni ≲ 10 pT (doğrusal ölçek, tahmin).
      Gerçek deneyde alan BBA ve yörünge düzeltmesi sırasında da var; asıl soru düzeltmeden sonra kalan.
-   - Doğrulama koşusu (tests/teshis_basibos_dogrulama.py, desen 0 ve 5): B = 0.3 nT'de doğrusallık; yalnız ε
-     ve yalnız φ ile mekanizma. SONUÇ BEKLENİYOR.
+   - **Doğrulandı** (tests/teshis_basibos_dogrulama.py, desen 0 ve 5, 48 koşu, Linux 2026-12-09):
+     doğrusallık: B = 0.3 nT → O = −26.96 / 39.88 (beklenen −26.96 / 39.91). Mekanizma: yalnız ε (φ = 0) →
+     tam O'nun 1.001 / 1.000 katı; yalnız φ (ε = 0) → −0.07 / −0.16 (σ_d = 0 düzeyi). → O tamamen
+     **saptırıcı alan hatasının yatay yörüngesi × alanın düşey yörüngesi** çapraz teriminden geliyor.
    - Açık: alanın yörüngesi her polaritede yeniden düzeltildiğinde kalan O (asıl gereksinim).
 
 ## 7. Bekleyen kararlar
