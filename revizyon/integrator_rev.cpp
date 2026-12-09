@@ -195,8 +195,16 @@ void get_electromagnetic_fields(double t, const double* r, const double* field_p
         // revizyon Adım 3: saptırıcı konumunda manyetik düzelticiler (yerel radyal ≈ global X)
         double corr_Bv = field_params[32];
         double corr_Br = field_params[33];
+#ifdef DUZELTICI_RADYAL
+        // Tanı derlemesi (-DDUZELTICI_RADYAL → lib_integrator_rev_radyal.so): düzeltici her noktada YEREL
+        // radyal yönde. Varsayılan derlemede (aşağı) sabit global X: yay 0–7.5° boyunca ortalama
+        // −sin φ ≈ %6.5'lik boyuna (B_s) bileşen sızar (2026-12 tanısı, tests/teshis_basibos_cerceve.py).
+        B[0] = -B0rad * cos_th + B0long * sin_th + b_tilt + corr_Br * cos_th;
+        B[1] = -B0rad * sin_th - B0long * cos_th + corr_Br * sin_th;
+#else
         B[0] = -B0rad * cos_th + B0long * sin_th + b_tilt + corr_Br;
         B[1] = -B0rad * sin_th - B0long * cos_th;
+#endif
         B[2] = B0ver + corr_Bv;
     } else if (element_type == 2 || element_type == 3) {
         // QUADRUPOLE (QF or QD, normal — no time modulation).

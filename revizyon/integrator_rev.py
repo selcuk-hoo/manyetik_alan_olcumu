@@ -18,7 +18,7 @@ try:
     if sys.platform == "darwin":
         lib_name = "integrator.dylib"
     else:
-        lib_name = "lib_integrator_rev.so"
+        lib_name = os.environ.get("INTEGRATOR_REV_LIB", "lib_integrator_rev.so")   # tanı derlemeleri için
         
     lib_path = os.path.abspath(os.path.join(os.path.dirname(__file__), lib_name))
     _lib = ctypes.CDLL(lib_path)
