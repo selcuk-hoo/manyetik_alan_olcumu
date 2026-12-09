@@ -1,0 +1,82 @@
+{
+ "x": {
+  "R_CW_CCW_korelasyon": -0.9116406735796768,
+  "D_CW_CCW_korelasyon": 0.9535994457877786,
+  "rho1": {
+   "kor_yon_sayisi_1e-3": 47,
+   "kor_yon_sayisi_1e-4": 29,
+   "kosul": 229947.5092798798,
+   "en_kucuk_5": [
+    2.1202241616535635e-05,
+    1.7934578672241145e-05,
+    1.2533896814370474e-05,
+    7.510370226674754e-06,
+    4.348818576603296e-06
+   ],
+   "kor_yonlerde": {
+    "u_bagil_maks": 0.10490167686485126,
+    "iki_demet_yorunge_farki_bagil_maks": 0.05004294583241564,
+    "kuadrupol_simetrik_payi_ortalama": 0.7021330094677981,
+    "kuadrupol_simetrik_payi_min": 0.1840151019987324
+   },
+   "kor_olmayan_yonlerde_simetrik_pay_ortalama": 0.4963954977535282
+  },
+  "rho0": {
+   "kor_yon_sayisi_1e-3": 3,
+   "kor_yon_sayisi_1e-4": 0,
+   "kosul": 5573.650812185326,
+   "en_kucuk_5": [
+    0.0010922919380333077,
+    0.0010693960829003236,
+    0.0005704249986919178,
+    0.0005477876419675547,
+    0.00017941561710571504
+   ]
+  },
+  "dogrudan": {
+   "u_CW_bolu_duzeltmesiz_yorunge_medyan": 0.17650798918012722,
+   "u_CW_bolu_duzeltmesiz_yorunge_maks": 0.6032443425686754,
+   "gizleyen_kuadrupol_deseni_simetrik_pay_medyan": 0.9939551335131894
+  }
+ },
+ "y": {
+  "R_CW_CCW_korelasyon": -0.9142284564301796,
+  "D_CW_CCW_korelasyon": 0.9555879917209121,
+  "rho1": {
+   "kor_yon_sayisi_1e-3": 47,
+   "kor_yon_sayisi_1e-4": 35,
+   "kosul": 903612.1120491655,
+   "en_kucuk_5": [
+    1.2978708867579885e-05,
+    1.0989098188617284e-05,
+    6.344134929367826e-06,
+    4.831801369007654e-06,
+    1.1066695395796002e-06
+   ],
+   "kor_yonlerde": {
+    "u_bagil_maks": 0.14058403042248713,
+    "iki_demet_yorunge_farki_bagil_maks": 0.055367570844070096,
+    "kuadrupol_simetrik_payi_ortalama": 0.7113219670501861,
+    "kuadrupol_simetrik_payi_min": 0.2804272885488035
+   },
+   "kor_olmayan_yonlerde_simetrik_pay_ortalama": 0.5045634601513183
+  },
+  "rho0": {
+   "kor_yon_sayisi_1e-3": 5,
+   "kor_yon_sayisi_1e-4": 0,
+   "kosul": 7874.496246348894,
+   "en_kucuk_5": [
+    0.0007105840694686614,
+    0.0007097345114881435,
+    0.00036901662324929923,
+    0.0003684379083441002,
+    0.0001269922505155377
+   ]
+  },
+  "dogrudan": {
+   "u_CW_bolu_duzeltmesiz_yorunge_medyan": 0.08041234360187258,
+   "u_CW_bolu_duzeltmesiz_yorunge_maks": 0.14551340110191965,
+   "gizleyen_kuadrupol_deseni_simetrik_pay_medyan": 0.9969333313988068
+  }
+ }
+}
