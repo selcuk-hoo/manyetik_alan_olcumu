@@ -130,3 +130,15 @@
 {"test": "D1", "seed": 4, "sign": 1, "gs": 1.0, "direction": 1, "f_target": -16005.896737261879, "w1": 0.00014911491079316514, "motor": "radyal"}
 {"test": "D1", "seed": 4, "sign": 1, "gs": -1.0, "direction": -1, "f_target": -15990.01090723276, "w1": 0.00016046462875457808, "motor": "radyal"}
 {"test": "D1", "seed": 4, "sign": 1, "gs": -1.0, "direction": 1, "f_target": -15982.28040475523, "w1": -9.001435462228555e-06, "motor": "radyal"}
+{"test": "D1", "seed": 4, "sign": -1, "gs": 1.0, "direction": -1, "f_target": -15996.616849907528, "w1": -1.510716394713536e-05, "motor": "radyal"}
+{"test": "D1", "seed": 4, "sign": -1, "gs": 1.0, "direction": 1, "f_target": -16007.021961313792, "w1": 0.00014644553826669888, "motor": "radyal"}
+{"test": "D1", "seed": 4, "sign": -1, "gs": -1.0, "direction": -1, "f_target": -16023.026546161856, "w1": 0.00015657667294801414, "motor": "radyal"}
+{"test": "D1", "seed": 4, "sign": -1, "gs": -1.0, "direction": 1, "f_target": -16016.511570599934, "w1": -5.236113451951898e-06, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": 1, "gs": 1.0, "direction": -1, "f_target": 41915.37075145677, "w1": 2.986196619341499e-05, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": 1, "gs": 1.0, "direction": 1, "f_target": 41408.49669366556, "w1": -9.787149962182202e-05, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": 1, "gs": -1.0, "direction": -1, "f_target": 41395.6257724222, "w1": -7.882924780039319e-05, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": 1, "gs": -1.0, "direction": 1, "f_target": 41896.45460899958, "w1": 1.5526902771317452e-05, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": -1, "gs": 1.0, "direction": -1, "f_target": 41909.88321388192, "w1": 1.8756747215513454e-05, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": -1, "gs": 1.0, "direction": 1, "f_target": 41409.79808041319, "w1": -0.00010578881876116374, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": -1, "gs": -1.0, "direction": -1, "f_target": 41423.0510184429, "w1": -9.8676792718277e-05, "motor": "radyal"}
+{"test": "D1", "seed": 5, "sign": -1, "gs": -1.0, "direction": 1, "f_target": 41928.79621103937, "w1": 2.690731485088474e-05, "motor": "radyal"}

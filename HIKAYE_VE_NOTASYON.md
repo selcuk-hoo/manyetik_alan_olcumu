@@ -189,7 +189,7 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
      | Düzeltme | Kalan yörünge [μm] | O rms | Azalma |
      |---|---|---|---|
      | Düzeltmesiz | 3.7 (3.7) | 90 | — |
-     | D1: saptırıcıda radyal-B, + polaritede bulunan ayar − polaritede aynen | +: 0.013 (0.047), −: 0.74 (0.73) | 0.73 (n = 4) | ~120× |
+     | D1: saptırıcıda radyal-B, + polaritede bulunan ayar − polaritede aynen | +: 0.013 (0.047), −: 0.74 (0.73) | 0.93 | ~100× |
      | D1b: aynı düzeltici, tek ayar, sert kesme (~0.9 nT rms) | 0.37 (0.36) | 0.32 | ~280× |
      | D2: aynı düzeltici, her polaritede yeniden bulunur | 0.013→0.017* (0.047) | 0.23 | ~400× |
      | D3: kuadrupol içi dipol (≡ merkez kayması), polariteyle döner | 0.013 (0.011) | 0.16 | ~570× |
@@ -203,7 +203,7 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
      (D1b ve D2'de aynı, çünkü polarite ortalamalı ayarları aynı). Yerel radyal düzelticiyle (-DDUZELTICI_RADYAL)
      D1b desen 0: −26.4 → −0.02. Tablodaki D1/D1b/D2 radyal motordandır; D3, D4 DEFL_BR kullanmaz. CLAUDE.md tuzak 11.
    - **Sınır (düzeltilmiş yörünge, σ_d = 1e-5, doğrusal ölçek, tahmin):** 1 hedef için B_r'nin N = 2 bileşeni
-     ≲ 3–6 nT (D1b–D3); polarite başına yeniden düzeltme yapılmazsa (D1) ≲ 1.4 nT. Düzeltmesiz ≲ 10 pT'ydi.
+     ≲ 3–6 nT (D1b–D3); polarite başına yeniden düzeltme yapılmazsa (D1) ≲ 1.1 nT. Düzeltmesiz ≲ 10 pT'ydi.
      → Başıboş halka-boyu alan, yörünge her polaritede düzeltildiği sürece baskın sistematik değil; asıl risk
      kuadrupol içi polariteye bağlı alan (A: ≈ 0.5 nT rms, yani 2B/g kayması) olarak kalıyor.
    - Açık: N ≠ 2 harmonikleri düzeltmeyle (N = 2 en kötü durum, rezonansa yakın); BPM gürültüsü/ofseti dahil
