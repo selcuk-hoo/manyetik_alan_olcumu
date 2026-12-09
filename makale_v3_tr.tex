@@ -226,18 +226,32 @@ neredeyse zıt, toplamları küçük. (b) Simetrik desen: yörüngeler küçük 
 \label{fig:cwccw}
 \end{figure}
 
-\subsection{Sonuç 2: spin, simetrik parçayı yörüngeden daha güçlü görmüyor (ön sonuç)}
+\subsection{Sonuç 2: spin simetrik parçayı nasıl görür? (ön sonuç)}
 Sahte EDM iki kaymanın çarpımı olduğu için dört parçaya ayrılır: $f=f_{ss}+f_{sa}+f_{as}+f_{aa}$ (ilk harf
-yatay, ikinci düşey; $s$ simetrik, $a$ antisimetrik). $\sigma=10~\mu$m'de (üç desen, rms, CCW demeti) bu
-parçalar 4.8, 80, 64 ve 381\nrad'dir, toplam 463. Antisimetrik parça spinde de baskındır. Tek düzlemde
-simetrik olan karışık parçaların ($sa$, $as$) $aa$'ya oranı 0.21 ve 0.17'dir; bu, yörünge kazanç oranına
-(0.24 ve 0.21) yakındır. İki düzlemde simetrik olan $ss$ parçasının oranı (0.013) ise yörünge oranlarının
-çarpımından (0.05) bile küçüktür. Yani simetrik parça spinde, yörüngede göründüğünden daha güçlü değildir
-\yorum. v1 ``yörüngeye silik ama spine güçlü'' demişti; bu sayılar bunu desteklemiyor.
-\bekliyor{Bu karşılaştırma dört desen ve EDM kanalı $D$ ile yeniden ölçülüyor (ham desen ve tek demet
-düzeltmesinden kalan artığın simetrik/antisimetrik parçaları); sonuç bu paragrafa eklenecek.}
-Bunun sonucu önemli: simetrik taraf, sahte EDM'nin \emph{en zararlı} olduğu yer değil, hataların \emph{en kolay
-saklandığı} yerdir \yorum. Aşağıdaki iki sonuç bunu gösteriyor.
+yatay, ikinci düşey düzlem; $s$ simetrik, $a$ antisimetrik).
+
+\textbf{Tek demette} ($\sigma=10~\mu$m, üç desen, rms, CCW demeti) bu parçalar 4.8, 80, 64 ve 381\nrad'dir,
+toplam 463. Antisimetrik parça baskındır ve simetrik parça spinde, yörüngede göründüğünden daha güçlü değildir:
+$sa/aa=0.21$ ve $as/aa=0.17$, yörünge kazanç oranlarına (0.24 ve 0.21) yakın; $ss/aa=0.013$, yörünge oranlarının
+çarpımından (0.05) küçük.
+
+\textbf{EDM kanalında} tablo değişiyor gibi görünüyor. Deneyin kullandığı büyüklük tek demet değil,
+$D=\tfrac12(f_\text{CW}-f_\text{CCW})$'dir ve burada yön simetrisi yine iş başındadır. İki düzlemde de
+antisimetrik bir desende iki yörünge de demet yönüyle işaret değiştirir; çarpımları değiştirmez. Bu yüzden bu
+katkı iki demette hemen hemen aynıdır, ortak kanal $S$'ye düşer ve $D$'de büyük ölçüde söner \yorum. Devam eden
+testin ilk sonuçları bunu gösteriyor ($\sigma_d=0$, polarite $+$, 10~$\mu$m, dört desen): iki düzlemde
+antisimetrik desende $f_\text{CW}$ ile $f_\text{CCW}$ birbirine yakın (örneğin 749 ve 792\nrad) ve $D$'nin rms'i
+yalnız 28; iki düzlemde simetrik desende $D$ rms 11.5. Oranları 0.42'dir, oysa yörünge çarpımlarının oranı
+0.06'dır. Yatayda simetrik, düşeyde antisimetrik desen ise ilk iki desende $D=-59$ ve $-127$ veriyor. Yani EDM
+kanalında sahte EDM'nin büyük kısmı simetrik bileşeni içeren terimlerden geliyor; simetrik parça burada
+yörüngedeki görünürlüğünün yaklaşık 7 katı ağırlık taşıyor (ön sonuç). Bu, v1'in ``yörüngeye silik ama spine
+güçlü'' cümlesini EDM kanalı için destekliyor olabilir.
+\bekliyor{Test sürüyor: kalan karışık parçalar ($sa$, $as$), bilineerlik kontrolü
+[$D(\text{tam})=D(ss)+D(sa)+D(as)+D(aa)$] ve tek/iki demet düzeltmesinden kalan artığın simetrik/antisimetrik
+parçaları. Sonuç kesinleşince bu alt bölüm ve Tablo~\ref{tab:taraf} yeniden yazılacak.}
+Bu kesinleşirse simetrik taraf hem hataların en kolay saklandığı yer hem de EDM kanalındaki sahte EDM'nin
+geldiği yer olur; v1'in merkezi spin düzeyinde de geri gelir \hipotez. Aşağıdaki iki sonuç saklanma tarafını
+gösteriyor.
 
 \subsection{Sonuç 3: BPM ofsetleri ve saptırıcı hataları simetrik tarafta saklanır}
 \textbf{BPM ofsetleri.} Bir BPM (demet konum monitörü) demetin konumunu kendi elektriksel merkezine göre ölçer.
@@ -505,8 +519,9 @@ BPM--kuadrupol göreli kayması & --- & rijit montaj + doğru model & $\sigma_\d
 Bu çalışmanın ana bulgusu bir ilkedir: demet yönü ters çevrildiğinde işaret değiştiren hatalar kapalı
 yörüngede güçlü görünür, değiştirmeyenler zayıf görünür ya da hiç görünmez. Kuadrupol kaçıklığında bu ayrım
 simetrik/antisimetrik parçalardır. Simetrik parçanın zayıflığı $\beta$ modülasyonundan gelir ve analitik olarak
-$\tan(\mu/4)$'tür; bu halkada 4--7 kat. v1'deki 100 kat tahmini yanlıştı. Eldeki sayılara göre spin simetrik parçayı
-yörüngeden daha güçlü görmüyor (ön sonuç). Simetrik taraf, yörüngenin göremediği öteki hataların da saklandığı yerdir: BPM ofsetleri ve
+$\tan(\mu/4)$'tür; bu halkada 4--7 kat. v1'deki 100 kat tahmini yanlıştı. Tek demette spin simetrik parçayı yörüngeden daha
+güçlü görmüyor; ama EDM kanalında tamamen antisimetrik katkı iki demet arasında büyük ölçüde sönüyor
+ve simetrik parçayı içeren terimler öne çıkıyor (ön sonuç). Simetrik taraf, yörüngenin göremediği öteki hataların da saklandığı yerdir: BPM ofsetleri ve
 saptırıcı hataları. Bu yüzden iki araç yörünge yöntemleriyle değiştirilemez: başlangıç BBA'sı ve, saptırıcı statik
 hataları $5\times10^{-7}$'nin üstündeyse, polarite çevirme.
 
