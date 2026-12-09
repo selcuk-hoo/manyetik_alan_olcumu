@@ -5,6 +5,10 @@ kurulur; buradan sapan her şey ya burada güncellenir ya da metinden çıkar. T
 
 ## 1. Ana fikir
 
+> **Not (2026-12-09):** Kurgu "yön simetrisi"ne çevrildi (makale_v3_tr.tex; notlar/DEVIR_NOTU_2026-12-09.md §3):
+> merkez yeniden v1'deki gibi simetrik/antisimetrik ayrışma; polarite çevirme saptırıcı hataları için bir araç.
+> §1–2 bu kurguya göre HENÜZ yeniden yazılmadı; çelişki varsa taslak ve devir notu geçerlidir.
+
 Omarov'un şeması (Ref. PRD 105, 032001: BBA + iki ters dönen demet + iki kuadrupol polaritesi) sahte EDM'yi
 ideal bir halkada tam söndürür. Gerçek bir halkada söndürme, makinenin **iki polarite ölçümü arasında
 değişmemesini** gerektirir; oysa kuadrupoller, BPM'ler ve saptırıcılar kayar. Bu çalışma her kaymanın söndürmeyi
@@ -214,6 +218,23 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
      kuadrupol içi polariteye bağlı alan (A: ≈ 0.5 nT rms, yani 2B/g kayması) olarak kalıyor.
    - Açık: N ≠ 2 harmonikleri düzeltmeyle (N = 2 en kötü durum, rezonansa yakın); BPM gürültüsü/ofseti dahil
      düzeltme; σ_d bağımlılığı (O ∝ σ_d beklenir, doğrulanmadı).
+
+11. **EDM kanalında simetrik/antisimetrik spin ağırlığı** (tests/teshis_sim_antisim_spin.py, 2026-12-09; σ_d = 0,
+    polarite +, 10 μm rms, desen 0–3, D = ½(f_CW − f_CCW), nrad/s).
+   - Parçalar (D rms; CCW yörünge rms x/y μm): tam 140 (40/80); ss 11.5 (12/15); sa 75 (12/78); as 94 (39/15);
+     aa 28 (39/78). Bilineerlik tam: D(tam) − Σ parçalar ≤ 0.024.
+   - **aa parçası EDM kanalında söner:** f_CW ≈ f_CCW (ör. 749/792) → ortak kanal S'ye gider. Yorum: iki yörünge de
+     yönle işaret değiştirir, çarpımları değiştirmez. Simetrik içeren parçalar yörünge çarpımı başına aa'dan 7–18 kat
+     ağır. D(ss)/D(aa) = 0.42, yörünge çarpımı oranı 0.06 → **dengesizlik 6.9**: EDM kanalında simetrik parça
+     yörüngedeki görünürlüğünün ~7 katı ağırlıkta. (Tek demet f'de durum farklıydı: aa baskın — v2 kanal sayıları ve
+     eski "antisimetrik ~37× baskın" bulgusu TEK DEMET içindi.)
+   - **Düzeltme (BPM yere sabit, 1 μm gürültü, TSVD 1e-4):** tek demet → yörünge 1–2 μm, kalan kaçıklık 4.3 μm
+     (3.9 sim / 1.8 antisim), D rms 9.3 (hedefin 9 katı); artığın yalnız simetrik parçası 8.0, yalnız antisimetrik
+     parçası 0.28. İki demet → kalan kaçıklık 1.5–1.9 μm, D rms 0.08.
+   - → **v1'in merkez iddiası ("simetrik yörüngeye silik, spine güçlü; tek demet bırakır, iki demet alır") EDM
+     kanalında doğrulandı.** Sınırlar: 4 desen, σ_d = 0, tek gürültü düzeyi (14 nm'de tek demet de tabana iner, v2).
+     Madde 4 ile çelişmez: orada BPM kuadrupole bağlı (ρ = 1) ve σ_d = 1e-5 (saptırıcı çapraz terimi baskın).
+   - Açık: 6–12 desen (hakem istatistik eleştirisi); gürültü taraması (tek demetin başarısız olduğu eşik).
 
 ## 7. Bekleyen kararlar
 

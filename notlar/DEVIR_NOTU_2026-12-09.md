@@ -227,8 +227,8 @@ Betik `tests/teshis_yon_paritesi.py`, saniyeler sürer, yalnız tepki matrisleri
 - **ρ = 1, yalnız kuadrupol:** tek demetin en kör 3 yönü %99.5–100 simetrik (demet bu desenleri izliyor).
   Ters demet bunları 10–30 kat daha iyi görüyor.
 
-### 4.7 C testi: simetrik bileşen spinde güçlü mü? (KOŞUYOR)
-Bkz. §5.1.
+### 4.7 C testi: simetrik bileşen spinde güçlü mü? (BİTTİ — EVET, EDM kanalında)
+Bkz. §5.1 ve HIKAYE §6 madde 11. Taslak §3.3 ("Sonuç 2"), özet, Tablo 2 ve sonuç buna göre güncellendi.
 
 ### 4.8 Türkçe v3 taslağı
 `makale_v3_tr.tex/.pdf`, 12 sayfa.
@@ -253,41 +253,17 @@ Bkz. §5.1.
 
 ## 5. Açık işler (öncelik sırasıyla)
 
-### 5.1 C testini bitir ve yorumla
-Betik `revizyon/tests/teshis_sim_antisim_spin.py`, çıktı `sonuclar/teshis_sim_antisim_spin.jsonl`, 72 görev.
-- **Kurulum:** σ_d = 0, polarite +, 10 μm rms, desen 0–3, EDM kanalı D.
-- **Varyantlar:**
-  - tam, ss, aa, sa, as: ham desen ve parçaları (ilk harf x düzlemi, ikinci harf y).
-  - r1_tam, r1_ss, r1_aa: BPM yere sabit (ρ = 0), 1 μm gürültü, TSVD 1e-4, tek demet (CCW) düzeltmesinden kalan
-    artık ve parçaları.
-  - r2_tam: aynı düzeltme iki demetle.
-- **İlk sonuçlar (26/72 görev; ÖN SONUÇ):**
-
-  | Varyant | D rms | Desen |
-  |---|---|---|
-  | tam | 140 | 4 |
-  | ss | 11.5 | 4 |
-  | aa | 27.6 | 4 |
-  | sa | −59, −127 | 2 |
-
-  - aa'da f_CW ≈ f_CCW (örneğin 749/792, 1141/1079): katkı ortak kanal S'ye gidiyor, D'de sönüyor.
-  - D(ss)/D(aa) = 0.42; yörünge çarpımlarının oranı 0.06. Dengesizlik ~7.
-  - **Yorum:** EDM kanalında tamamen antisimetrik katkı yön simetrisi yüzünden söner (iki yörünge de işaret
-    değiştirir, çarpımları değiştirmez). Simetrik bileşeni içeren terimler (sa, as, ss) baskın kalır.
-  - Bu, v1'in "yörüngeye silik ama spine güçlü" cümlesini EDM kanalında DESTEKLİYOR olabilir. Kullanıcının
-    v1'i canlandırma isteği için çok önemli.
-  - Eski "antisimetrik ~37× baskın" bulgusu ve v2 kanal sayıları TEK DEMET f içindi; D'de tablo farklı.
-- **Bitince yapılacaklar:**
-  - Bilineerliği kontrol et: D(tam) = D(ss)+D(sa)+D(as)+D(aa). `ozet` bunu basar.
-  - r1 ve r2 sonuçlarını yorumla: tek demet düzeltmesinden kalan D'nin simetrik payı.
-    Dikkat: r1_ss ve r1_aa'nın yörüngeleri ayrı ayrı büyük, toplamda birbirini sönümlüyor. D bilineer olduğu
-    için çapraz terimler var, ss + aa toplamı tam'ı vermez.
-  - `makale_v3_tr.tex` §3.3'ü ("Sonuç 2", Bekliyor kutusu), Tablo 2'yi (iki taraf) ve sonuç paragrafını yeniden yaz.
-  - Sonuç olumluysa özete de girmeli. Bu, v1'in merkezini spin düzeyinde geri getirir; makalenin en güçlü
-    bulgusu olabilir.
-  - HIKAYE §6'ya yeni madde ekle.
-  - Desen sayısı 4. Sonuç merkezi bir iddiaya dönüşecekse 6–12 desene çıkarmak gerekebilir (hakem M5
-    "istatistik dar" eleştirisi). Bunu kullanıcıya sor.
+### 5.1 C testi — BİTTİ (72/72), sonuç işlendi
+`revizyon/tests/teshis_sim_antisim_spin.py`; σ_d = 0, polarite +, 10 μm rms, desen 0–3, EDM kanalı D.
+- Ham desen parçaları (D rms): tam 140, ss 11.5, sa 75, as 94, aa 28; bilineerlik tam (≤ 0.024).
+- aa EDM kanalında söner (f_CW ≈ f_CCW → ortak kanal); simetrik içeren parçalar yörünge çarpımı başına 7–18 kat
+  ağır; D(ss)/D(aa) = 0.42 vs yörünge 0.06 → dengesizlik 6.9.
+- Düzeltme (ρ = 0, 1 μm gürültü): tek demet D 9.3 (artığın simetrik parçası 8.0, antisimetrik 0.28); iki demet 0.08.
+- **v1'in merkez iddiası EDM kanalında doğrulandı.** İşlendi: HIKAYE §6 madde 11; makale_v3_tr.tex §3.3, özet,
+  Tablo 2 (iki taraf), §4.3, sonuç, Ek E.
+- **Kullanıcıya sorulacak:** bu artık makalenin ana bulgusu olduğundan (a) 6–12 desene çıkmak (hakem M5
+  istatistik eleştirisi; ~2–4 saat), (b) gürültü taraması (14 nm–1 μm; tek demetin hangi gürültüde hedefi aştığı)
+  yapılsın mı? Ayrıca HIKAYE madde 4 (ρ = 1, σ_d = 1e-5 kayma testi) ile çelişki yok: rejim farklı.
 
 ### 5.2 HIKAYE §1–2'yi yeni kurguya göre yeniden yaz
 Bağlayıcı belge bu. Taslak şu an ondan ileride.
