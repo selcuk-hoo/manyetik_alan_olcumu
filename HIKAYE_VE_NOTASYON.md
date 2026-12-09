@@ -154,7 +154,13 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    - **İzleyicinin rolü (güncel):** (i) polariteye bağlı kuadrupol kaymasına karşı tek koruma ve onu tespit eden
      tek araç; (ii) büyük σ_d'de istatistik verimi; (iii) η ile birlikte gün içi birikimi sınırlar. Beklenen
      rastgele kaymalarda ve σ_d ≲ 1e-5'te gerekli değil.
-   - Açık: kuadrupol manyetik merkezinin polariteyle kayması (BPM'i oynatmaz; izleyici modeli ρ=1 yanlış olur).
+   - ~~Açık: kuadrupol manyetik merkezinin polariteyle kayması~~ **Sınandı** (tests/teshis_manyetik_merkez.py,
+     2026-12-09; σ_d = 1e-5, 6 desen; − koşusunda manyetik merkez 0.28 μm rms kaymış, kuadrupol ve BPM yerinde;
+     izleyici − koşusunun yörüngesini + koşusunun ters demetiyle karşılaştırır). |D̄| rms: izleyicisiz 43;
+     izleyici ρ = 1 modeliyle (yanlış model) 3.9; doğru modelle (ρ = 0, BPM yerinde) tek çift 1.1; doğru model +
+     çok çiftin ortalaması (kayma her çiftte aynı → ortalanabilir; 1 nm) 0.18 — mekanik kaymadaki 0.36 kadar iyi.
+     → Polariteye bağlı manyetik kayma da izleyiciyle düzeltilir; şart: model BPM'in yerinde kaldığını bilmeli.
+     Sınır 6 nm (izleyicisiz) → ~1.5 μm (doğrusal ölçek, tahmin) ≙ kuadrupol içi alan ~150 nT (2B/g).
    - Birleşik senaryo notu: birlesik_senaryo.py sırayı +−+− kuruyor; analizde hem (+,−) hem (−,+) komşu çiftleri
      kullanılmalı ya da sıra +−−+ yapılmalı, yoksa koşu sırasına bağlı kayma polariteye bağlı gibi görünür.
 10. **Başıboş manyetik alan** (tests/teshis_basibos_alan.py, Mac 2026-12-08, 312 spin + 24 yörünge koşusu;
