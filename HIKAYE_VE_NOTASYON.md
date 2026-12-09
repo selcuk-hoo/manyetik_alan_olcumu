@@ -181,7 +181,33 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
      doğrusallık: B = 0.3 nT → O = −26.96 / 39.88 (beklenen −26.96 / 39.91). Mekanizma: yalnız ε (φ = 0) →
      tam O'nun 1.001 / 1.000 katı; yalnız φ (ε = 0) → −0.07 / −0.16 (σ_d = 0 düzeyi). → O tamamen
      **saptırıcı alan hatasının yatay yörüngesi × alanın düşey yörüngesi** çapraz teriminden geliyor.
-   - Açık: alanın yörüngesi her polaritede yeniden düzeltildiğinde kalan O (asıl gereksinim).
+   - **Yörünge düzeltilince** (tests/teshis_basibos_duzeltme.py + tests/teshis_basibos_cerceve.py, Linux
+     2026-12-09, desen 0–5, σ_d = 1e-5, B_r = 1 nT·cos 2θ). Alan BBA ve düzeltme sırasında da var; "gerçek makine"
+     (dG deseni 0.002) üzerinde düşey yörünge ölçülüp nominal model matrisleriyle TSVD (rcond 1e-4) ile 3 kez
+     yinelemeli düzeltildi; BPM'ler ideal. Düşey yörünge rms (BPM'de; halka boyu parantezde), ham 3.7 μm:
+
+     | Düzeltme | Kalan yörünge [μm] | O rms | Azalma |
+     |---|---|---|---|
+     | Düzeltmesiz | 3.7 (3.7) | 90 | — |
+     | D1: saptırıcıda radyal-B, + polaritede bulunan ayar − polaritede aynen | +: 0.013 (0.047), −: 0.74 (0.73) | 0.73 (n = 4) | ~120× |
+     | D1b: aynı düzeltici, tek ayar, sert kesme (~0.9 nT rms) | 0.37 (0.36) | 0.32 | ~280× |
+     | D2: aynı düzeltici, her polaritede yeniden bulunur | 0.013→0.017* (0.047) | 0.23 | ~400× |
+     | D3: kuadrupol içi dipol (≡ merkez kayması), polariteyle döner | 0.013 (0.011) | 0.16 | ~570× |
+     | D4: düşey düzeltme yok; yatayda saptırıcı alan trimi ε'u siler | — | 0.10 | ~900× |
+
+     (*radyal motorda aynı ayarla.) Düzeltme sonrası O kalan yörüngeyle orantılı değil: 0.36 μm'de 0.32,
+     0.011 μm'de 0.16; ε'suz durum (D4) 0.10, ε'suz düzeltmesiz (σ_d = 0) 0.08. Yani düzeltmeden sonra ε × alan
+     çapraz terimi, alanın ε'dan bağımsız katkıları düzeyine (~0.1–0.2/nT) iniyor (yorum).
+   - **Model hatası bulundu ve düzeltildi:** varsayılan motor saptırıcı radyal-B düzelticisini (DEFL_BR) yay boyunca
+     sabit global X yönünde uyguluyordu → ~%6.5 boyuna sızıntı → ε ile çarpılıp yörüngeden bağımsız YAPAY O ≈ 19
+     (D1b ve D2'de aynı, çünkü polarite ortalamalı ayarları aynı). Yerel radyal düzelticiyle (-DDUZELTICI_RADYAL)
+     D1b desen 0: −26.4 → −0.02. Tablodaki D1/D1b/D2 radyal motordandır; D3, D4 DEFL_BR kullanmaz. CLAUDE.md tuzak 11.
+   - **Sınır (düzeltilmiş yörünge, σ_d = 1e-5, doğrusal ölçek, tahmin):** 1 hedef için B_r'nin N = 2 bileşeni
+     ≲ 3–6 nT (D1b–D3); polarite başına yeniden düzeltme yapılmazsa (D1) ≲ 1.4 nT. Düzeltmesiz ≲ 10 pT'ydi.
+     → Başıboş halka-boyu alan, yörünge her polaritede düzeltildiği sürece baskın sistematik değil; asıl risk
+     kuadrupol içi polariteye bağlı alan (A: ≈ 0.5 nT rms, yani 2B/g kayması) olarak kalıyor.
+   - Açık: N ≠ 2 harmonikleri düzeltmeyle (N = 2 en kötü durum, rezonansa yakın); BPM gürültüsü/ofseti dahil
+     düzeltme; σ_d bağımlılığı (O ∝ σ_d beklenir, doğrulanmadı).
 
 ## 7. Bekleyen kararlar
 
