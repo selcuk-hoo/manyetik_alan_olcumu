@@ -253,7 +253,9 @@ Bkz. §5.1 ve HIKAYE §6 madde 11. Taslak §3.3 ("Sonuç 2"), özet, Tablo 2 ve 
 
 ## 5. Açık işler (öncelik sırasıyla)
 
-### 5.1 C testi — 4 desenle bitti; 12 desene genişletme KOŞUYOR (kullanıcı onayı, 2026-12-09)
+### 5.1 C testi — 4 desenle bitti; 12 desene genişletme MAC'TE (revizyon/mac_v4.sh; kullanıcı onayı, 2026-12-09)
+- Yerel koşu durduruldu (72/216 satır, hepsi 4 desenin; yeni desenlerden satır yok). Mac sonuçları push edince
+  `git pull` ile gelir; sonra aşağıdaki "Bitince" adımları.
 - Genişletme: `SEEDS = range(12)`, toplam 216 görev (72'si bitti; 144 yeni, ~5.5 saat, tahmin). Öncelik sırası
   ss, aa, r1_tam, r2_tam, r1_ss, r1_aa, sa, as, tam. Durum: `wc -l sonuclar/teshis_sim_antisim_spin.jsonl` (216'da biter);
   durmuşsa `nohup python3 tests/teshis_sim_antisim_spin.py -w 4 > /tmp/simanti.log 2>&1 &` (kaldığı yerden).
@@ -274,12 +276,17 @@ Bkz. §5.1 ve HIKAYE §6 madde 11. Taslak §3.3 ("Sonuç 2"), özet, Tablo 2 ve 
 ### 5.2 HIKAYE §1–2'yi yeni kurguya göre yeniden yaz
 Bağlayıcı belge bu. Taslak şu an ondan ileride.
 
-### 5.3 Birleşik senaryo
-Betik `revizyon/birlesik_senaryo.py`. Çıktı makale §5'teki "Bekliyor" kutusuna gider.
-- Polarite çevirmeli, σ_d = 1e-5, bütün kusurlar birlikte.
-- Koşu sırası +−−+ (ABBA), ya da analizde hem (+,−) hem (−,+) komşu çiftleri kullanılmalı.
-- Çıktı gün ortalaması olmalı; rastgele kısım ile yanlılık ayrılmalı.
-- Ayrıntı HIKAYE §6 madde 9'un son notunda.
+### 5.3 Birleşik senaryo — v2 betiği yazıldı, MAC'TE koşuyor (revizyon/mac_v4.sh)
+Betik `revizyon/birlesik_senaryo_v2.py`; fizik `birlesik_senaryo.py` ile aynı, değişenler:
+- Koşu sırası etkisi: spin üçlülerde (+, −, +) ölçülür; iki komşu çift birlikte, D̄_üçlü = ¼[D(+) + 2D(−) + D(+)]
+  (+−−+ ile eşdeğer). Sıraya bağlı kısım ½[D̄(+,−) − D̄(−,+)] ayrıca raporlanır.
+- Çıktı: üçlüden üçlüye rms (rastgele, deney sonunda ÷√4e4) ve desen başına gün ortalaması ± std. hata (yanlılık).
+- Eşleştirme: izleyici gürültüsü ayrı üreteçten → aynı desende A/B/C aynı kusur dizisini görür.
+- Gruplar: cekirdek (σ_d 1e-5; A, B, C; r_i 1e-8), stres (r_i 1e-7; A, C), sigma (σ_d 1e-6, 3e-5; A, C); 4'er desen;
+  36 görev/yapılandırma; toplam 1296 görev (~18 sa, -w 8, tahmin).
+- Komutlar: `python3 birlesik_senaryo_v2.py plan | edm -w 8 --grup cekirdek | ozet`.
+- Sonuç gelince: makale §5 "Bekliyor" kutusu, HIKAYE §6'ya yeni madde.
+- Varsayım notları: η her koşuda rastgele (sistematik η ayrı: HIKAYE §6 madde 9); BPM'ler kuadrupole bağlı (ρ = 1).
 
 ### 5.4 İngilizce v3 ve cevap mektubu
 - `cevap_mektubu_v2.tex` eski çerçevede. Değişmesi gereken ifadeler: "removed in initial calibration",
