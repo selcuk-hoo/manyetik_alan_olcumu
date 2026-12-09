@@ -253,7 +253,13 @@ Bkz. §5.1 ve HIKAYE §6 madde 11. Taslak §3.3 ("Sonuç 2"), özet, Tablo 2 ve 
 
 ## 5. Açık işler (öncelik sırasıyla)
 
-### 5.1 C testi — BİTTİ (72/72), sonuç işlendi
+### 5.1 C testi — 4 desenle bitti; 12 desene genişletme KOŞUYOR (kullanıcı onayı, 2026-12-09)
+- Genişletme: `SEEDS = range(12)`, toplam 216 görev (72'si bitti; 144 yeni, ~5.5 saat, tahmin). Öncelik sırası
+  ss, aa, r1_tam, r2_tam, r1_ss, r1_aa, sa, as, tam. Durum: `wc -l sonuclar/teshis_sim_antisim_spin.jsonl` (216'da biter);
+  durmuşsa `nohup python3 tests/teshis_sim_antisim_spin.py -w 4 > /tmp/simanti.log 2>&1 &` (kaldığı yerden).
+  Bitince: `ozet` (dengesizlik + desenler üzerinden bootstrap aralığı + r1/r2 medyan/maks/hedef-üstü sayısı) →
+  makale_v3_tr.tex §3.3 Tablo 3 ve metindeki sayılar, özet, sonuç; HIKAYE §6 madde 11 — hepsi 4 desenden 12'ye güncellenecek.
+- 4 desenle sonuç (aşağıda) zaten işlendi:
 `revizyon/tests/teshis_sim_antisim_spin.py`; σ_d = 0, polarite +, 10 μm rms, desen 0–3, EDM kanalı D.
 - Ham desen parçaları (D rms): tam 140, ss 11.5, sa 75, as 94, aa 28; bilineerlik tam (≤ 0.024).
 - aa EDM kanalında söner (f_CW ≈ f_CCW → ortak kanal); simetrik içeren parçalar yörünge çarpımı başına 7–18 kat

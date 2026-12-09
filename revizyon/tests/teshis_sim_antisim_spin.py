@@ -6,7 +6,7 @@ küçük değildir" — yörünge/spin dengesizliği. Yörünge düzeyinde simet
 (tek demet; tests/teshis_yon_paritesi.py ve 2026-12-09 kontrolleri). Sahte EDM x ve y yörüngelerinin çarpımıysa
 simetrik desenin spin ağırlığı yaklaşık bu oranın karesi (~1/20) olmalı → dengesizlik YOK. Bu test ölçer.
 Kurulum (v1'e yakın): σ_d = 0 (saptırıcı hatası yok), polarite +, tek polarite EDM kanalı D = ½(f_CW − f_CCW),
-nrad/s (1 nrad/s ≙ 1e-29 e·cm). Kuadrupol kaçıklığı 10 μm rms (her düzlem, bağımsız rastgele), desen 0–3,
+nrad/s (1 nrad/s ≙ 1e-29 e·cm). Kuadrupol kaçıklığı 10 μm rms (her düzlem, bağımsız rastgele), desen 0–11 (2026-12-09: 0–3'ten 12'ye çıkarıldı),
 "gerçek makine" (dG deseni 0.002).
   1) Ham desen ve parçaları (bilineer: D(tam) = D(ss) + D(sa) + D(as) + D(aa); ilk harf x, ikinci y düzlemi):
      tam, ss (iki düzlem simetrik), aa, sa, as.
@@ -27,8 +27,9 @@ OUT = os.path.join(REV, "sonuclar", "teshis_sim_antisim_spin.jsonl")
 NQ = 48
 SIG = 10e-6
 SIG_N = 1e-6
-SEEDS = range(4)
-VARS = ("tam", "ss", "aa", "sa", "as", "r1_tam", "r1_ss", "r1_aa", "r2_tam")
+SEEDS = range(12)
+# sıra = koşu önceliği (ana iddiayı taşıyanlar önce): oran (ss, aa), düzeltme (r1, r2), sonra karışık parçalar
+VARS = ("ss", "aa", "r1_tam", "r2_tam", "r1_ss", "r1_aa", "sa", "as", "tam")
 
 Ps = np.zeros((NQ, NQ)); Pa = np.zeros((NQ, NQ))
 for _k in range(24):
@@ -124,6 +125,17 @@ def ozet():
         orb = (np.mean([o["orbx_um"] * o["orby_um"] for o in o_s]) / np.mean([o["orbx_um"] * o["orby_um"] for o in o_a]))
         print(f"Spin oranı D(ss)/D(aa) rms = {rs / ra:.4f}   yörünge çarpımı oranı (x·y) ss/aa = {orb:.4f}"
               f"   → dengesizlik (spin/yörünge) = {rs / ra / orb:.2f}  (≫1: simetrik spinde güçlü = v1)")
+        rng = np.random.default_rng(1); bs = []
+        ss_ = np.array([D[(s, "ss")] for s in ok]); aa_ = np.array([D[(s, "aa")] for s in ok])
+        for _ in range(2000):
+            i = rng.integers(0, len(ok), len(ok))
+            bs.append(rms(ss_[i]) / max(rms(aa_[i]), 1e-12) / orb)
+        print(f"  dengesizlik, desenler üzerinden bootstrap %16–84: {np.percentile(bs, 16):.2f}–{np.percentile(bs, 84):.2f}"
+              f"  (n = {len(ok)})")
+    for v in ("r1_tam", "r2_tam", "r1_ss", "r1_aa"):
+        Ds = np.abs([D[(s, v)] for s in SEEDS if (s, v) in D])
+        if len(Ds):
+            print(f"  {v:7s} |D| medyan {np.median(Ds):.3g}  maks {np.max(Ds):.3g}  hedef-üstü {int(np.sum(Ds > 1))}/{len(Ds)}")
 
 
 if __name__ == "__main__":
