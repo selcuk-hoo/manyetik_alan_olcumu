@@ -11,6 +11,8 @@ alanın −sin φ kadarı (ortalama ~%6.5) boyuna (B_s) bileşendir. B_s, ε'un 
 Test: aynı görevler (D1b ayarı, aynı desen), düzeltici YEREL RADYAL derlenmiş motorla
 (-DDUZELTICI_RADYAL → lib_integrator_rev_radyal.so). Yörünge etkisi cos φ ≥ 0.991 kadar değişir → ayar geçerli kalır.
 O düşerse: ~19'luk artık model artefaktıdır.
+SONUÇ (2026-12-09, D1b desen 0/1): −26.41 → −0.017, −19.07 → 0.404 → artık ARTEFAKT (doğrulandı).
+Eski ayarlar radyal motorda geçerli: D2 kalan BPM yörüngesi 0.013 → 0.017 μm, D1b 0.365 → 0.365 μm (yeniden çözülmedi).
 
 Kullanım: python3 tests/teshis_basibos_cerceve.py [-w 4] [--sadece D1b] [--desen 0,1]
           python3 tests/teshis_basibos_cerceve.py ozet
@@ -55,11 +57,24 @@ def ozet():
         return out
     eski = O_of(BD.OUT, lambda r: True)
     yeni = O_of(OUT, lambda r: True) if os.path.exists(OUT) else {}
-    print("O (hedef birimi), aynı ayar ve desen: düzeltici global-X (eski motor) → yerel radyal (tanı motoru)")
+    rms = lambda v: float(np.sqrt(np.mean(np.square(v)))) if len(v) else float("nan")
+    print("O (hedef birimi; B_r = 1 nT·cos 2θ, σ_d = 1e-5), aynı ayar ve desen:")
+    print("  düzeltici global-X (eski motor, ARTEFAKT) → yerel radyal (tanı motoru)")
     for k in sorted(yeni):
         e = eski.get(k)
-        print(f"  {k[0]} desen {k[1]}: {e[0] if e else float('nan'):9.3f} → {yeni[k][0]:9.3f}"
+        print(f"  {k[0]:3s} desen {k[1]}: {e[0] if e else float('nan'):9.3f} → {yeni[k][0]:9.3f}"
               f"   (L+/L− radyal: {yeni[k][1]:.3f}/{yeni[k][2]:.3f})")
+    print("Özet (rms, desenler üstünden):")
+    for v in ("D1", "D1b", "D2"):
+        y = [o[0] for (vv, s), o in yeni.items() if vv == v]
+        e = [o[0] for (vv, s), o in eski.items() if vv == v]
+        if y:
+            print(f"  {v:3s}: radyal n={len(y)} rms {rms(y):.3f}  |  global-X n={len(e)} rms {rms(e):.3f}")
+    for v in ("D3", "D4"):      # düzelticisi DEFL_BR değil → motor seçiminden bağımsız (ana dosyadan)
+        e = [o[0] for (vv, s), o in eski.items() if vv == v]
+        if e:
+            print(f"  {v:3s}: n={len(e)} rms {rms(e):.3f}  (DEFL_BR kullanmaz; ana dosya)")
+    print("  (D4 desen 0, 5 ve düzeltmesiz referans için: python3 tests/teshis_basibos_duzeltme.py ozet)")
 
 
 if __name__ == "__main__":

@@ -314,6 +314,12 @@ Python 3.6+, `numpy`, `matplotlib`; `ctypes`/`concurrent.futures` (stdlib).
     Düzeltici modellemek için doğru yol: quad-üstü B-düzeltici ≡ `quad_dy`
     ek terimi (etkin merkez kayması; hem yörünge hem spin için özdeş).
     Bkz. `notlar/separation_bba_testleri.md §2.4-2.5`.
+11. **`DEFL_BR` (saptırıcı radyal-B düzeltici, revizyon motoru) spin işinde varsayılan derlemeyle KULLANILMAZ:**
+    `integrator_rev.cpp` onu saptırıcı boyunca sabit global X yönünde uygular; yay 0–7.5° kıvrıldığından alanın
+    ortalama ~%6.5'i boyuna (B_s) sızar → ε ile çarpılıp yörüngeden bağımsız yapay sahte EDM (başıboş alan
+    testinde O ~19 artık; yerel radyalle ~0.3, 2 desen). Yörünge için fark ≤ %0.3 (önemsiz). Doğru yol: yerel radyal derleme
+    `-DDUZELTICI_RADYAL` → `lib_integrator_rev_radyal.so`, `INTEGRATOR_REV_LIB` ortam değişkeniyle seçilir
+    (her import'tan önce). Varsayılan derleme bit-bit değişmedi. Bkz. `revizyon/tests/teshis_basibos_cerceve.py`.
 
 ---
 

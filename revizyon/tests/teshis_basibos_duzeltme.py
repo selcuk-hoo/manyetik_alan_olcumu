@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """teshis_basibos_duzeltme.py — Başıboş radyal alanın yörüngesi deneydeki gibi düzeltilince sahte EDM'den ne kalır?
 
+⚠ UYARI (2026-12-09): Bu betiğin varsayılan motoru (lib_integrator_rev.so) DEFL_BR'yi saptırıcı boyunca SABİT GLOBAL X
+yönünde uygular → yay boyunca ~%6.5 boyuna (B_s) sızıntı. Bu, D1/D1b/D2 (saptırıcı radyal-B düzeltici) spin sonuçlarında
+yörüngeden bağımsız ~19'luk YAPAY bir O artığı yarattı (D1b desen 0: −26.4 → yerel radyal düzelticiyle −0.02).
+Bu dosyadaki D1/D1b/D2 satırları ARTEFAKTTIR; doğru olanlar tests/teshis_basibos_cerceve.py (radyal motor) çıktısıdır.
+D3 ve D4 DEFL_BR kullanmaz → motor seçiminden bağımsız, geçerli. Ayarlar (basibos_duzeltme.json) geçerli kalır:
+radyal motorda D2 kalan BPM yörüngesi 0.013 → 0.017 μm, D1b değişmez.
+
 Önceki sonuç (teshis_basibos_alan.py B testi + teshis_basibos_dogrulama.py; HIKAYE §6.10): halka boyu
 B_r = 1 nT·cos 2θ, yörüngesi DÜZELTİLMEDEN, σ_d = 1e-5'te alanla doğrusal kısım O rms 90 hedef; O tamamen
 "saptırıcı alan hatası ε'un yatay yörüngesi × alanın düşey yörüngesi" çapraz teriminden geliyor.
