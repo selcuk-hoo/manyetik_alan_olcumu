@@ -35,11 +35,40 @@ symfrac = lambda v: float(nf(Ps.T @ v) ** 2 / nf(v) ** 2)
 corr = lambda A, B: float(np.sum(A * B) / (nf(A) * nf(B)))
 
 
+def simanti(Rc, Rw):
+    """Simetrik/antisimetrik görünürlük: tek demet kazanç oranı; iki demetin ham ve √β-normalize toplam/farkı.
+    √β normalizasyonu: CCW okumasında QF/QD ağırlıkları (1, r), CW'de (r, 1) (demet yönü QF↔QD rolünü
+    değiştirir); r, toplam/fark ayrışmasını en temiz yapan değer olarak taranır (beklenen √(β_F/β_D))."""
+    F = np.arange(N) % 2 == 0
+    o = {"tek_demet_sim_bolu_antisim": float(nf(Rc @ Ps) / nf(Rc @ Pa)),
+         "ham_toplam_antisim_bolu_sim": float(nf((Rc + Rw) @ Pa) / nf((Rc + Rw) @ Ps)),
+         "ham_fark_sim_bolu_antisim": float(nf((Rc - Rw) @ Ps) / nf((Rc - Rw) @ Pa))}
+    best = None
+    for r in np.linspace(0.3, 3.0, 271):
+        wc = np.where(F, 1.0, r)[:, None]; ww = np.where(F, r, 1.0)[:, None]
+        S = wc * Rc + ww * Rw; D = wc * Rc - ww * Rw
+        a, b = nf(S @ Pa) / nf(S @ Ps), nf(D @ Ps) / nf(D @ Pa)
+        if best is None or a + b < best[0]:
+            best = (a + b, r, a, b, nf(S @ Ps) / nf(D @ Pa))
+    o.update(norm_r=float(best[1]), norm_toplam_antisim_bolu_sim=float(best[2]),
+             norm_fark_sim_bolu_antisim=float(best[3]), norm_sim_kazanc_bolu_antisim=float(best[4]))
+    # BPM kuadrupole bağlı (ρ = 1), yalnız kuadrupol: tek demetin en kör 3 yönü ne? öbür demet onları görüyor mu?
+    I_ = np.eye(N)
+    for nm, A, B in (("ccw", Rc - I_, Rw - I_), ("cw", Rw - I_, Rc - I_)):
+        U, s, Vt = np.linalg.svd(A)
+        v = Vt[-3:]
+        o[f"rho1_{nm}_en_kor3_tekil"] = (s[-3:] / s[0]).tolist()
+        o[f"rho1_{nm}_en_kor3_simetrik_pay"] = [symfrac(x) for x in v]
+        o[f"rho1_{nm}_en_kor3_ters_demet_kazanci"] = [float(nf(B @ x) / s[0]) for x in v]
+    return o
+
+
 def main():
     M = A2.load_mats(); out = {}
     for pl in ("x", "y"):
         m = M[pl]; Rc, Rw, Dc, Dw = m["R_ccw"], m["R_cw"], m["D_ccw"], m["D_cw"]
-        o = {"R_CW_CCW_korelasyon": corr(Rc, Rw), "D_CW_CCW_korelasyon": corr(Dc, Dw)}
+        o = {"R_CW_CCW_korelasyon": corr(Rc, Rw), "D_CW_CCW_korelasyon": corr(Dc, Dw),
+             "simanti": simanti(Rc, Rw)}
         for rho in (1, 0):
             off = I if rho == 1 else 0.0
             A = np.block([[Rc - off, Dc], [Rw - off, Dw]])
@@ -82,6 +111,16 @@ def main():
         print(f"\n{pl} düzlemi")
         print(f"  yön paritesi: kuadrupol R, CW ile CCW korelasyonu {o['R_CW_CCW_korelasyon']:+.3f} (yön-tek);"
               f" saptırıcı D {o['D_CW_CCW_korelasyon']:+.3f} (yön-çift)")
+        s = o["simanti"]
+        print(f"  sim/antisim: tek demet kazanç oranı {s['tek_demet_sim_bolu_antisim']:.3f}; ham toplamda antisim/sim "
+              f"{s['ham_toplam_antisim_bolu_sim']:.3f}, ham farkta sim/antisim {s['ham_fark_sim_bolu_antisim']:.3f}; "
+              f"√β-normalize (r = {s['norm_r']:.2f}): toplamda antisim/sim {s['norm_toplam_antisim_bolu_sim']:.3f}, "
+              f"farkta sim/antisim {s['norm_fark_sim_bolu_antisim']:.3f}, sim kazancı/antisim "
+              f"{s['norm_sim_kazanc_bolu_antisim']:.3f}")
+        print(f"  ρ = 1, yalnız kuadrupol, CCW'nin en kör 3 yönü: göreli tekil değer "
+              f"{np.round(s['rho1_ccw_en_kor3_tekil'], 4).tolist()}, simetrik pay "
+              f"{np.round(s['rho1_ccw_en_kor3_simetrik_pay'], 3).tolist()}, CW bu yönleri göreli "
+              f"{np.round(s['rho1_ccw_en_kor3_ters_demet_kazanci'], 4).tolist()} kazançla görür")
         for rho in (1, 0):
             r = o[f"rho{rho}"]
             print(f"  ρ = {rho}: kör yön (göreli tekil değer < 1e-3) {r['kor_yon_sayisi_1e-3']}, (< 1e-4) "

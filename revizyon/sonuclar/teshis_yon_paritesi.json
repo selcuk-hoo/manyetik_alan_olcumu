@@ -2,6 +2,45 @@
  "x": {
   "R_CW_CCW_korelasyon": -0.9116406735796768,
   "D_CW_CCW_korelasyon": 0.9535994457877786,
+  "simanti": {
+   "tek_demet_sim_bolu_antisim": 0.2389188508239861,
+   "ham_toplam_antisim_bolu_sim": 0.99283791370766,
+   "ham_fark_sim_bolu_antisim": 0.18569785718951728,
+   "norm_r": 1.36,
+   "norm_toplam_antisim_bolu_sim": 0.18446705446452008,
+   "norm_fark_sim_bolu_antisim": 0.1838596170489703,
+   "norm_sim_kazanc_bolu_antisim": 0.15217016856776544,
+   "rho1_ccw_en_kor3_tekil": [
+    0.002486229776394625,
+    0.0011197136274719275,
+    0.000937646934227849
+   ],
+   "rho1_ccw_en_kor3_simetrik_pay": [
+    0.997592985969242,
+    0.9952638792138147,
+    0.9954231954065257
+   ],
+   "rho1_ccw_en_kor3_ters_demet_kazanci": [
+    0.02501482671962428,
+    0.013139132304353386,
+    0.01141968485830538
+   ],
+   "rho1_cw_en_kor3_tekil": [
+    0.0024866859058649223,
+    0.0011207686505199255,
+    0.0009377660900886917
+   ],
+   "rho1_cw_en_kor3_simetrik_pay": [
+    0.997676443236595,
+    0.9954205173503602,
+    0.9954193834043361
+   ],
+   "rho1_cw_en_kor3_ters_demet_kazanci": [
+    0.025577383224254988,
+    0.013653150400472354,
+    0.011402149970953393
+   ]
+  },
   "rho1": {
    "kor_yon_sayisi_1e-3": 47,
    "kor_yon_sayisi_1e-4": 29,
@@ -42,6 +81,45 @@
  "y": {
   "R_CW_CCW_korelasyon": -0.9142284564301796,
   "D_CW_CCW_korelasyon": 0.9555879917209121,
+  "simanti": {
+   "tek_demet_sim_bolu_antisim": 0.20621186221297774,
+   "ham_toplam_antisim_bolu_sim": 0.9924968491508803,
+   "ham_fark_sim_bolu_antisim": 0.14308450014525786,
+   "norm_r": 0.74,
+   "norm_toplam_antisim_bolu_sim": 0.14207740444022016,
+   "norm_fark_sim_bolu_antisim": 0.1417495120840779,
+   "norm_sim_kazanc_bolu_antisim": 0.15070686338999997,
+   "rho1_ccw_en_kor3_tekil": [
+    0.0010927745544777796,
+    0.0009722289996718019,
+    5.1406791156699055e-05
+   ],
+   "rho1_ccw_en_kor3_simetrik_pay": [
+    0.9946893157139152,
+    0.9948239142481512,
+    0.9999567343009366
+   ],
+   "rho1_ccw_en_kor3_ters_demet_kazanci": [
+    0.018936904441832256,
+    0.016657605331475422,
+    0.0033411503416157944
+   ],
+   "rho1_cw_en_kor3_tekil": [
+    0.001091907787281898,
+    0.0009722610328496108,
+    5.107971001891364e-05
+   ],
+   "rho1_cw_en_kor3_simetrik_pay": [
+    0.9947432103435557,
+    0.9948787469238985,
+    0.9999575985614944
+   ],
+   "rho1_cw_en_kor3_ters_demet_kazanci": [
+    0.018953554943439796,
+    0.016649884442149262,
+    0.0033022574626126082
+   ]
+  },
   "rho1": {
    "kor_yon_sayisi_1e-3": 47,
    "kor_yon_sayisi_1e-4": 35,
