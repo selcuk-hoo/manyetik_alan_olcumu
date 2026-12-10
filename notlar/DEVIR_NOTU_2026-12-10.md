@@ -31,6 +31,12 @@ kurgu kararı, tuzaklar ve sayı kaynakları için o not geçerlidir; çelişki 
   - B ≈ C, yani tek demet ile iki demet aynı.
   - Yanlılık (C) σ_d = 1e-6'da ≲ 0.2; σ_d = 1e-5'te +1.0 ± 0.6, sınırda.
 - **HIKAYE §1–2 yön simetrisi kurgusuna göre yeniden yazıldı** (eski §5.2 işi). §4'teki iki madde de güncellendi.
+- **Türkçe şekiller:** `revizyon/makale_sekilleri_tr.py` → `fig_tr_optik`, `fig_tr_mod`, `fig_tr_cwccw` (PDF+PNG).
+  Taslak artık bunları kullanıyor. `fig_tr_cwccw`'ye √β-normalize toplam eklendi: antisimetrik desende ham toplam
+  tek demetin 0.30'u, normalize toplam 0.04'ü (Denklem toplamfark'ın görsel kanıtı). İngilizce `fig_v2_*` dosyaları
+  değişmedi.
+- **Kullanıcı kararı (2026-12-10): "Makaleyi Türkçe yaz".** İngilizce v3'e geçilmedi; Türkçe taslak tamamlanıyor.
+  §4.2'ye ve sonuca birleşik senaryo atıfları eklendi.
 - **Platform kontrolü:** Mac görevi Linux'ta yeniden üretildi. Fark f'de ≤ 0.21 nrad/s (göreli < 1e-5), önemsiz.
 - **Bu konteynerde XeLaTeX yoktu, kuruldu:** `apt-get install -y texlive-xetex texlive-lang-european texlive-latex-extra fonts-dejavu`.
   Taslak artık 13 sayfa.
@@ -70,7 +76,7 @@ kurgu kararı, tuzaklar ve sayı kaynakları için o not geçerlidir; çelişki 
 ## 4. Açık işler (öncelik sırasıyla)
 
 1. Mac v5 sonucunu işle (§3).
-2. **İngilizce v3 ve cevap mektubu.** `cevap_mektubu_v2.tex` eski çerçevede.
+2. **İngilizce v3 ve cevap mektubu** (kullanıcı şimdilik Türkçe makaleyi istedi; İngilizceye ancak sorulunca geç). `cevap_mektubu_v2.tex` eski çerçevede.
    - Çıkacak ifadeler: "removed in initial calibration", "individual deflector trims", "without polarity reversal".
    - Hakem eşlemesi `makale_v3_tr` Ek C'de.
    - İngilizce revtex bu ortamda derlenmeyebilir (eski tuzak); XeLaTeX artık kurulu.

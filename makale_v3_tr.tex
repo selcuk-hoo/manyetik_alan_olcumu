@@ -114,7 +114,7 @@ QF'de büyük (65~m), QD'de küçüktür (35~m); düşeyde tersidir. Bu fark bü
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.62\linewidth]{fig_v2_optics.png}
+\includegraphics[width=0.62\linewidth]{fig_tr_optik.pdf}
 \caption{24 hücreden biri: elemanların yerleşimi ve $\beta$ fonksiyonları (Hakem B'nin istediği örgü şekli).}
 \label{fig:optik}
 \end{figure}
@@ -200,7 +200,7 @@ bir FODO'da oran $\pi m/2N$'nin altına inemez; 100 katlık bastırma mümkün d
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{fig_v2_modes.png}
+\includegraphics[width=0.9\linewidth]{fig_tr_mod.pdf}
 \caption{(a) Hücre harmoniği $m$ olan bir desende simetrik/antisimetrik yörünge kazancı oranı (izlenen
 matrisler). Noktalı: Denklem~\eqref{eq:tan}; kesikli: düzgün-odaklama tahmini (v1'deki hatalı 1/100).
 (b) Tek demet tepki matrisinin tekil değerleri; renk, ilgili yönün simetrik payı. En küçük tekil değerler
@@ -225,9 +225,11 @@ yalnız normalize yörünge için doğrudur. Şekil~\ref{fig:cwccw} iki demetin 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{fig_orbit_cwccw.png}
-\caption{İki demetin düşey kapalı yörüngesi (10~$\mu$m rms kaçıklık). (a) Antisimetrik desen: yörüngeler
-neredeyse zıt, toplamları küçük. (b) Simetrik desen: yörüngeler küçük ve benzer.}
+\includegraphics[width=0.9\linewidth]{fig_tr_cwccw.pdf}
+\caption{İki demetin düşey kapalı yörüngesi (10~$\mu$m rms kaçıklık, izlenen matrisler). (a) Antisimetrik desen:
+yörüngeler neredeyse zıt; ham toplam tek demetin 0.30'u, $\sqrt\beta$-normalize toplam 0.04'ü. Ham toplamda kalan
+QF/QD testere dişi $\sqrt\beta$ farkından gelir. (b) Simetrik desen: yörüngeler küçük; ham toplam tek demetin 1.3,
+normalize toplam 1.1 katı. Normalize toplam yalnız simetrik parçayı taşır (Denklem~\eqref{eq:toplamfark}).}
 \label{fig:cwccw}
 \end{figure}
 
@@ -412,7 +414,9 @@ değiştiren bir katkı verir: deney boyunca bir istatistik gürültüsüdür, s
 kuadrupol kayması ($\sigma_d=10^{-5}$, 12 desen) çift başına rms 75\nrad verir; deneyin $4\times10^4$ çiftlik
 ortalamasında bu 0.37'ye iner. Ölçülen yanlılık ($\le0.12$) sayısal taban düzeyindedir. Ölçümler arası
 süre ($\approx20$~dk) içinde beklenen yer hareketi (ATL yasası, 0.4~$\mu$m) varyansı yalnız \%12 artırır.
-Yani beklenen rastgele kaymalarda ve $\sigma_d\lesssim10^{-5}$'te izleyici gerekmez.
+Yani beklenen rastgele kaymalarda ve $\sigma_d\lesssim10^{-5}$'te izleyici gerekmez. Bütün kusurların bir arada ve
+kaymaların gün boyu biriktiği senaryoda da (Bölüm~\ref{sec:hafta}) rastgele kısım izleyicisiz deney sonunda
+0.22'ye iner; izleyici çiftten çifte dağılımı yaklaşık 10 kat küçültür.
 
 \textbf{Polariteye bağlı değişimler sönmez.} Kayma her çiftte aynıysa (örneğin $-$ ölçümünde makine hep biraz
 farklıysa) ortalamayla gitmez. 0.3~$\mu$m'lik polariteye bağlı kuadrupol kaymasında ($\sigma_d=10^{-5}$, 12 desen,
@@ -614,7 +618,10 @@ Görülebilen kısımda iki demet izleyici işe yarar. Polarite çevirmeli şema
 değişimlerine karşı tek korumadır ve sınırı $\sim$6~nm'den $\sim$1~$\mu$m'ye çıkarır. Bu, manyetik merkez kayması
 için de geçerlidir, yeter ki model BPM'in yerinde kaldığını bilsin. Saptırıcıları yeterince iyi bir halkada ($\sigma_d\lesssim5\times10^{-7}$; $\sigma_d=0$ ile gösterildi) ise
 tek başına sahte EDM'yi BBA'lar arasında hedefin altında tutar ve polarite çevirmeyi, dolayısıyla ikinci ölçümü,
-gereksiz kılar. Yöntem kuadrupol içi dipol düzelticiler ve kuadrupole sabit BPM'ler ister; ikisi de bu halka için
+gereksiz kılar. Polarite çevirmeli şemada bütün kusurlar birlikteyken rastgele kısım deney sonunda 0.2\nrad'nin
+altına iner; kalan yanlılık iki demet izleyiciyle $\sigma_d=10^{-6}$'da $\lesssim0.2$\nrad, $10^{-5}$'te ise
+sınırdadır ($\lesssim2.3$, 4 desen; Bölüm~\ref{sec:hafta}). Yöntem kuadrupol içi dipol düzelticiler ve
+kuadrupole sabit BPM'ler ister; ikisi de bu halka için
 basit donanımdır.
 
 %======================================================================
