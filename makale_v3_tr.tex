@@ -1,6 +1,6 @@
-% makale_v3_tr.tex — Revizyon v3 Türkçe taslak (yön simetrisi kurgusu). Derleme: xelatex (iki kez).
-% Hazırlayan: Claude (Anthropic yapay zekâ asistanı). Sayıların kaynakları Ek E'de.
-\documentclass[11pt,a4paper]{article}
+% makale_v3_tr.tex — Revizyon v3, Türkçe, dergi (PRAB, revtex4-2) biçiminde. Derleme: xelatex (iki kez).
+% Hazırlayan: Claude (Anthropic yapay zekâ asistanı). Sayıların kaynakları: notlar/makale_v3_tr_ekler.md.
+\documentclass[aps,prab,reprint,superscriptaddress,nofootinbib]{revtex4-2}
 \usepackage{fontspec}
 \usepackage{polyglossia}
 \setdefaultlanguage{turkish}
@@ -10,35 +10,26 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
-\usepackage[margin=2.3cm]{geometry}
 \usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{caption}
-\usepackage{float}
-\usepackage{enumitem}
-\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
-\captionsetup{font=small,labelfont=bf}
-\setlength{\parskip}{0.45em}
-\setlength{\parindent}{0pt}
-\setlist{nosep,leftmargin=1.4em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newcommand{\yorum}{\textit{(yorum)}}
 \newcommand{\tahmin}{\textit{(tahmin)}}
 \newcommand{\hipotez}{\textit{(hipotez)}}
-\newcommand{\bekliyor}[1]{\par\noindent\fcolorbox{red!60!black}{red!4}{\parbox{0.96\linewidth}{\small\textbf{Bekliyor:} #1}}\par}
+\newcommand{\bekliyor}[1]{\par\noindent\fcolorbox{red!60!black}{red!4}{\parbox{0.94\linewidth}{\small\textbf{Bekliyor:} #1}}\par}
 \newcommand{\nrad}{~nrad/s}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
-\title{Ters Dönen İki Demetin Kapalı Yörüngesi Kuadrupol Kaçıklığından Neyi Görür, Neyi Göremez?\\[4pt]
-\large Proton EDM depolama halkasında yön simetrisi, yörünge izleme ve sınırları}
-\author{Hazırlayan: Claude (Anthropic yapay zekâ asistanı)\\ \small Revizyon v3 için Türkçe çalışma taslağı}
-\date{9 Aralık 2026}
-
 \begin{document}
-\sloppy
-\maketitle
+\renewcommand{\tablename}{Tablo}\renewcommand{\figurename}{Şekil}\renewcommand{\appendixname}{Ek}
+
+\title{Ters dönen iki demetin kapalı yörüngesi kuadrupol kaçıklığından neyi görür, neyi göremez?
+Proton EDM depolama halkasında yön simetrisi ve yörünge izleme}
+
+\author{Yazarlar (v2 ile aynı)}
+\affiliation{İstinye Üniversitesi, İstanbul, Türkiye}
 
 \begin{abstract}
-\noindent Proton elektrik dipol momentini (EDM) ölçmek için önerilen halkada, kuadrupollerin birkaç mikronluk
+Proton elektrik dipol momentini (EDM) ölçmek için önerilen halkada, kuadrupollerin birkaç mikronluk
 kaçıklığı gerçek bir EDM'yi taklit eder. Bu çalışmada tek bir ilkeden yola çıkıyoruz: demetin dönme yönü ters
 çevrildiğinde manyetik kuvvetler işaret değiştirir, elektrik kuvvetler değiştirmez. Bu ilke kuadrupol
 kaçıklığını iki parçaya ayırır. Antisimetrik parça (bir hücredeki iki kuadrupol zıt yönde kaymış) iki demetin
@@ -57,9 +48,11 @@ demet izleyici, polariteye bağlı kuadrupol değişimlerine (mekanik ya da many
 $\sim$6~nm'den $\sim$1~$\mu$m'ye çıkarır. Saptırıcıların statik hataları $\sim5\times10^{-7}$'nin altındaysa
 polarite çevirmeye gerek kalmaz; o durumda iki demet izleyici tek başına sahte EDM'yi hedefin altında tutar.
 \end{abstract}
+\maketitle
+
 
 %======================================================================
-\section{Giriş}
+\section{GİRİŞ}
 %======================================================================
 \textbf{Ölçülen büyüklük.} Önerilen proton EDM deneyinde protonlar ``sihirli'' momentumda ($p\approx0.7$~GeV/$c$)
 saklanır. Bu momentumda spin, yatay düzlemde momentumla birlikte döner (donmuş spin). Protonun bir EDM'si varsa,
@@ -67,7 +60,7 @@ saptırıcıların radyal elektrik alanı spini yavaşça düzlemin dışına ç
 \begin{equation}
 f\equiv \frac{dS_y}{dt},\qquad d=10^{-29}~e\cdot\text{cm} \;\Longleftrightarrow\; f\approx1~\text{nrad/s}.
 \end{equation}
-Yani $f$'yi nrad/s cinsinden yazınca, 1 sayısı deneyin hedef duyarlılığına karşılık gelir. Bu belgede bütün sahte
+Yani $f$'yi nrad/s cinsinden yazınca, 1 sayısı deneyin hedef duyarlılığına karşılık gelir. Bu makalede bütün sahte
 EDM değerleri bu birimdedir. EDM'nin işareti demetin dönme yönüyle değişir. Bu yüzden saat yönünde (CW) ve tersine
 (CCW) dönen iki demet birlikte kullanılır ve EDM şu farktan okunur:
 \begin{equation}
@@ -78,7 +71,7 @@ $D$'ye ``EDM kanalı'', $S$'ye ``ortak kanal'' diyoruz; gerçek EDM yalnızca $D
 \textbf{Sahte EDM.} Kaymış bir kuadrupol, demete kaymayla orantılı bir dipol alan gösterir. Düşey kayma spini
 düşey düzlemde, yatay kayma yatay düzlemde biraz döndürür. Tek başına her biri bir tur boyunca ortalamada söner.
 Ama farklı eksenler etrafındaki dönmelerin sırası önemlidir (dönmeler değişmeli değildir) ve her turda düzlem
-dışına küçük bir net dönme kalır. Bu geometrik (Berry) fazdır. Sonuç olarak sahte EDM yatay ve düşey kaymaların
+dışına küçük bir net dönme kalır. Bu geometrik (Berry) fazdır~\cite{berry1984,aharonov1987,farley2004,haciomeroglu2019}. Sonuç olarak sahte EDM yatay ve düşey kaymaların
 çarpımıyla orantılıdır:
 \begin{equation}
 f_\text{sahte}\propto dx\cdot dy \quad\Rightarrow\quad |f_\text{sahte}|\propto\sigma^2,
@@ -86,23 +79,23 @@ f_\text{sahte}\propto dx\cdot dy \quad\Rightarrow\quad |f_\text{sahte}|\propto\s
 burada $\sigma$ kaymaların rms değeridir. $\sigma=10~\mu$m'de sahte EDM, desene göre hedefin 10 ile 1000 katı
 arasındadır.
 
-\textbf{Referans şema ve bu çalışmanın sorusu.} Referans tasarım~\cite{omarov} sahte EDM'yi üç araçla bastırır:
+\textbf{Referans şema ve bu çalışmanın sorusu.} Referans tasarım~\cite{srEDM,omarov} sahte EDM'yi üç araçla bastırır:
 (i) demet tabanlı hizalama (BBA): her kuadrupolün gradyanı oynatılır ve demet, yörünge artık tepki vermeyene
-kadar kaydırılır; böylece demet kuadrupol merkezinden geçirilir; (ii) iki ters dönen demet; (iii) kuadrupol
+kadar kaydırılır; böylece demet kuadrupol merkezinden geçirilir~\cite{marti,huang}; (ii) iki ters dönen demet; (iii) kuadrupol
 polaritesinin ardışık ölçümlerde ters çevrilmesi. Modelimizde polarite çevrilince CW ve CCW demetlerinin sahte
 EDM'si birebir yer değiştirir, $f_\text{CW}(-g)=f_\text{CCW}(+g)$, ve iki polaritenin birleşimi
 \begin{equation}
 \bar D=\tfrac12\left(D_+ + D_-\right)
 \end{equation}
 statik hataların sahte EDM'sini sıfırlar ($+$: nominal polarite, $-$: çevrilmiş). BBA yavaştır ve ölçümü
-keser. Bu çalışmanın ilk sürümünde (v1) şu soruyu sormuştuk: iki demetin kapalı yörüngeleri, BBA'lar arasında
+keser. Bu çalışmanın ilk sürümünde (v1)~\cite{v1} şu soruyu sormuştuk: iki demetin kapalı yörüngeleri, BBA'lar arasında
 hizalamayı sürekli ve ölçümü kesmeden koruyabilir mi? Bu sürümde soruyu bir adım geriye taşıyoruz:
 \emph{kapalı yörünge kuadrupol kaçıklığından ve öteki hatalardan neyi görür, neyi göremez?} Cevap tek bir
 ilkeden çıkıyor (Bölüm~\ref{sec:yon}) ve hem izlemenin neyi başardığını (Bölüm~\ref{sec:izleme}) hem de BBA
 ile polarite çevirmenin neden hâlâ gerektiğini açıklıyor.
 
 %======================================================================
-\section{Halka ve yöntem}
+\section{HALKA VE YÖNTEM}
 \label{sec:yontem}
 %======================================================================
 Referans tasarımın simetrik-hibrit halkasını kullanıyoruz~\cite{omarov}: 24 FODO hücresi; her hücrede
@@ -112,14 +105,14 @@ FODO, odaklayan ve dağıtan kuadrupollerin sırayla dizildiği en basit düzend
 noktadaki ``genişlik ölçeği''dir: yörünge bir tekmeye $\sqrt{\beta}$ ile orantılı tepki verir. Yatayda $\beta$
 QF'de büyük (65~m), QD'de küçüktür (35~m); düşeyde tersidir. Bu fark bütün çalışmanın anahtarıdır.
 
-\begin{figure}[H]
+\begin{figure}[tb]
 \centering
-\includegraphics[width=0.62\linewidth]{fig_tr_optik.pdf}
-\caption{24 hücreden biri: elemanların yerleşimi ve $\beta$ fonksiyonları (Hakem B'nin istediği örgü şekli).}
+\includegraphics[width=0.95\linewidth]{fig_v2_optics.png}
+\caption{24 hücreden biri: elemanların yerleşimi ve $\beta$ fonksiyonları.}
 \label{fig:optik}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[tb]
 \centering
 \caption{Halka ve demet parametreleri (referans tasarımla uyumlu).}
 \label{tab:halka}
@@ -137,19 +130,19 @@ $\beta_y$ QF'de / QD'de & 42 m / 76 m \\
 \end{table}
 
 Tek bir proton ve spini, simplektik (enerjiyi uzun sürede bozmayan) bir sayısal yöntemle ve Thomas--BMT spin
-denklemiyle izlenir. $10^{-29}~e\cdot$cm'lik bir EDM ile kod $9.8\times10^{-10}$~rad/s verir; sahte EDM
+denklemiyle izlenir~\cite{hairer,bmt1959}. $10^{-29}~e\cdot$cm'lik bir EDM ile kod $9.8\times10^{-10}$~rad/s verir; sahte EDM
 hesaplarında EDM terimi kapalıdır. Kapalı yörünge (demetin her turda aynı kaldığı yörünge) tepki matrisleri
 ($R$: kuadrupol kaymasına, $D$: saptırıcı hatasına tepki; düzlem ve demet yönü başına $48\times48$) de izleyerek
 elde edilir.
 
 \textbf{Donmuş spin enerjisinde ölçüm (revizyonda değişti).} Sahte EDM enerjiye çok duyarlıdır: $\sigma=10~\mu$m'de
 bağıl momentumun $10^{-7}$ kadar değişmesi $f$'yi hedefin yaklaşık 290 katı değiştirir. Kaymış bir halkada
-yatay spinin donduğu enerji de biraz kayar. Deney yatay spini geri beslemeyle donmuş tutar; biz de aynı noktayı
+yatay spinin donduğu enerji de biraz kayar. Deney yatay spini geri beslemeyle donmuş tutar~\cite{jedi_phaselock}; biz de aynı noktayı
 kullanıyoruz: $f$'yi iki enerjide ölçüp yatay spin dönmesinin sıfır olduğu enerjiye ara değerleme yapıyoruz.
 v1'deki sabit-momentum fırlatması sonucu fırlatma noktasına bağımlı yapıyordu (Ek~\ref{ek:tahminci}).
 
 %======================================================================
-\section{Yön simetrisi: yörünge neyi görür?}
+\section{YÖN SİMETRİSİ: YÖRÜNGE NEYİ GÖRÜR?}
 \label{sec:yon}
 %======================================================================
 Bu bölümde tek bir ilkeyi ve onun dört sonucunu anlatıyoruz. Sonunda bir tabloyla hangi hatanın hangi tarafta
@@ -169,10 +162,12 @@ Kuadrupoller manyetiktir. Bu yüzden CW demeti için her QF bir QD gibi davranı
 
 \subsection{Sonuç 1: kuadrupol kaçıklığı iki parçaya ayrılır}
 Kuadrupolleri $n=0,\dots,47$ diye numaralıyoruz; $k$ numaralı hücrede ($k=0,\dots,23$) QF $n=2k$, QD $n=2k+1$'dir.
-Bir düzlemdeki kaçıklık deseni $v[n]$ için (Hakem B'nin istediği tanım, en başta):
+Bir düzlemdeki kaçıklık deseni $v[n]$ için:
 \begin{equation}
-v^s[2k]=v^s[2k+1]=\tfrac12\big(v[2k]+v[2k+1]\big),\qquad
-v^a[2k]=-v^a[2k+1]=\tfrac12\big(v[2k]-v[2k+1]\big),
+\begin{aligned}
+v^s[2k]&=v^s[2k+1]=\tfrac12\big(v[2k]+v[2k+1]\big),\\
+v^a[2k]&=-v^a[2k+1]=\tfrac12\big(v[2k]-v[2k+1]\big),
+\end{aligned}
 \end{equation}
 ve $v=v^s+v^a$. \emph{Simetrik} parçada bir hücrenin iki kuadrupolü aynı yöne, \emph{antisimetrik} parçada zıt
 yönlere kaymıştır. İki parça birbirine diktir ve her biri 24 boyutludur.
@@ -198,22 +193,24 @@ kazanç antisimetriğin 0.24'ü (yatay) ve 0.21'idir (düşey).
 vermişti. O yaklaşım $\beta$'yı sabit sayar ve $\sqrt\beta$ farkını kaçırır. Doğrusu 4--7 kattır ve kararlı
 bir FODO'da oran $\pi m/2N$'nin altına inemez; 100 katlık bastırma mümkün değildir.
 
-\begin{figure}[H]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=0.9\linewidth]{fig_tr_mod.pdf}
+\includegraphics[width=0.9\linewidth]{fig_v2_modes.png}
 \caption{(a) Hücre harmoniği $m$ olan bir desende simetrik/antisimetrik yörünge kazancı oranı (izlenen
 matrisler). Noktalı: Denklem~\eqref{eq:tan}; kesikli: düzgün-odaklama tahmini (v1'deki hatalı 1/100).
 (b) Tek demet tepki matrisinin tekil değerleri; renk, ilgili yönün simetrik payı. En küçük tekil değerler
-(yörüngenin en zor gördüğü yönler) simetrik yönlerdir (Hakem B'nin sorusu).}
+(yörüngenin en zor gördüğü yönler) simetrik yönlerdir.}
 \label{fig:mod}
-\end{figure}
+\end{figure*}
 
 \textbf{İki demet birlikte.} Denklem~\eqref{eq:ikilik} yüzünden CW demeti $\beta_F$ ile $\beta_D$'nin yer
 değiştirdiği halkayı görür. Her demetin okumasını o BPM'deki kendi $\sqrt\beta$'sına bölersek (normalize
 yörünge), ince mercek yaklaşımında şu çıkar (Ek~\ref{ek:turetme}):
 \begin{equation}
-\Phi_\text{CCW}+\Phi_\text{CW}\propto\big(\sqrt{\beta_F}-\sqrt{\beta_D}\big)\,v^s,\qquad
-\Phi_\text{CCW}-\Phi_\text{CW}\propto\big(\sqrt{\beta_F}+\sqrt{\beta_D}\big)\,v^a .
+\begin{aligned}
+\Phi_\text{CCW}+\Phi_\text{CW}&\propto\big(\sqrt{\beta_F}-\sqrt{\beta_D}\big)\,v^s,\\
+\Phi_\text{CCW}-\Phi_\text{CW}&\propto\big(\sqrt{\beta_F}+\sqrt{\beta_D}\big)\,v^a .
+\end{aligned}
 \label{eq:toplamfark}
 \end{equation}
 Yani normalize yörüngelerin toplamı yalnız simetrik parçayı, farkı yalnız antisimetrik parçayı taşır. Simetrik
@@ -223,15 +220,13 @@ Ayrışmayı en temiz yapan normalizasyonu taradığımızda $\sqrt{\beta_F/\bet
 bulduk. Normalize edilmemiş ham toplam ise iki parçayı eşit görür. v1'in ``toplam simetriği taşır'' cümlesi
 yalnız normalize yörünge için doğrudur. Şekil~\ref{fig:cwccw} iki demetin yörüngesini iki desen için gösteriyor.
 
-\begin{figure}[H]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=0.9\linewidth]{fig_tr_cwccw.pdf}
-\caption{İki demetin düşey kapalı yörüngesi (10~$\mu$m rms kaçıklık, izlenen matrisler). (a) Antisimetrik desen:
-yörüngeler neredeyse zıt; ham toplam tek demetin 0.30'u, $\sqrt\beta$-normalize toplam 0.04'ü. Ham toplamda kalan
-QF/QD testere dişi $\sqrt\beta$ farkından gelir. (b) Simetrik desen: yörüngeler küçük; ham toplam tek demetin 1.3,
-normalize toplam 1.1 katı. Normalize toplam yalnız simetrik parçayı taşır (Denklem~\eqref{eq:toplamfark}).}
+\includegraphics[width=0.9\linewidth]{fig_orbit_cwccw.png}
+\caption{İki demetin düşey kapalı yörüngesi (10~$\mu$m rms kaçıklık). (a) Antisimetrik desen: yörüngeler
+neredeyse zıt, toplamları küçük. (b) Simetrik desen: yörüngeler küçük ve benzer.}
 \label{fig:cwccw}
-\end{figure}
+\end{figure*}
 
 \subsection{Sonuç 2: EDM kanalında simetrik parça yörüngedekinden çok daha ağırdır}
 \label{sec:spin}
@@ -241,7 +236,7 @@ yatay, ikinci düşey düzlem; $s$ simetrik, $a$ antisimetrik). Tek bir demette 
 EDM kanalı $D=\tfrac12(f_\text{CW}-f_\text{CCW})$'dir ve orada yön simetrisi tabloyu değiştirir.
 Tablo~\ref{tab:spin} $D$'yi dört parça için veriyor ($\sigma_d=0$, polarite $+$, 10~$\mu$m rms, 12 desen).
 
-\begin{table}[H]
+\begin{table*}[tb]
 \centering
 \caption{EDM kanalında sahte EDM'nin parçaları ve yörünge (CCW; 12 desen, $D$ desenler üzerinden rms, yörünge
 desen rms'lerinin ortalaması). Son sütun: $D$ rms'nin yörünge çarpımı ortalamasına oranı.}
@@ -258,7 +253,7 @@ $as$ & 100 & 53 / 13 & 0.16 \\
 $aa$ (iki düzlem antisimetrik) & 23 & 53 / 67 & 0.007 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Dört parçanın toplamı tam desenin $D$'sini 0.2\nrad içinde verir (çarpım yapısı tam). Tamamen antisimetrik parça
 yörüngeyi en çok bozduğu halde EDM kanalına en az katkıyı verir. Bu parçada iki demetin sahte EDM'si neredeyse
@@ -295,7 +290,7 @@ BBA ister ve sonrasında yalnız \emph{değişimleri} izler; değişimlerde ofse
 
 \textbf{Saptırıcı hataları.} Bir saptırıcının bağıl alan hatası $\varepsilon$ demeti yatayda, eksen etrafında
 dönmesi (roll) $\phi$ ise düşeyde iter. Tek bir saptırıcıda $\varepsilon=10^{-4}$ ve $\phi=0.1$~mrad, kapalı
-yörüngeyi 418 ve 525~$\mu$m bozar (Hakem A'nın tahminini doğruluyor). Bu kuvvet elektrik olduğu için iki
+yörüngeyi 418 ve 525~$\mu$m bozar. Bu kuvvet elektrik olduğu için iki
 demete aynıdır. BPM'ler kuadrupollere sabitlenmişse ortaya şu durum çıkar. Kuadrupoller saptırıcı hatasının
 yarattığı yola kaydırılırsa demet bütün kuadrupol merkezlerinden geçer. O zaman kapalı yörüngeye hiçbir
 manyetik kuvvet etmez; yörüngeyi yalnız elektrik kuvvetler belirler ve iki demet aynı yolu izler. Kuadrupole
@@ -306,15 +301,18 @@ görür: ondaki demet--kuadrupol uzaklığı, düzeltmesiz yörüngenin yalnız 
 \emph{Sonuç: BPM'ler kuadrupole sabitken tek tek saptırıcı hataları kapalı yörüngeden ölçülemez; bireysel
 saptırıcı ayarı (trim) yörünge verisiyle yapılamaz.} BPM'ler laboratuvara sabitse kör yön sayısı 3--5'e iner,
 ama ölçüm çok kötü koşulludur (koşul sayısı $5.6\times10^3$ ve $7.9\times10^3$) ve BPM'lerin saptırıcılara göre
-mutlak konumunu bilmeyi gerektirir \yorum. v2'deki ``bireysel trim'' sonuçları laboratuvara sabit BPM
-varsayımıyla elde edilmişti; kuadrupole sabit BPM'lerle geçerli değiller, bu yüzden geri çekildi.
+mutlak konumunu bilmeyi gerektirir \yorum.
 
 \subsection{Sonuç 4: saptırıcı hataları için polarite çevirme gerekir}
 Saklanan saptırıcı hataları kendi geometrik fazlarını üretir: yatay alan hatası ile roll'ün yörüngeleri
 çarpılır. Tek polaritede (çevirmesiz) kalan sahte EDM, kuadrupoller 0.3~$\mu$m artıkla hizalanmış ve yörünge
-düzeltilmişken, saptırıcı statik hatalarının rms değeri $\sigma_d$ ile şöyle büyür:
+düzeltilmişken, saptırıcı statik hatalarının rms değeri $\sigma_d$ ile büyür (Tablo~\ref{tab:sigmad}).
 
-\begin{center}
+\begin{table}[tb]
+\centering
+\caption{Tek polaritede (çevirmesiz) kalan sahte EDM ile statik saptırıcı hatası $\sigma_d$ (BBA artığı
+0.3~$\mu$m, yörünge düzeltilmiş).}
+\label{tab:sigmad}
 \small
 \begin{tabular}{lccccc}
 \toprule
@@ -323,10 +321,10 @@ $|D_+|$ (medyan, nrad/s) & 0.02 & 2.8 & 446 & $3.7\times10^3$ & $4.1\times10^4$ 
 desen sayısı & 3 & 6 & 12 & 6 & 6 \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
 Büyüme yaklaşık $\sigma_d^2$ iledir (geometrik faz). Saptırıcılar kusursuz olsa çevirmeye gerek kalmazdı
-(0.02). $|D_+|<1$ için $\sigma_d\lesssim5\times10^{-7}$ gerekir \tahmin; Hakem A'nın ``iyimser'' dediği
+(0.02). $|D_+|<1$ için $\sigma_d\lesssim5\times10^{-7}$ gerekir \tahmin; Sık varsayılan
 $10^{-4}$ bunun 200 katıdır. Polarite çevirme bu terimi modelde tam siler: $\sigma_d=10^{-5}$'te kusursuz
 çevirmeyle $\bar D=0.02$ (12 desen, medyan; sayısal taban). v1'in ``polarite çevirme gerekmez, ölçüm süresi
 yarıya iner'' iddiasını bu yüzden koşullu hale getiriyoruz: \emph{yalnız $\sigma_d\lesssim5\times10^{-7}$ ise}.
@@ -339,7 +337,7 @@ onu $10^{-6}$~rad/s'nin altında tutar~\cite{omarov}. İki demetin enerjileri bi
 kanaldan EDM kanalına $C\approx|S|\cdot2.7\,\Delta\delta$ kadar sızar; $\Delta\delta=10^{-7}$ ve
 $|S|=10^{-6}$~rad/s için bu $3\times10^{-4}$\nrad'dir, ihmal edilebilir.
 
-\subsection{Düzelticiler de aynı ilkeyle ayrılır (Hakem A)}
+\subsection{Düzelticiler de aynı ilkeyle ayrılır}
 Kuadrupolün içine sarılmış bir dipol düzeltici, düzgün bir $\Delta B$ alanı ekler ve manyetik merkezi
 $\Delta B/g$ kadar kaydırır. $\Delta B=g\,\Delta\hat v$ seçilirse kuadrupol iki demet ve spin için hizalanmış
 gibi davranır. Birkaç mikronluk kayma için $\Delta B\sim1~\mu$T'dir, küçük bir sargı yeter. Saptırıcıların
@@ -350,7 +348,7 @@ $\phi$ cinsinden $5$--$8\times10^{-6}$) saptırıcı hatası gibi davranır ve 1
 Tek doğru seçenek kuadrupol içi düzelticidir (ya da kuadrupol hareket ettiricileri).
 
 \subsection{Özet: iki taraf}
-\begin{table}[H]
+\begin{table*}[tb]
 \centering
 \caption{Yön simetrisinin ayırdığı iki taraf.}
 \label{tab:taraf}
@@ -368,13 +366,13 @@ Araç & yörünge düzeltmesi (tek demet bile) &
  ofset $\to$ BBA; saptırıcı $\to$ polarite çevirme; simetrik kayma $\to$ iki demet izleyici (BBA'ya göre) \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 %======================================================================
-\section{İki demetle izleme}
+\section{İKİ DEMETLE İZLEME}
 \label{sec:izleme}
 %======================================================================
-Bu bölüm yöntemi açık bir algoritma olarak veriyor (Hakem B) ve başarımını iki durumda ölçüyor: polarite
+Bu bölüm yöntemi açık bir algoritma olarak veriyor ve başarımını iki durumda ölçüyor: polarite
 çevirmeli şema (referans tasarım) ve saptırıcıları yeterince iyi bir halkada çevirmesiz kullanım.
 
 \subsection{Algoritma}
@@ -420,18 +418,21 @@ kaymaların gün boyu biriktiği senaryoda da (Bölüm~\ref{sec:hafta}) rastgele
 
 \textbf{Polariteye bağlı değişimler sönmez.} Kayma her çiftte aynıysa (örneğin $-$ ölçümünde makine hep biraz
 farklıysa) ortalamayla gitmez. 0.3~$\mu$m'lik polariteye bağlı kuadrupol kaymasında ($\sigma_d=10^{-5}$, 12 desen,
-medyan) kalan sahte EDM:
+medyan) kalan sahte EDM Tablo~\ref{tab:polbagli}'de.
 
-\begin{center}
+\begin{table}[tb]
+\centering
+\caption{0.3~$\mu$m polariteye bağlı kuadrupol kaymasında kalan sahte EDM ($\sigma_d=10^{-5}$, 12 desen, medyan).}
+\label{tab:polbagli}
 \small
 \begin{tabular}{lccc}
 \toprule
-& izleyici yok & tek demet izleyici & iki demet izleyici \\
+& yok & tek demet & iki demet \\
 \midrule
 $|\bar D|$ (nrad/s) & 43.7 & 11.5 & 0.23 \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
 İzleyicisiz sınır $\sim$6~nm'dir; iki demet izleyici bunu yaklaşık 190 kat genişletip $\sim$1~$\mu$m'ye
 çıkarır. Polariteye bağlı \emph{mekanik} kayma fiziksel olarak beklenmez: bobinlere etkiyen kuvvet ve ısınma
@@ -457,11 +458,11 @@ tek boyutludur. İzleyici fitine tek bir ortak sütun eklenir ve ortak kaynak ay
 olur ($10^{-7}$'de çift başına 4.5, deney sonunda 0.02). Polariteye bağlı olsaydı $\lesssim2\times10^{-8}$
 gerekirdi; ama bir elektrik alanını kuadrupol polaritesine bağlayan fiziksel bir yol görmüyoruz \yorum.
 
-\subsection{Tek polaritede başarım ve BPM montajı (Hakem A)}
+\subsection{Tek polaritede başarım ve BPM montajı}
 Saptırıcılar kusursuzken ($\sigma_d=0$) izleyicinin kendi başarımını tek polaritede ölçtük: BBA'dan sonra
 5~$\mu$m simetrik kayma, 14~nm gürültü, 10 desen (Tablo~\ref{tab:montaj}). Düzeltmesiz $|D|=6.3$.
 
-\begin{table}[H]
+\begin{table*}[tb]
 \centering
 \caption{5~$\mu$m simetrik kaymanın düzeltilmesinden sonra $|D|$ (nrad/s; medyan ve en büyük). ``Model doğru'':
 izleyici BPM montajını biliyor.}
@@ -479,7 +480,7 @@ kuadrupole sabit ($\rho=1$) & tek demet, model yanlış ($\rho=0$ sanıyor) & 3.
  & iki demet, model doğru & 0.003 & 0.011 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 BPM'ler laboratuvara sabit ve gürültü küçükse (14~nm) iyi bir eşikle tek demet de tabana iner. Gürültü büyükse
 (1~$\mu$m) tek demet simetrik artık bırakır ve EDM kanalı hedefin üstünde kalır (Bölüm~\ref{sec:spin});
@@ -491,7 +492,7 @@ fark görmez. Ters demet bu yönleri 10--30 kat daha iyi görür. Kalan tek hata
 7'sinde hedefi aşar. İki demetin kestirim hatasının \%93'ü halkanın bütün olarak kayması ve eğilmesindedir
 ($m=0,1$); demet böyle bir kaymayı takip ettiği için spin bunu hissetmez.
 
-\textbf{Uzun dalgalı kayma (Hakem A).} Yer hareketi komşu kuadrupolleri birlikte kaydırır; göreli kayma uzaklığın
+\textbf{Uzun dalgalı kayma.} Yer hareketi komşu kuadrupolleri birlikte kaydırır~\cite{rossbach}; göreli kayma uzaklığın
 karekökü gibi büyür (ATL tipi). Böyle bir desende simetrik parça varyansın \%84'ünü taşır (ilişkisiz kaymada
 yaklaşık yarısı): uzun dalgalar doğal olarak simetrik taraftadır. İki demet düzeltmesi doğrusaldır, artığı
 desenin istatistiğine bağlı değildir. Spin uzun dalgalara zayıf duyarlıdır: halkanın düzgün kayması ya da eğilmesi
@@ -510,11 +511,11 @@ nT başına 0.16--0.32'ye iner (düzeltici türüne göre); gereksinim $\sim$3--
 \emph{içindeki} alan ise yukarıda anlatılan polariteye bağlı merkez kaymasına birebir eşdeğerdir.
 
 %======================================================================
-\section{Bir haftalık işletme}
+\section{İŞLETME SENARYOLARI}
 \label{sec:hafta}
 %======================================================================
 Makineyi bir hafta boyunca saatlik adımlarla izledik. Yer hareketi ATL yasasına göre ($A=10^{-5}~\mu$m$^2$/(s\,m),
-LEP'te ölçülen değere yakın), BBA artığı 0.3~$\mu$m, BPM--kuadrupol göreli kayması $0.2~\mu$m$/\sqrt{\text{gün}}$.
+LEP'te ölçülen değere yakın~\cite{shiltsev}), BBA artığı 0.3~$\mu$m, BPM--kuadrupol göreli kayması $0.2~\mu$m$/\sqrt{\text{gün}}$.
 Bu kayma 0.3~$\mu$m'ye ulaşınca (yaklaşık 54~saatte bir) BBA yinelendi. Bu ilk senaryo saptırıcıları kusursuz
 sayar ($\sigma_d=0$) ve polarite çevirmez. Yani Bölüm~\ref{sec:yon}'e göre $\sigma_d\lesssim5\times10^{-7}$ olan,
 çevirmesiz bir halkayı temsil eder. Kuadrupole sabit BPM'lerle iki demet izleyici sahte EDM'yi BBA artığının
@@ -535,7 +536,7 @@ eşdeğer). Günde 6 üçlü, 4 desen. Tablo~\ref{tab:birlesik} iki büyüklük 
 (rastgele kısım; deney boyunca $N\approx4\times10^4$ çiftte $\sqrt N$ ile küçülür) ve desen başına gün
 ortalamalarının ortalaması (yanlılık; ortalamayla küçülmez).
 
-\begin{table}[H]
+\begin{table*}[tb]
 \centering
 \caption{Polarite çevirmeli birleşik senaryo ($\bar D$, nrad/s; 4 desen, desen başına 6 üçlü). Yanlılık: desen
 başına gün ortalamalarının ortalaması $\pm$ standart hata. Desenler eşleştirilmiştir: aynı desende izleyiciler aynı
@@ -556,7 +557,7 @@ $3\times10^{-5}$ & yok & 132 & 0.66 & $-1.3\pm22$ \\
 $3\times10^{-5}$ & iki demet & 12.9 & 0.064 & $+3.2\pm2.0$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Üç şey okunuyor. (i) Rastgele kısım sınırlayıcı değildir: izleyici olmasa da deney sonunda 0.2\nrad'nin altına
 iner. Sıraya bağlı kısım, $\tfrac12[\bar D(+,-)-\bar D(-,+)]$, her satırda rastgele dağılımın içindedir. (ii)
@@ -575,10 +576,10 @@ beklenen standart hata $\sim$0.3\nrad, tahmin). Sonuç yanlılığın hedefin al
 Tablo~\ref{tab:birlesik}, bu paragraf ve Tablo~\ref{tab:gerek} buna göre güncellenecek.}
 
 %======================================================================
-\section{Gereksinimler ve sonuç}
+\section{GEREKSİNİMLER VE SONUÇ}
 \label{sec:sonuc}
 %======================================================================
-\begin{table}[H]
+\begin{table*}[tb]
 \centering
 \caption{Gereksinimler ($\bar D\le1$~nrad/s için; $\sigma_d=10^{-5}$ aksi belirtilmedikçe). ``(t)'': doğrusal ya da
 karesel ölçekle tahmin.}
@@ -602,7 +603,7 @@ Polariteler arası gradyan farkı $\eta$ & --- & akım ayarı + izleyici & $\eta
 BPM--kuadrupol göreli kayması & --- & rijit montaj + doğru model & $\sigma_\delta\lesssim1~\mu$m \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 Bu çalışmanın ana bulgusu bir ilkedir: demet yönü ters çevrildiğinde işaret değiştiren hatalar kapalı
 yörüngede güçlü görünür, değiştirmeyenler zayıf görünür ya da hiç görünmez. Kuadrupol kaçıklığında bu ayrım
@@ -635,7 +636,7 @@ hücre kaydırılınca sabit-momentum sonucu 1088'den 2729, $-456$ ve 95'e deği
 81.9--82.0'de kaldı. Bütün sonuçlar donmuş spin enerjisindedir; sahte EDM rms kaymayla $\sigma^{2.000}$
 ölçeklenir.
 
-\section{Denklem~\eqref{eq:tan} ve \eqref{eq:toplamfark}'in türetilmesi}
+\section{$\tan(\mu/4)$ oranının ve normalize toplam/farkın türetilmesi}
 \label{ek:turetme}
 İnce mercek yaklaşımında $j$ numaralı kuadrupolün $v_j$ kayması $\theta_j=s_j k\,v_j$ tekmesi verir; $s_j=+1$
 QF, $-1$ QD, $k$ tümleşik güç. Düşük harmonikli kapalı yörünge, tekmelerin $\sqrt{\beta_j}$ ağırlıklı toplamıyla
@@ -643,8 +644,10 @@ sürülür. CCW demeti için bir hücrenin katkısı $k(\sqrt{\beta_F}\,v_F-\sqr
 (Denklem~\ref{eq:ikilik}) QF bir QD gibi davranır ve $\beta$'lar yer değiştirir: $k(-\sqrt{\beta_D}\,v_F+
 \sqrt{\beta_F}\,v_D)$. $v_F=v_D=v^s$ (simetrik) ve $v_F=-v_D=v^a$ (antisimetrik) yazılırsa:
 \[
-\text{CCW}: k\big[(\sqrt{\beta_F}-\sqrt{\beta_D})v^s+(\sqrt{\beta_F}+\sqrt{\beta_D})v^a\big],\quad
-\text{CW}: k\big[(\sqrt{\beta_F}-\sqrt{\beta_D})v^s-(\sqrt{\beta_F}+\sqrt{\beta_D})v^a\big].
+\begin{aligned}
+\text{CCW}&: k\big[(\sqrt{\beta_F}-\sqrt{\beta_D})v^s+(\sqrt{\beta_F}+\sqrt{\beta_D})v^a\big],\\
+\text{CW}&: k\big[(\sqrt{\beta_F}-\sqrt{\beta_D})v^s-(\sqrt{\beta_F}+\sqrt{\beta_D})v^a\big].
+\end{aligned}
 \]
 Toplam yalnız $v^s$'yi, fark yalnız $v^a$'yı taşır; oranları Denklem~\eqref{eq:tan}'dır. Okuma noktasındaki
 $\sqrt\beta$ da demetler arasında yer değiştirdiği için bu ayrışma ham okumada değil, her demetin kendi
@@ -652,46 +655,23 @@ $\sqrt\beta$'sına bölünmüş okumada geçerlidir. İnce mercekli FODO'da
 $\sqrt{\beta_{\max}/\beta_{\min}}=(1+\sin\frac{\mu}{2})/\cos\frac{\mu}{2}$ olduğundan oran $\tan(\mu/4)$'e eşittir.
 Hücre içindeki faz farkı ihmal edilmiştir; o, $\pi m/2N$ terimini verir.
 
-\section{Hakem sorularının cevaplandığı yerler}
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\linewidth}{lL}
-\toprule
-Soru & Bu taslakta \\
-\midrule
-A1. Saptırıcı alan ve roll hataları ($10^{-4}$, 0.1~mrad, 400~$\mu$m) & Bölüm 3.4--3.5 (gizlenme, polarite çevirme),
- 4.2 (kaymalar), Tablo~\ref{tab:gerek} \\
-A2. Uzaklığa bağlı (ATL) kayma; spin uzun dalgaları da bastırır mı? & Bölüm 4.3 (uzun dalgalı kayma, BPM montajı) \\
-A3. Elektrostatik ve manyetik düzelticilerin farkı & Bölüm 3.6 \\
-A4. Makale çok uzun & Kısaltıldı; ayrıntılar eklerde \\
-B1. Örgü şekli yok & Şekil~\ref{fig:optik}, Tablo~\ref{tab:halka} \\
-B2. Simetrik/antisimetrik tanımları geç geliyor & Bölüm 3.2, en başta \\
-B3. Düşük SVD modlarının simetrik olduğunun açıklaması & Denklem~\eqref{eq:tan}, Şekil~\ref{fig:mod}, Ek~\ref{ek:turetme} \\
-B4. Yöntem tek paragrafta; algoritma ve başarım & Bölüm 4.1 (algoritma), 4.2--4.3 ve 5 (başarım) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Kaynaklar ve reprodüksiyon}
-\label{ek:kaynak}
-Sayılar şu koşulardan gelir (\texttt{revizyon/} altında):
-yön simetrisi, simetrik/antisimetrik kazançlar, normalize ayrışma, saptırıcı kör yönleri
-\texttt{tests/teshis\_yon\_paritesi.py} (bu taslak için yeniden koşuldu); EDM kanalındaki parçalar ve
-düzeltme artıkları (Bölüm~\ref{sec:spin}; 12 desen) \texttt{tests/teshis\_sim\_antisim\_spin.py};
-polarite çevirmeli birleşik senaryo (Tablo~\ref{tab:birlesik}) \texttt{birlesik\_senaryo\_v2.py}, yanlılık ek
-koşusu \texttt{birlesik\_yanlilik.py};
-$\sigma_d$ taraması, polariteye bağlı kayma, $\eta$, saptırıcı kaymaları \texttt{kusurlu\_polarite.py};
-rastgele/polariteye bağlı ayrımı \texttt{tests/teshis\_yanlilik.py}, \texttt{tests/teshis\_genlik\_tarama.py};
-manyetik merkez kayması \texttt{tests/teshis\_manyetik\_merkez.py}; başıboş alan
-\texttt{tests/teshis\_basibos\_alan.py}, \texttt{teshis\_basibos\_duzeltme.py}, \texttt{teshis\_basibos\_cerceve.py}.
-Spin kanalları ($ss$, $sa$, $as$, $aa$), Tablo~\ref{tab:montaj}, bir haftalık senaryo, saptırıcı birinci mertebe ve
-düzeltici türü v2 taslağının (Kasım 2026) sonuçlarıdır; bu taslak için yeniden koşulmadı.
-
-\begin{thebibliography}{9}
-\bibitem{omarov} Z.~Omarov ve diğ., ``Comprehensive symmetric-hybrid ring design for a proton EDM experiment at
-below $10^{-29}~e\cdot$cm,'' Phys. Rev. D \textbf{105}, 032001 (2022).
-\bibitem{lee2026} Lee ve diğ., Phys. Rev. Accel. Beams \textbf{29}, 094701 (2026).
+\begin{thebibliography}{99}
+\bibitem{v1} I.~Abedrabbo ve S.~Hac{\i}ömeroğlu, arXiv:2608.04647 (2026).
+\bibitem{srEDM} V.~Anastassopoulos ve diğ., Rev.\ Sci.\ Instrum.\ \textbf{87}, 115116 (2016).
+\bibitem{omarov} Z.~Omarov ve diğ., Phys.\ Rev.\ D \textbf{105}, 032001 (2022).
+\bibitem{berry1984} M.~V.~Berry, Proc.\ R.\ Soc.\ Lond.\ A \textbf{392}, 45 (1984).
+\bibitem{aharonov1987} Y.~Aharonov ve J.~Anandan, Phys.\ Rev.\ Lett.\ \textbf{58}, 1593 (1987).
+\bibitem{farley2004} F.~J.~M.~Farley ve diğ., Phys.\ Rev.\ Lett.\ \textbf{93}, 052001 (2004).
+\bibitem{haciomeroglu2019} S.~Hac{\i}ömeroğlu, Y.~F.~Orlov ve Y.~K.~Semertzidis, Nucl.\ Instrum.\ Methods A
+\textbf{921}, 12 (2019).
+\bibitem{marti} Z.~Martí, G.~Benedetti, U.~Iriso ve A.~Franchi, Phys.\ Rev.\ Accel.\ Beams \textbf{23}, 012802 (2020).
+\bibitem{huang} X.~Huang, arXiv:2203.14869.
+\bibitem{hairer} E.~Hairer, C.~Lubich ve G.~Wanner, \emph{Geometric Numerical Integration}, 2.\ baskı (Springer, 2006).
+\bibitem{bmt1959} V.~Bargmann, L.~Michel ve V.~L.~Telegdi, Phys.\ Rev.\ Lett.\ \textbf{2}, 435 (1959).
+\bibitem{jedi_phaselock} N.~Hempelmann ve diğ. (JEDI), Phys.\ Rev.\ Lett.\ \textbf{119}, 014801 (2017).
+\bibitem{rossbach} J.~Rossbach, Part.\ Accel.\ \textbf{23}, 121 (1989).
+\bibitem{shiltsev} V.~Shiltsev, Phys.\ Rev.\ Lett.\ \textbf{104}, 238501 (2010).
+\bibitem{lee2026} Lee ve diğ., Phys.\ Rev.\ Accel.\ Beams \textbf{29}, 094701 (2026).
 \end{thebibliography}
 
 \end{document}
