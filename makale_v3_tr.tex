@@ -532,13 +532,14 @@ rastgele gradyan farkı $\eta\sim N(0,10^{-4})$; ortalama roll her koşuda ortak
 kuadrupole bağlıdır ($\rho=1$), gürültü 14~nm; izleyicinin modeli nominal, gerçek makine \%0.2 gradyan hatalıdır.
 Koşu sırasının etkisini söndürmek için spin üçlülerde ölçülür: $(+,-,+)$ koşularından
 $\bar D_\text{üçlü}=\tfrac14[D(+)+2D(-)+D(+)]$; bu, zamanla doğrusal kaymayı tam söndürür ($+--+$ sırasına
-eşdeğer). Günde 6 üçlü, 4 desen. Tablo~\ref{tab:birlesik} iki büyüklük veriyor: üçlüden üçlüye dağılım
+eşdeğer). Günde 6 üçlü; her yapılandırma 4 desen, iki demet izleyicili $\sigma_d=10^{-5}$ durumu ayrıca 20 desen.
+Tablo~\ref{tab:birlesik} iki büyüklük veriyor: üçlüden üçlüye dağılım
 (rastgele kısım; deney boyunca $N\approx4\times10^4$ çiftte $\sqrt N$ ile küçülür) ve desen başına gün
 ortalamalarının ortalaması (yanlılık; ortalamayla küçülmez).
 
 \begin{table*}[tb]
 \centering
-\caption{Polarite çevirmeli birleşik senaryo ($\bar D$, nrad/s; 4 desen, desen başına 6 üçlü). Yanlılık: desen
+\caption{Polarite çevirmeli birleşik senaryo ($\bar D$, nrad/s; aksi belirtilmedikçe 4 desen, desen başına 6 üçlü). Yanlılık: desen
 başına gün ortalamalarının ortalaması $\pm$ standart hata. Desenler eşleştirilmiştir: aynı desende izleyiciler aynı
 kusur dizisini görür.}
 \label{tab:birlesik}
@@ -550,6 +551,7 @@ $\sigma_d$ & İzleyici & üçlüden üçlüye rms & deney sonunda rastgele kıs�
 $10^{-5}$ & yok & 44 & 0.22 & $-0.2\pm7.2$ \\
 $10^{-5}$ & tek demet & 3.7 & 0.018 & $+1.2\pm0.6$ \\
 $10^{-5}$ & iki demet & 4.2 & 0.021 & $+1.0\pm0.6$ \\
+$10^{-5}$ (20 desen) & iki demet & 4.7 & 0.024 & $+0.02\pm0.40$ \\
 $10^{-5}$, $r_i=10^{-7}$ & iki demet & 4.0 & 0.020 & $+1.3\pm0.5$ \\
 $10^{-6}$ & yok & 4.4 & 0.022 & $+0.3\pm0.7$ \\
 $10^{-6}$ & iki demet & 0.43 & 0.002 & $+0.10\pm0.06$ \\
@@ -565,15 +567,15 @@ iner. Sıraya bağlı kısım, $\tfrac12[\bar D(+,-)-\bar D(-,+)]$, her satırda
 kat küçültür. Bu senaryoda tek demet ile iki demet arasında fark yoktur. Kalan dağılım ikisinin de silemediği,
 $\sigma_d$ ile orantılı bir terimden gelir; saptırıcı hatasının yörüngesiyle koşular arası hareketin çarpımı
 olduğunu düşünüyoruz \yorum. Bölüm~\ref{sec:izleme}'deki iki demet üstünlüğü polariteye bağlı kuadrupol
-değişimi içindir; burada kuadrupol hareketi rastgeledir. (iii) Asıl büyüklük yanlılıktır ve bu koşu onu yeterince
-çözemiyor. İki demet izleyiciyle $\sigma_d=10^{-6}$'da yanlılık $\lesssim0.2$\nrad'dir. $\sigma_d=10^{-5}$'te
-$+1.0\pm0.6$\nrad bulduk: sıfırla da, hedef düzeyinde bir yanlılıkla da uyumlu; bugünkü üst sınır
-$\lesssim2.3$\nrad (2$\sigma$). Satırlar arasında işaretin hep pozitif olması ek kanıt sayılmaz, çünkü desenler
-eşleştirilmiştir. Dolayısıyla polarite çevirmeli şemada ``$\sigma_d\lesssim10^{-5}$ yeterli'' bu veriyle
-sınırdadır; $\sigma_d\lesssim10^{-6}$ rahatça yeterlidir.
-\bekliyor{$\sigma_d=10^{-5}$, iki demet izleyici yapılandırması 16 yeni desenle koşuluyor (toplam 20 desen;
-beklenen standart hata $\sim$0.3\nrad, tahmin). Sonuç yanlılığın hedefin altında olup olmadığını ayıracak;
-Tablo~\ref{tab:birlesik}, bu paragraf ve Tablo~\ref{tab:gerek} buna göre güncellenecek.}
+değişimi içindir; burada kuadrupol hareketi rastgeledir. (iii) Asıl büyüklük yanlılıktır. İki demet izleyiciyle
+$\sigma_d=10^{-5}$'te 20 desenin ortalaması $+0.02\pm0.40$\nrad'dir; 4 desende görülen $+1.0\pm0.6$ bir
+dalgalanmaymış. Yani makineler üzerinden ortalama yanlılık sıfırla uyumludur ve $\lesssim0.8$\nrad'dir
+(2$\sigma$). Ama deney tek bir makinede yapılır ve yanlılık desene bağlıdır: desen başına gün ortalamaları kendi
+hatalarının beklediğinden fazla dağılır ($\chi^2$ benzeri $Q=52$, 19 serbestlik derecesi). Desenler arası gerçek
+dağılım $\sim$0.7\nrad'dir \tahmin; 20 desenin birinde yanlılık $-3.2\pm0.6$\nrad'dir. Desen başına yalnız 6 üçlü
+olduğundan bu dağılım kabaca bilinir. Sonuç olarak $\sigma_d=10^{-5}$ tipik bir makinede hedefi karşılar ama
+güvenlik payı yoktur. Yanlılık da $\sigma_d$ ile yaklaşık doğrusal büyür (iki demetle 0.10, 1.0, 3.2; 4 desen);
+bu ölçekle $\sigma_d\lesssim2\times10^{-6}$ en kötü deseni de $\sim$0.6\nrad'ye çeker \tahmin. $\sigma_d=10^{-6}$'da yanlılık $\lesssim0.2$\nrad'dir.
 
 %======================================================================
 \section{GEREKSİNİMLER VE SONUÇ}
@@ -591,7 +593,8 @@ Hata & Taraf & Araç & Gereksinim \\
 \midrule
 BPM ofseti & yön-çift & başlangıç BBA & izleme yalnız değişimlere dayanır \\
 Saptırıcı statik hatası & yön-çift (gizli) & polarite çevirme & çevirmesiz $\sigma_d\lesssim5\times10^{-7}$ (t);
-çevirmeli birleşik senaryoda yanlılık $\sigma_d=10^{-6}$'da $\lesssim0.2$, $10^{-5}$'te $\lesssim2.3$ (4 desen) \\
+çevirmeli birleşik senaryoda yanlılık $\sigma_d=10^{-5}$'te ortalama $0.02\pm0.40$, makineden makineye $\sim$0.7;
+güvenli $\sigma_d\lesssim2\times10^{-6}$ (t) \\
 Ortalama roll & ortak kanal & ortak trim~\cite{omarov} & $|S|<10^{-6}$~rad/s \\
 Rastgele kuadrupol kayması & ikisi & ortalama & izleyici gerekmez ($\sigma_d\lesssim10^{-5}$) \\
 Polariteye bağlı kuadrupol değişimi & ikisi & iki demet izleyici & izleyicisiz $\lesssim6$~nm; izleyiciyle $\sim1~\mu$m \\
@@ -620,8 +623,9 @@ değişimlerine karşı tek korumadır ve sınırı $\sim$6~nm'den $\sim$1~$\mu$
 için de geçerlidir, yeter ki model BPM'in yerinde kaldığını bilsin. Saptırıcıları yeterince iyi bir halkada ($\sigma_d\lesssim5\times10^{-7}$; $\sigma_d=0$ ile gösterildi) ise
 tek başına sahte EDM'yi BBA'lar arasında hedefin altında tutar ve polarite çevirmeyi, dolayısıyla ikinci ölçümü,
 gereksiz kılar. Polarite çevirmeli şemada bütün kusurlar birlikteyken rastgele kısım deney sonunda 0.2\nrad'nin
-altına iner; kalan yanlılık iki demet izleyiciyle $\sigma_d=10^{-6}$'da $\lesssim0.2$\nrad, $10^{-5}$'te ise
-sınırdadır ($\lesssim2.3$, 4 desen; Bölüm~\ref{sec:hafta}). Yöntem kuadrupol içi dipol düzelticiler ve
+altına iner. Kalan yanlılık iki demet izleyiciyle $\sigma_d=10^{-5}$'te makineler üzerinden ortalamada sıfırla
+uyumludur ($0.02\pm0.40$\nrad, 20 desen) ama makineden makineye $\sim$0.7\nrad dağılır; güvenlik payı için
+$\sigma_d\lesssim2\times10^{-6}$ gerekir \tahmin\ (Bölüm~\ref{sec:hafta}). Yöntem kuadrupol içi dipol düzelticiler ve
 kuadrupole sabit BPM'ler ister; ikisi de bu halka için
 basit donanımdır.
 

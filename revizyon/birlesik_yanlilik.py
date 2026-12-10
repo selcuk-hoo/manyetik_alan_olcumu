@@ -18,6 +18,8 @@ Kullanım (revizyon/ içinden):
 import os, sys, json, glob, argparse
 import numpy as np
 
+CWD0 = os.getcwd()   # import zinciri (build_rtrue) çalışma dizinini değiştirir; göreli --out buna göre çözülür
+
 REV = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [REV, os.path.join(REV, "tests")]
 import birlesik_senaryo_v2 as V2
@@ -93,6 +95,15 @@ def ozet():
             se = float(np.std(mm, ddof=1) / np.sqrt(len(mm)))
             print(f"yanlılık ({ad}, n = {len(mm)}): {mm.mean():+.3g} ± {se:.2g}  → %95 üst sınır |D̄| ≲ "
                   f"{abs(mm.mean()) + 2 * se:.2g}")
+    se_g = np.array([g[3] for g in gun])
+    if len(m) > 2 and np.all(se_g > 0):
+        # Tek makinede yanlılık: desenler (makineler) arası gerçek dağılım τ, DerSimonian–Laird kestirimi.
+        # Deney tek makinede yapılır; ilgili büyüklük ortalama değil, bu dağılımdır.
+        w = 1 / se_g ** 2; mw = np.sum(w * m) / w.sum(); Q = float(np.sum(w * (m - mw) ** 2)); k = len(m)
+        tau = np.sqrt(max(0.0, (Q - (k - 1)) / (w.sum() - np.sum(w ** 2) / w.sum())))
+        big = [(int(g[0]), g[2], g[3]) for g in gun if abs(g[2]) > 3 * g[3]]
+        print(f"makineden makineye: Q = {Q:.1f} (serbestlik {k - 1}), τ_DL = {tau:.2g} nrad/s; "
+              f">3σ desenler: " + (", ".join(f"{s}: {mu:+.3g}±{se:.2g}" for s, mu, se in big) or "yok"))
     if len(m) > 3:
         rng = np.random.default_rng(0)
         b = [rng.choice(m, len(m)).mean() for _ in range(4000)]
@@ -107,6 +118,6 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=os.path.join(REV, "sonuclar", "birlesik_yanlilik_kont.jsonl"))
     a = ap.parse_args()
     if a.mode == "edm":
-        edm(a.w, desenler(a.desen), a.out)
+        edm(a.w, desenler(a.desen), os.path.join(CWD0, a.out))   # mutlak yol olduğu gibi kalır
     else:
         ozet()

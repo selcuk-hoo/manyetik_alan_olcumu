@@ -277,15 +277,21 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    - Dağılım σ_d ile doğrusal (C: 0.43, 4.2, 12.9); izleyici ~10 kat küçültür; B ≈ C. Kalan, ikisinin de
      silemediği σ_d ile orantılı bir terim; saptırıcı hatası yörüngesi × koşular arası hareket olduğu düşünülüyor
      (yorum, doğrulanmadı). İki demet üstünlüğü (madde 9) polariteye bağlı değişim içindir; burada hareket rastgele.
-   - **Yanlılık:** C ile σ_d = 1e-6'da ≲ 0.2. σ_d = 1e-5'te +1.0 ± 0.6: sıfırla da hedef düzeyiyle de uyumlu;
-     üst sınır ≲ 2.3 (2σ). İşaretin satırlar arasında hep + olması kanıt değil (eşleştirilmiş desenler).
-     → "σ_d ≲ 1e-5 yeterli" bu veriyle sınırda; σ_d ≲ 1e-6 rahat.
-   - **Ek koşu (Mac v5, 2026-12-10'da başlatıldı):** σ_d = 1e-5, C, r_i = 1e-8, desen 4–19 (birlesik_yanlilik.py,
-     çıktı sonuclar/birlesik_yanlilik_mac.jsonl). 20 desende standart hata ~0.3 (tahmin). Sonuç Tablo 5, §5
-     paragrafı ve gereksinim tablosuna işlenecek.
+   - **Yanlılık (4 desen):** C ile σ_d = 1e-6'da ≲ 0.2; σ_d = 1e-5'te +1.0 ± 0.6 (sıfırla da hedefle de uyumlu).
+   - **Ek koşu, Mac v5 (2026-12-10; sonuclar/MAC_OZET_v5.md, birlesik_yanlilik.py):** σ_d = 1e-5, C, r_i = 1e-8,
+     desen 0–19 (20 desen, 120 üçlü). Üçlüden üçlüye rms 4.7 (deney sonu 0.024).
+     - Makineler üzerinden ortalama yanlılık **+0.02 ± 0.40** (bootstrap %95: −0.77…+0.80); %95 üst sınır ≲ 0.82.
+       4 desendeki +1.0 dalgalanmaymış.
+     - **Ama deney tek makinede yapılır:** desen başına gün ortalamaları kendi hatalarından fazla dağılıyor
+       (Q = 52, serbestlik 19). Desenler arası gerçek dağılım τ_DL ≈ 0.7 (tahmin; desen başına 6 üçlü olduğundan
+       kaba). Desen 8: −3.2 ± 0.6 (5σ); öteki desenler 3σ içinde.
+     - → σ_d = 1e-5 tipik makinede hedefi karşılar, güvenlik payı yok. Yanlılık σ_d ile ~doğrusal (C, 4 desen:
+       0.10, 1.0, 3.2) → σ_d ≲ 2e-6 en kötü deseni ~0.6'ya çeker (tahmin). σ_d = 1e-6'da ≲ 0.2.
+     - İşlendi: makale §V (Tablo VII'ye 20 desen satırı, (iii) maddesi, "Bekliyor" kutusu kaldırıldı), Tablo VIII
+       (gereksinimler), sonuç.
+     - Açık (yalnız hakem sorarsa): tek makinedeki yanlılığın kaynağı; desen başına daha çok üçlüyle τ'yu daraltmak.
    - Platform: Linux'ta yeniden üretilen bir görev Mac'ten f'de ≤ 0.21 nrad/s (göreli < 1e-5) farklı; D'ye etkisi
      ~0.1, üçlü dağılımının (4.2) çok altında.
-   - İşlendi: makale_v3_tr.tex §5 (Tablo 5) ve gereksinim tablosu.
 
 ## 7. Bekleyen kararlar
 

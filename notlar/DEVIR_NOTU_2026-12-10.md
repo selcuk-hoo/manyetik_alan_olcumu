@@ -10,14 +10,7 @@ kurgu kararı, tuzaklar ve sayı kaynakları için o not geçerlidir; çelişki 
 
 1. **Çalışma dalı değişti:** `claude/trusting-albattani-330hq0`. `claude/brave-allen-92wn61`'in doğrudan devamıdır
    (o dalın bütün commit'lerini içerir). Mac de artık bu dala push ediyor.
-2. Mac v5 sonucunu çek ve özetini oku:
-   ```bash
-   git pull origin claude/trusting-albattani-330hq0
-   cat revizyon/sonuclar/MAC_OZET_v5.md
-   cd revizyon && python3 birlesik_yanlilik.py ozet
-   ```
-   `ozet`, desen 0–3'ü (`birlesik_senaryo_v2.jsonl`) ve bütün `birlesik_yanlilik_*.jsonl` dosyalarını birlikte okur.
-3. Sonucu §3'teki yerlere işle.
+2. Mac v5 bitti ve işlendi (§2). Bekleyen koşu yok.
 
 ---
 
@@ -45,46 +38,24 @@ kurgu kararı, tuzaklar ve sayı kaynakları için o not geçerlidir; çelişki 
 - **Bu konteynerde XeLaTeX yoktu, kuruldu:** `apt-get install -y texlive-xetex texlive-lang-european texlive-latex-extra fonts-dejavu`.
   Taslak artık 13 sayfa.
 
-## 2. Koşan iş: Mac v5 (yanlılık ek koşusu)
+## 2. Mac v5 bitti ve işlendi (2026-12-10 akşam)
 
-- **Betik:** `revizyon/mac_v5.sh` → `revizyon/birlesik_yanlilik.py`. Fizik `birlesik_senaryo_v2.py` ile aynı.
-- **Yapılandırma:** σ_d = 1e-5, izleyici C, r_i = 1e-8, desen 4–19.
-  - 576 görev; 8 çekirdekte ~7 saat (tahmin). 2026-12-10'da başlatıldı.
-  - Çıktı: `revizyon/sonuclar/birlesik_yanlilik_mac.jsonl`, özet `MAC_OZET_v5.md`.
-- **Amaç:** σ_d = 1e-5'te yanlılığın 1 nrad/s'nin altında olup olmadığını ayırmak.
-  - 20 desende standart hata ~0.3 (tahmin).
-  - Hizmet ettiği yer: hakem A1/A3 ve makalede "σ_d ≲ 1e-5 yeterli" cümlesi.
-- **Mac durursa,** aynı komutla kaldığı yerden sürer:
-  ```bash
-  nohup bash revizyon/mac_v5.sh 8 > mac_v5.log 2>&1 &
-  ```
-- **Bu konteynerde koşturmak gerekirse,** ayrı dosyaya yaz:
-  ```bash
-  cd revizyon && nohup python3 birlesik_yanlilik.py edm --desen 20-23 --out sonuclar/birlesik_yanlilik_kont.jsonl -w 4 > /tmp/yanlilik.log 2>&1 &
-  ```
-  Görev başına ~5.7 dk tek çekirdekte.
+- σ_d = 1e-5, iki demet izleyici, 20 desen: ortalama yanlılık +0.02 ± 0.40; makineden makineye dağılım ~0.7
+  (tahmin); desen 8'de −3.2 ± 0.6. Ayrıntı HIKAYE §6 madde 12.
+- Makale §V, Tablo VII–VIII ve sonuç güncellendi; "Bekliyor" kutusu kalmadı. Yeni gereksinim cümlesi: güvenlik
+  payı için σ_d ≲ 2e-6 (tahmin).
+- Mac'te `mac_v5.sh` göreli `--out` yolu yüzünden ilk denemede yanlış yere yazdı (import zinciri `build_rtrue`
+  çalışma dizinini değiştiriyor; eski tuzak). Kullanıcı elle mutlak yolla koştu. `birlesik_yanlilik.py` artık
+  göreli yolu başlangıç dizinine göre çözüyor.
+- `birlesik_yanlilik.py ozet` artık makineden makineye dağılımı (Q, τ_DL, 3σ üstü desenler) da basıyor.
 
-## 3. Mac v5 gelince güncellenecek yerler
+## 3. Açık işler (öncelik sırasıyla)
 
-- `makale_v3_tr.tex`:
-  - §5 Tablo 5'e "$10^{-5}$, iki demet, 20 desen" satırı.
-  - §5'in (iii) maddesi ve altındaki "Bekliyor" kutusunu kaldır.
-  - Gereksinim tablosundaki "Saptırıcı statik hatası" satırı.
-  - Gerekirse özet ve sonuç: σ_d gereksinimi.
-- **Yorum kuralı:**
-  - |yanlılık| + 2·s.h. < 1 → "σ_d ≲ 1e-5 yeterli".
-  - Yanlılık 1'in üstünde ve anlamlı → gereksinim σ_d ≲ 3e-6 civarına iner (doğrusal ölçek, tahmin). Bu durumda
-    nedenini anlamak için (B ≈ C; terim σ_d ile doğrusal) kullanıcıya sor, kendiliğinden yan test açma.
-- HIKAYE §6 madde 12 ve bu notun §2'si.
-
-## 4. Açık işler (öncelik sırasıyla)
-
-1. Mac v5 sonucunu işle (§3).
-2. **İngilizce v3 ve cevap mektubu** (kullanıcı şimdilik Türkçe makaleyi istedi; İngilizceye ancak sorulunca geç). `cevap_mektubu_v2.tex` eski çerçevede.
+1. **İngilizce v3 ve cevap mektubu** (kullanıcı şimdilik Türkçe makaleyi istedi; İngilizceye ancak sorulunca geç). `cevap_mektubu_v2.tex` eski çerçevede.
    - Çıkacak ifadeler: "removed in initial calibration", "individual deflector trims", "without polarity reversal".
    - Hakem eşlemesi `makale_v3_tr` Ek C'de.
    - revtex artık bu konteynerde kurulu (texlive-publishers); İngilizce v2 de derlenebilir (denenmedi).
-3. Başlık kararı (HIKAYE §7).
-4. Repo temizliği grup 4 kararı.
-5. **Yalnız hakem sorarsa:** C testinde gürültü taraması; birleşik senaryoda B ≈ C artığının kaynağı; başıboş
+2. Başlık kararı (HIKAYE §7).
+3. Repo temizliği grup 4 kararı.
+4. **Yalnız hakem sorarsa:** C testinde gürültü taraması; birleşik senaryoda B ≈ C artığının kaynağı; başıboş
    alanın açıkları.
