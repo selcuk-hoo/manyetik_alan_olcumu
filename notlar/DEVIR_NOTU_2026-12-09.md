@@ -1,6 +1,8 @@
 # Devir notu — 9 Aralık 2026
 
 Hazırlayan: Claude (Anthropic yapay zekâ asistanı). Çalışma dalı: `claude/brave-allen-92wn61`.
+
+> **Güncel durum için önce `notlar/DEVIR_NOTU_2026-12-10.md`** (dal değişti; C testi 12 desen ve birleşik senaryo bitti; HIKAYE §1–2 yeniden yazıldı; Mac v5 koşuyor).
 Bu not, revizyon çalışmasını yeni bir oturumda kaldığı yerden sürdürmek için yazıldı. Bağımsız okunabilir.
 
 ---

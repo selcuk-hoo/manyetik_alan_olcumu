@@ -1,42 +1,54 @@
 # Revizyon v3 — hikâye ve notasyon (bağlayıcı)
 
 Bu dosya, makalenin (İngilizce) ve Türkçe uzun sürümün yeniden yazımında **tek kaynak**tır. Metin buna göre
-kurulur; buradan sapan her şey ya burada güncellenir ya da metinden çıkar. Tarih: 2026-12-07.
+kurulur; buradan sapan her şey ya burada güncellenir ya da metinden çıkar. Tarih: 2026-12-07; §1–2 yön simetrisi
+kurgusuna göre 2026-12-10'da yeniden yazıldı.
 
-## 1. Ana fikir
+## 1. Ana fikir (yeniden yazıldı 2026-12-10; kurgu kararı 2026-12-09, notlar/DEVIR_NOTU_2026-12-09.md §3)
 
-> **Not (2026-12-09):** Kurgu "yön simetrisi"ne çevrildi (makale_v3_tr.tex; notlar/DEVIR_NOTU_2026-12-09.md §3):
-> merkez yeniden v1'deki gibi simetrik/antisimetrik ayrışma; polarite çevirme saptırıcı hataları için bir araç.
-> §1–2 bu kurguya göre HENÜZ yeniden yazılmadı; çelişki varsa taslak ve devir notu geçerlidir.
+**İlke (yön simetrisi).** Demet yönü ters çevrilince manyetik kuvvetler işaret değiştirir, elektrik kuvvetler
+değiştirmez: CW(+g) ≡ CCW(−g). Kapalı yörüngenin neyi görüp neyi göremediğini bu tek ilke belirler.
 
-Omarov'un şeması (Ref. PRD 105, 032001: BBA + iki ters dönen demet + iki kuadrupol polaritesi) sahte EDM'yi
-ideal bir halkada tam söndürür. Gerçek bir halkada söndürme, makinenin **iki polarite ölçümü arasında
-değişmemesini** gerektirir; oysa kuadrupoller, BPM'ler ve saptırıcılar kayar. Bu çalışma her kaymanın söndürmeyi
-ne kadar bozduğunu nicel olarak verir ve iki demetli bir kapalı yörünge izleyicisinin bunlardan hangisini ne
-kadar düzelttiğini gösterir; düzeltilemeyenler nicel gereksinim olarak verilir.
+**Merkez (v1'in özü korunur).** Kuadrupol kaçıklığı iki parçaya ayrılır:
+- **Antisimetrik** (bir hücredeki iki kuadrupol zıt yönde): yönle işaret değiştirir, yörüngede güçlü görünür.
+- **Simetrik** (aynı yönde): yaklaşık işaret değiştirmez, yörüngede 4–7 kat zayıf görünür; oran tan(μ/4)
+  (β modülasyonu; v1'in "~100 kat"ı yanlıştı).
+- EDM kanalında (D) tablo tersine döner: tamamen antisimetrik katkı iki demette aynıdır, ortak kanala gider,
+  D'de söner. Spin simetrik parçayı yörüngedeki görünürlüğünün ~11 katı ağırlıkla görür (12 desen; madde 11).
+  → Tek demet yörünge düzeltmesi yörüngeyi düzeltir ama sahte EDM'yi bırakır; iki demet alır.
 
-PRD'nin açık bıraktığı yer: söndürmenin varsaydığı **ölçümler arası kararlılık**.
+**Simetrik tarafta saklanan öteki hatalar** ve onların araçları:
+- BPM ofsetleri → başlangıç BBA'sı.
+- Elektrostatik saptırıcı statik hataları → kuadrupol polarite çevirme (σ_d ≲ 5e-7 değilse).
 
-İzleyici, polarite çevirmenin alternatifi DEĞİLDİR; onun çalışmasının koşuludur.
+**Görülebilen kısım** iki demet izleyiciyle BBA'lar arasında izlenip düzeltilir. Polarite çevirmeli şemada
+izleyici polariteye bağlı kuadrupol değişimlerine karşı sınırı ~6 nm'den ~1 μm'ye çıkarır; çevirmesiz halkada
+(σ_d ≲ 5e-7) tek başına yeterlidir.
 
-## 2. Bölüm akışı
+**Konum.** İzleyici ikincil çıktıdır; merkez simetrik/antisimetrik ayrımı ve simetriğin EDM kanalındaki
+ağırlığıdır. Polarite çevirme (Omarov, PRD 105, 032001) bir rakip değil, saptırıcı hataları için gereken araçtır.
 
-1. **Giriş** — sahte EDM, Omarov şeması, ideal halkada tam söndürme; soru: ölçümler arası değişim.
-2. **Model ve ölçüm** — örgü, spin izleme, donmuş spin enerjisi; kanalların tanımı (§3); modelde söndürmenin
-   tam olduğu: f_CW(−g) = f_CCW(+g).
-3. **Yörünge izleyicisi** — tepki matrisleri (kuadrupol + saptırıcı sütunları), iki demetli fit, BPM montajı
-   (ρ). İki demet neden gerekli: toplam/fark, 4–7 kat formülü (tek paragraf).
-4. **Söndürmeyi bozan kusurlar** (çekirdek)
-   - 4.1 Statik saptırıcı hataları → polarite çevirme zorunlu; söndürmeyi kaymalara duyarlı yapar (σ_d).
-   - 4.2 Ölçümler arası kuadrupol kayması → iki demet izleyici ~150 kat; tek demet 3–4 kat.
-   - 4.3 Saptırıcı kayması → ortak kayma: izleyici + ortak kaynak ayarı; bağımsız kayma: gereksinim;
-     birinci mertebe ortalama roll: Omarov'un ortak trimi.
-   - 4.4 BPM kayması → rijit montaj + doğru model.
-   - 4.5 Gradyan tekrarlanabilirliği (η) → gereksinim.
-   - Haftalık senaryo YALNIZ yörünge düzeyinde: kaçıklığın zamanla birikimi (birleşik senaryonun girdisi).
-5. **Birleşik senaryo** — bütün kusurlar birlikte, polarite çevirme + izleyici.
-6. **Sonuç** — gereksinimler tablosu (ne düzelir; ne kadar kararlılık gerekir).
-- **Ekler** — 4–7 kat formülü ve "100 kat" düzeltmesi; fırlatma / donmuş spin; BBA.
+**Kaçınılacaklar.** "Polarite çevirme gerekmez", "bireysel saptırıcı trimi", "toplam simetriği taşır, fark
+kördür" (ham toplamda yanlış; yalnız √β normalizasyonuyla doğru) gibi test edilmemiş ya da geri çekilmiş genel
+iddialar. "Bu başka makale olmuş" izlenimi verilmemeli.
+
+## 2. Bölüm akışı (makale_v3_tr.tex ile aynı)
+
+1. **Giriş** — sahte EDM; yön simetrisi ilkesi; v1'den ne kaldı, ne düzeltildi (kısa).
+2. **Halka ve yöntem** — örgü, optik (Hakem B1), spin izleme, donmuş spin enerjisi, kanallar (§3).
+3. **Yön simetrisi: yörünge neyi görür?**
+   - İlke; simetrik/antisimetrik tanımları en başta (Hakem B2).
+   - Sonuç 1: kaçıklık iki parçaya ayrılır, tan(μ/4), √β normalize toplam/fark (Hakem B3).
+   - Sonuç 2: EDM kanalında simetrik parça ağır (madde 11).
+   - Sonuç 3: BPM ofsetleri ve saptırıcı hataları simetrik tarafta.
+   - Sonuç 4: saptırıcı hataları için polarite çevirme (Hakem A1).
+   - Düzelticiler aynı ilkeyle ayrılır (Hakem A3); özet: iki taraf tablosu.
+4. **İki demetle izleme** — algoritma (Hakem B4); polarite çevirmeli şemada rolü; tek polarite ve BPM montajı (ρ);
+   uzun dalga (Hakem A2); başıboş alan.
+5. **Bir haftalık işletme** — çevirmesiz (σ_d = 0) hafta; polarite çevirmeli birleşik senaryo (madde 12).
+6. **Gereksinimler ve sonuç** — gereksinim tablosu.
+- **Ekler** — A donmuş spin; B tan(μ/4) ve normalize toplam/fark türetmesi; C hakem eşlemesi; E kaynaklar ve
+  reprodüksiyon.
 
 ## 3. Notasyon
 
@@ -61,11 +73,12 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
 ## 4. Metinden çıkacaklar / küçülecekler
 
 - Tek demet: yöntem olarak değil, tablolarda karşılaştırma satırı.
-- Simetrik/antisimetrik: yalnız §3'te iki demetin neden çalıştığını açıklayan tek paragraf; izdüşüm
-  ayrıntıları ve kanal ayrışımı (ss/sa/as/aa) eke ya da çıkar.
+- Simetrik/antisimetrik: artık MERKEZ (§1; 2026-12-09 kurgu kararı). EDM kanalındaki parça tablosu (ss/sa/as/aa, D)
+  ana metinde kalır; tek demet f kanal sayıları (v2) yalnız karşılaştırma cümlesi. İzdüşüm ayrıntıları ekte.
 - Keşif süreci ("önce şunu sandık"): metinden çıkar; düzeltmeler cevap mektubuna.
 - Sabit eşikli tek demet karşılaştırması, fark yaklaşımı (ΔR): eke ya da çıkar.
-- Haftalık senaryonun spin (D, tek polarite) sonuçları: çıkar; yörünge düzeyi kalır.
+- Haftalık senaryo: çevirmesiz (σ_d = 0) halkanın D sonuçları kalır (bu durumda D nihai büyüklüktür);
+  polarite çevirmeli durum birleşik senaryoda (madde 12).
 
 ## 5. Sabit girdiler
 
@@ -219,22 +232,60 @@ adları ve test etiketleri ana metne girmez (ekte "reprodüksiyon" listesi olabi
    - Açık: N ≠ 2 harmonikleri düzeltmeyle (N = 2 en kötü durum, rezonansa yakın); BPM gürültüsü/ofseti dahil
      düzeltme; σ_d bağımlılığı (O ∝ σ_d beklenir, doğrulanmadı).
 
-11. **EDM kanalında simetrik/antisimetrik spin ağırlığı** (tests/teshis_sim_antisim_spin.py, 2026-12-09; σ_d = 0,
-    polarite +, 10 μm rms, desen 0–3, D = ½(f_CW − f_CCW), nrad/s).
-   - Parçalar (D rms; CCW yörünge rms x/y μm): tam 140 (40/80); ss 11.5 (12/15); sa 75 (12/78); as 94 (39/15);
-     aa 28 (39/78). Bilineerlik tam: D(tam) − Σ parçalar ≤ 0.024.
-   - **aa parçası EDM kanalında söner:** f_CW ≈ f_CCW (ör. 749/792) → ortak kanal S'ye gider. Yorum: iki yörünge de
-     yönle işaret değiştirir, çarpımları değiştirmez. Simetrik içeren parçalar yörünge çarpımı başına aa'dan 7–18 kat
-     ağır. D(ss)/D(aa) = 0.42, yörünge çarpımı oranı 0.06 → **dengesizlik 6.9**: EDM kanalında simetrik parça
-     yörüngedeki görünürlüğünün ~7 katı ağırlıkta. (Tek demet f'de durum farklıydı: aa baskın — v2 kanal sayıları ve
-     eski "antisimetrik ~37× baskın" bulgusu TEK DEMET içindi.)
-   - **Düzeltme (BPM yere sabit, 1 μm gürültü, TSVD 1e-4):** tek demet → yörünge 1–2 μm, kalan kaçıklık 4.3 μm
-     (3.9 sim / 1.8 antisim), D rms 9.3 (hedefin 9 katı); artığın yalnız simetrik parçası 8.0, yalnız antisimetrik
-     parçası 0.28. İki demet → kalan kaçıklık 1.5–1.9 μm, D rms 0.08.
+11. **EDM kanalında simetrik/antisimetrik spin ağırlığı** (tests/teshis_sim_antisim_spin.py; σ_d = 0,
+    polarite +, 10 μm rms, D = ½(f_CW − f_CCW), nrad/s). Desen 0–3 Linux'ta (2026-12-09), 4–11 Mac v4'te
+    (2026-12-10; sonuclar/MAC_OZET_v4.md). **12 desen.**
+   - Parçalar (D rms; CCW yörünge, desen rms'lerinin ortalaması x/y μm; D rms / yörünge çarpımı ortalaması):
+     tam 119 (53/68); ss 11.3 (11/13; 0.077); sa 49 (11/67; 0.063); as 100 (53/13; 0.16); aa 23 (53/67; 0.007).
+     Bilineerlik: D(tam) − Σ parçalar ≤ 0.19 (12 desen).
+   - **aa parçası EDM kanalında söner:** f_CW ≈ f_CCW (ör. 749/792, −1038/−1078) → ortak kanal S'ye gider. Yorum:
+     iki yörünge de yönle işaret değiştirir, çarpımları değiştirmez. Simetrik içeren parçalar yörünge çarpımı
+     başına aa'dan 9–23 kat ağır. D(ss)/D(aa) = 0.50, yörünge çarpımı oranı 0.046 → **dengesizlik 10.9**
+     (desenler üzerinden bootstrap %16–84: 9.1–13.2). 4 desenle 6.9'du. (Tek demet f'de durum farklıydı: aa
+     baskın — v2 kanal sayıları ve eski "antisimetrik ~37× baskın" bulgusu TEK DEMET içindi.)
+   - **Düzeltme (BPM yere sabit, 1 μm gürültü, TSVD 1e-4):**
+     - Tek demet → yörünge 1–2 μm, kalan kaçıklık 4.2 μm (3.8 sim / 1.8 antisim). D rms 8.4, |D| medyan 4.2,
+       en büyük 20; 12 desenin 11'inde hedef üstü. Artığın yalnız simetrik parçası rms 11.6 (12/12 hedef üstü),
+       yalnız antisimetrik parçası 0.31 (0/12). Parçaların D'si toplamınkinden büyük olabilir: çapraz terim.
+     - İki demet → kalan kaçıklık 1.6–1.8 μm, D rms 0.08, en büyük 0.12 (0/12 hedef üstü).
    - → **v1'in merkez iddiası ("simetrik yörüngeye silik, spine güçlü; tek demet bırakır, iki demet alır") EDM
-     kanalında doğrulandı.** Sınırlar: 4 desen, σ_d = 0, tek gürültü düzeyi (14 nm'de tek demet de tabana iner, v2).
+     kanalında doğrulandı.** Sınırlar: σ_d = 0, tek gürültü düzeyi (14 nm'de tek demet de tabana iner, v2).
      Madde 4 ile çelişmez: orada BPM kuadrupole bağlı (ρ = 1) ve σ_d = 1e-5 (saptırıcı çapraz terimi baskın).
-   - Açık: 6–12 desen (hakem istatistik eleştirisi); gürültü taraması (tek demetin başarısız olduğu eşik).
+   - İşlendi: makale_v3_tr.tex özet, §3.3 (Tablo 3), iki taraf tablosu, sonuç, Ek E.
+   - Açık (yalnız hakem sorarsa): gürültü taraması (tek demetin hedefi aştığı eşik).
+
+12. **Polarite çevirmeli birleşik senaryo** (birlesik_senaryo_v2.py; Mac v4, 2026-12-10; sonuclar/MAC_OZET_v4.md).
+    Kurulum: 20 dk koşu, polarite her koşuda çevrilir, günde 72 koşu; statik saptırıcı hatası σ_d; koşular arası
+    ATL, BPM–kuadrupol kayması δ (0.2 μm/√gün), saptırıcı bağımsız kayma r_i / 20 dk, ortak kayma 1e-6 / 20 dk
+    (tahmin), η ~ N(0, 1e-4); ortalama roll her koşuda ortak trimle sıfırlanır; ρ = 1, 14 nm, model %0.2 hatalı.
+    Spin üçlülerde (+, −, +): D̄_üçlü = ¼[D(+) + 2D(−) + D(+)] (zamanla doğrusal kayma söner). Günde 6 üçlü,
+    4 desen; izleyici A (yok), B (tek demet), C (iki demet); desenler eşleştirilmiş (aynı kusur dizisi).
+
+    | σ_d | İzleyici | üçlüden üçlüye rms | deney sonu (÷√4e4) | yanlılık (gün ort. ± s.h.) |
+    |---|---|---|---|---|
+    | 1e-5 | A | 44 | 0.22 | −0.2 ± 7.2 |
+    | 1e-5 | B | 3.7 | 0.018 | +1.2 ± 0.6 |
+    | 1e-5 | C | 4.2 | 0.021 | +1.0 ± 0.6 |
+    | 1e-5, r_i = 1e-7 | C | 4.0 | 0.020 | +1.3 ± 0.5 |
+    | 1e-6 | A | 4.4 | 0.022 | +0.3 ± 0.7 |
+    | 1e-6 | C | 0.43 | 0.002 | +0.10 ± 0.06 |
+    | 3e-5 | A | 132 | 0.66 | −1.3 ± 22 |
+    | 3e-5 | C | 12.9 | 0.064 | +3.2 ± 2.0 |
+
+   - Rastgele kısım sınırlayıcı değil (izleyicisiz bile deney sonunda ≤ 0.22). Sıraya bağlı kısım
+     ½[D̄(+,−) − D̄(−,+)] her satırda rastgele dağılımın içinde.
+   - Dağılım σ_d ile doğrusal (C: 0.43, 4.2, 12.9); izleyici ~10 kat küçültür; B ≈ C. Kalan, ikisinin de
+     silemediği σ_d ile orantılı bir terim; saptırıcı hatası yörüngesi × koşular arası hareket olduğu düşünülüyor
+     (yorum, doğrulanmadı). İki demet üstünlüğü (madde 9) polariteye bağlı değişim içindir; burada hareket rastgele.
+   - **Yanlılık:** C ile σ_d = 1e-6'da ≲ 0.2. σ_d = 1e-5'te +1.0 ± 0.6: sıfırla da hedef düzeyiyle de uyumlu;
+     üst sınır ≲ 2.3 (2σ). İşaretin satırlar arasında hep + olması kanıt değil (eşleştirilmiş desenler).
+     → "σ_d ≲ 1e-5 yeterli" bu veriyle sınırda; σ_d ≲ 1e-6 rahat.
+   - **Ek koşu (Mac v5, 2026-12-10'da başlatıldı):** σ_d = 1e-5, C, r_i = 1e-8, desen 4–19 (birlesik_yanlilik.py,
+     çıktı sonuclar/birlesik_yanlilik_mac.jsonl). 20 desende standart hata ~0.3 (tahmin). Sonuç Tablo 5, §5
+     paragrafı ve gereksinim tablosuna işlenecek.
+   - Platform: Linux'ta yeniden üretilen bir görev Mac'ten f'de ≤ 0.21 nrad/s (göreli < 1e-5) farklı; D'ye etkisi
+     ~0.1, üçlü dağılımının (4.2) çok altında.
+   - İşlendi: makale_v3_tr.tex §5 (Tablo 5) ve gereksinim tablosu.
 
 ## 7. Bekleyen kararlar
 
